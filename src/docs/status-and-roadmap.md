@@ -10,21 +10,23 @@ weight: 2
 
 <%= render Ui::Callout.new do %>
 SolverForge is a **production-ready constraint solver** written in Rust. This
-documentation tracks the `solverforge 0.31.2` release and keeps core,
+documentation tracks the `solverforge 0.31.4` release and keeps core,
 CLI scaffold targets, UI assets, maps, and Python bindings separate.
-`cargo add solverforge` installs 0.31.2, and docs.rs serves the 0.31.2 API.
+`cargo add solverforge` installs 0.31.4, and docs.rs serves the 0.31.4 API.
 Rust `1.95` remains the workspace floor.
 
-`v0.31.2` points to `78889c3ff9fda158c70e6a1f67f8c7f0fdae922e`. Its
-[CI run](https://github.com/SolverForge/solverforge/actions/runs/44182372301)
-passed, and its [Release workflow](https://github.com/SolverForge/solverforge/actions/runs/44185759448)
+`v0.31.4` points to `bca2cb678098af308a3f3d8694bb101c179e5c1f`. Its
+[CI run](https://github.com/SolverForge/solverforge/actions/runs/46152650115)
+passed, and its [Release workflow](https://github.com/SolverForge/solverforge/actions/runs/46152653055)
 re-ran CI on Linux, macOS, and Windows with the Miri, MSRV, docs, and package
 jobs, verified the release, published all nine crates to crates.io, and
 created the GitHub Release. The 0.31 line moves and constructs list element
 groups as units, computes joint cascading groups together, rescores only the
 list-shadow rows a move changes, completes fixed fleets after Clarke-Wright,
-and picks the default search effort, family weights, and construction budget
-from benchmark runs. Constraint matches name each entity by its planning id
+picks the default search effort, family weights, and construction budget
+from benchmark runs, parses `BendableScore` (0.31.3), and adds contiguous list
+ruin and `SolverScope::remaining_time` while lending selector state to moves
+instead of copying it (0.31.4). Constraint matches name each entity by its planning id
 (0.29.0), describe it without a copy (0.28.0), and cascading list shadows
 follow dependencies across owners (0.30.0). See the
 [0.31.x release note](/blog/releases/2026/11/17/solverforge-0-31-x/) for the
@@ -90,7 +92,7 @@ The current UI line is `solverforge-ui 0.9.1`, and the current maps line is
 
 | Component     | Status              | Description |
 | ------------- | ------------------- | ----------- |
-| **Rust Core** | Published; CI and release passed | Native Rust constraint solver published as `solverforge 0.31.2`: every termination criterion applied with no hidden time limit, measured automatic parallel evaluation, seeded and checked assert modes, framework partitioned search, validated configuration, replica directors built by `ScoreDirector::with_replicas`, late acceptance that keeps its history across soft-level improvements, pluggable CVRP route metrics, bounded Clarke-Wright savings, list element groups, cascading list shadows across owners, constraint matches with planning ids, and a measured default search policy; Rust `1.95` |
+| **Rust Core** | Published; CI and release passed | Native Rust constraint solver published as `solverforge 0.31.4`: every termination criterion applied with no hidden time limit, measured automatic parallel evaluation, seeded and checked assert modes, framework partitioned search, validated configuration, replica directors built by `ScoreDirector::with_replicas`, late acceptance that keeps its history across soft-level improvements, pluggable CVRP route metrics, bounded Clarke-Wright savings, list element groups, contiguous list ruin, cascading list shadows across owners, constraint matches with planning ids, and a measured default search policy; Rust `1.95` |
 | **CLI Scaffold** | Published; CI and release passed | `solverforge-cli 4.2.2` targets `solverforge 0.31.2`, web `solverforge-ui 0.9.1` + `solverforge-maps 2.3.3`, MCP `rmcp 3.9.0`; constraints declared in `src/constraints/mod.rs` and assembled in `src/constraints/assemble.rs` |
 | **Python** | Published; CI and release passed | `solverforge-py 0.8.1` compiles dynamic CPython 3.14 models into the `solverforge 0.31.2` runtime with `solverforge-ui 0.9.1`; PyPI publishes `solverforge 0.8.1` |
 | **Worked Use Cases** | Released; tag Space syncs passed | `solverforge-hospital@3.0.6`, `solverforge-lessons@3.0.6`, `solverforge-deliveries@3.0.7`, `solverforge-fsr@3.0.7`, plus the repository-only `solverforge-furnace@4.0.3`, `solverforge-orders@0.3.5`, `solverforge-fleet@0.2.5`, `solverforge-flightcrew@0.3.6`, and `solverforge-ev@0.1.0`; all nine target `solverforge 0.31.2` and `solverforge-ui 0.9.1` |
@@ -206,7 +208,7 @@ The current UI line is `solverforge-ui 0.9.1`, and the current maps line is
 
 ## Runtime Notes
 
-- **Core runtime line**: these manuals describe `solverforge 0.31.2`, with
+- **Core runtime line**: these manuals describe `solverforge 0.31.4`, with
   Rust `1.95`. The
   published `solverforge-cli 4.2.2` package targets `solverforge 0.31.2` for
   fresh scaffolds, as 4.2.0 and 4.2.1 did; apps scaffolded by earlier releases pin older cores
@@ -439,6 +441,12 @@ The current UI line is `solverforge-ui 0.9.1`, and the current maps line is
   elements that share one owner, such as a pick-up and its drop-off. Group
   change, group swap, grouped ruin, and joint insertion construction move them
   as units, bounded by `max_member_distance` and `max_group_owners`.
+- **Contiguous list ruin**: `source_strategy = "contiguous"` on
+  `list_ruin_move_selector` removes consecutive elements around a random seed
+  and around its nearest element on up to `max_source_routes - 1` other lists;
+  the default random strategy is unchanged.
+- **Custom phase time**: `SolverScope::remaining_time()` tells a custom phase
+  how much time the solve's limit or an inherited partition deadline leaves.
 - **Cascading list shadows**: `cascading_field`, `cascading_compute`, and
   `cascading_dependencies` keep a value such as a start time correct across
   owners after every move, recomputing only the changed elements' downstream
@@ -451,7 +459,8 @@ The current UI line is `solverforge-ui 0.9.1`, and the current maps line is
 - **Resolved phase plan**: final telemetry reports the policy a solve ran,
   with the reason for each default construction choice, in
   `resolved_phase_plan`. The optional assignment pass of a time-limited solve
-  stops at a fifth of the time limit.
+  stops at a fifth of the time limit, and inside a partition at a fifth of
+  the time its inherited deadline leaves it.
 - **Route and savings hooks**: custom routing list variables can still split
   route-local behavior from Clarke-Wright construction explicitly.
   `route_hooks` exports `get`, `set`, `depot`, `distance`, and `feasible`;

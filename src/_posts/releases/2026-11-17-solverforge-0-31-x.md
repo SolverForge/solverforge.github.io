@@ -1,19 +1,22 @@
 ---
-title: "solverforge 0.31.x: List Element Groups, Joint Cascading Groups, and a Measured Default Policy"
+title: "solverforge 0.31.x: List Element Groups, Joint Cascading Groups, Contiguous Ruin, and a Measured Default Policy"
 date: 2026-11-17
 draft: false
 description: >
   The 0.31.x line moves and constructs pick-up and drop-off pairs and other
   list element groups as units, computes cascading values of elements that
   start together in one step, rescores only the list-shadow rows a move
-  changes, completes fixed fleets after Clarke-Wright, and picks the default
-  search effort, family weights and construction budget from benchmark runs.
+  changes, completes fixed fleets after Clarke-Wright, picks the default
+  search effort, family weights and construction budget from benchmark runs,
+  parses BendableScore, ruins consecutive stops across routes, and lends
+  selector state to moves instead of copying it.
 ---
 
 **solverforge 0.31.x** follows `solverforge 0.30.1`; the line was published on
 crates.io on 2026-11-17. The current release is
-[0.31.2](https://crates.io/crates/solverforge/0.31.2), with a Rust `1.95`
-floor. `cargo add solverforge` installs 0.31.2, and docs.rs serves the 0.31.2
+[0.31.4](https://crates.io/crates/solverforge/0.31.4), published on
+2026-11-28, with a Rust `1.95` floor. `cargo add solverforge` installs 0.31.4,
+and docs.rs serves the 0.31.4
 API. The one breaking change, in 0.31.0, touches the lower-level list slot and
 configuration structs: struct literals and exhaustive matches over them need
 the new fields and variants. Models that only use the attribute macros and
@@ -145,12 +148,71 @@ X-n242, staying 0.2% behind it on X-n524
 ([#276](https://github.com/SolverForge/solverforge/pull/276) lists every
 instance).
 
+### BendableScore parses its text form (0.31.3)
+
+`BendableScore` implements `ParseableScore`, so a planning solution can use it
+as its score and `solver.toml` can set score limits such as
+`termination.best_score_limit` for it. The text form is the display form,
+`[-1/0]hard/[-5/-3/-1]soft`, and a level list whose length is not exactly the
+type's hard (or soft) level count is rejected
+([#278](https://github.com/SolverForge/solverforge/pull/278), contributed by
+Stefan Lapers). See
+[Score Types](/docs/solverforge/constraints/score-types/#bendablescore).
+
+### Contiguous list ruin (0.31.4)
+
+`list_ruin_move_selector` draws its removed elements at random from one list.
+`source_strategy = "contiguous"` removes consecutive elements around a random
+seed instead, plus consecutive elements around the seed's nearest element on up
+to `max_source_routes - 1` other lists (default 2), so recreate can redraw how
+neighbouring routes split a local cluster
+([#279](https://github.com/SolverForge/solverforge/issues/279)). A segment
+stops at an element with no legal destination, pinned entities are never a
+source, and `min_ruin_count` and `max_ruin_count` bound the whole move.
+Configurations that leave `source_strategy` out keep random ruin and the same
+seeded move order. Grouped recreate now also rolls back cleanly when a later
+group of the same move finds no placement. See
+[List Move Selectors](/docs/solverforge/solver/list-move-selectors/#contiguous-ruin).
+
+### Remaining time for custom phases (0.31.4)
+
+`SolverScope::remaining_time()` returns how long the scope may still run:
+what the solve's time limit leaves, or what a deadline inherited from an
+enclosing solve or partition leaves, whichever ends first; `None` without a
+time limit, zero once it is spent
+([#280](https://github.com/SolverForge/solverforge/pull/280), contributed by
+Stefan Lapers). A custom phase that takes a share of the solve's time reads it
+and returns, instead of changing the solve's limit. The default optional
+assignment pass budgets from the same span, so inside a `partitioned_search`
+phase it now stops at a fifth of the time the partition's deadline leaves; it
+previously had no cap there. See
+[Partitioned And Custom Search](/docs/solverforge/solver/configuration/#partitioned-and-custom-search).
+
+### Moves borrow selector state (0.31.4)
+
+Generated moves used to copy the frozen list and scalar access of the slot
+they came from, and per-candidate coordinate buffers on the way to the
+forager. Moves now borrow that access from the selector, coordinate buffers
+are moved rather than copied, and the local-search cursors reuse their
+candidate tables between steps. Join, complement, projection and self-join
+nodes keep an emptied output-link bucket in its slot for the next row instead
+of freeing and reallocating it on every move
+([#281](https://github.com/SolverForge/solverforge/pull/281),
+[#282](https://github.com/SolverForge/solverforge/pull/282)). Against 0.31.3
+on the selector-cursor gate (51 trials, i5-12400), every case enumerates the
+same candidates in the same order; neighborhood cases run 15% to 46% fewer
+instructions and 22% to 61% less wall time, and the scored route cases make
+98% fewer allocations (`route_rows` 262,167 to 4,191, `group_ruin` 198,583 to
+3,736). Peak live memory falls on most cases; `route_rows` peaks 32 bytes
+higher, one link bucket kept between moves.
+
 ## Published Version Boundaries
 
 | Surface | Version | Notes |
 | ------- | ------- | ----- |
-| Core runtime | `solverforge 0.31.2` | Rust `1.95`; list element groups; joint cascading groups; row-level cascading rescoring; one-pass grouped recreate; fixed fleets completed after Clarke-Wright; measured default search effort and family weights; a fifth of a time limit for the optional pass |
-| Previous core release | `solverforge 0.31.1` | Row-level cascading rescoring and one-pass grouped recreate, on the 0.31.0 policy |
+| Core runtime | `solverforge 0.31.4` | Rust `1.95`; list element groups; joint cascading groups; row-level cascading rescoring; one-pass grouped recreate; fixed fleets completed after Clarke-Wright; measured default search effort and family weights; a fifth of a time limit for the optional pass; parseable `BendableScore`; contiguous list ruin; `SolverScope::remaining_time`; moves that borrow selector state |
+| Previous core release | `solverforge 0.31.3` | Parseable `BendableScore`, on the 0.31.2 policy |
+| Earlier core releases | `solverforge 0.31.2`, `0.31.1` | 0.31.2 introduced the measured default policy; 0.31.1 row-level cascading rescoring and one-pass grouped recreate |
 | Previous core line | `solverforge 0.30.1` | Cascading list shadows across owners; see the [0.30.x release note](/blog/releases/2026/11/15/solverforge-0-30-x/) |
 | CLI | `solverforge-cli 4.2.2` | Fresh scaffolds target core `0.31.2`; see the [4.1.x and 4.2.x CLI release note](/blog/releases/2026/11/18/solverforge-cli-4-1-4-2-x/) |
 | Python | `solverforge-py 0.8.1` / PyPI `solverforge 0.8.1` | Compiled onto core `0.31.2` from 2026-11-20; see the [Python 0.8.x release note](/blog/releases/2026/11/20/solverforge-python-0-8-x/). This core shipped while Python was `0.7.2` on core `0.23.0` |
@@ -161,32 +223,39 @@ instance).
 All nine workspace crates (`solverforge`, `solverforge-core`,
 `solverforge-config`, `solverforge-scoring`, `solverforge-solver`,
 `solverforge-macros`, `solverforge-bridge`, `solverforge-console`, and
-`solverforge-cvrp`) publish `0.31.0`, `0.31.1`, and `0.31.2`.
+`solverforge-cvrp`) publish `0.31.0`, `0.31.1`, `0.31.2`, `0.31.3`, and
+`0.31.4`.
 
 | Release | Registry publication | Artifact SHA-256 | Tag commit | CI | Release workflow | GitHub Release |
 | ------- | -------------------- | ---------------- | ---------- | -- | ---------------- | -------------- |
 | `0.31.0` | `2026-11-17T02:14:13Z` | `f5b6940b80070446130a11b9288ae11c7f6b662800fe92afc2a36071bc729bdf` | `c2d4fa27bf0081a6b0db6a0c5ca5961802a3b93a` | [43996989765](https://github.com/SolverForge/solverforge/actions/runs/43996989765) | [43999401432](https://github.com/SolverForge/solverforge/actions/runs/43999401432) | [`2026-11-17T02:15:20Z`](https://github.com/SolverForge/solverforge/releases/tag/v0.31.0) |
 | `0.31.1` | `2026-11-17T12:03:05Z` | `f594cb77fd5b91cfeb9fcd767c954be865660e5be1c487419e9f09429db88076` | `ff945a3bef3b53ef3ade3f70b86392a8a00137c2` | [44076144517](https://github.com/SolverForge/solverforge/actions/runs/44076144517) | [44076147858](https://github.com/SolverForge/solverforge/actions/runs/44076147858) | [`2026-11-17T12:03:28Z`](https://github.com/SolverForge/solverforge/releases/tag/v0.31.1) |
 | `0.31.2` | `2026-11-17T22:20:11Z` | `a702c08aac207bd5e22763d7f70b1021efdccbb0149c8b82cd1c018ddf940b11` | `78889c3ff9fda158c70e6a1f67f8c7f0fdae922e` | [44182372301](https://github.com/SolverForge/solverforge/actions/runs/44182372301) | [44185759448](https://github.com/SolverForge/solverforge/actions/runs/44185759448) | [`2026-11-17T22:20:29Z`](https://github.com/SolverForge/solverforge/releases/tag/v0.31.2) |
+| `0.31.3` | `2026-11-26T16:57:33Z` | `658deb95825544b9936a32efefa71f9a2007fa9f94e7bbd746ffe2c36fa2527a` | `0edb2092a534fd92b6530cbc11fa1760fe8fa808` | [45860093666](https://github.com/SolverForge/solverforge/actions/runs/45860093666) | [45860101038](https://github.com/SolverForge/solverforge/actions/runs/45860101038) | [`2026-11-26T16:57:49Z`](https://github.com/SolverForge/solverforge/releases/tag/v0.31.3) |
+| `0.31.4` | `2026-11-28T14:24:27Z` | `eccea0c8e16f643ee2988ecc1ccfb0cdba1640e45091c6a4e781bac48d4b3c42` | `bca2cb678098af308a3f3d8694bb101c179e5c1f` | [46152650115](https://github.com/SolverForge/solverforge/actions/runs/46152650115) | [46152653055](https://github.com/SolverForge/solverforge/actions/runs/46152653055) | [`2026-11-28T14:24:43Z`](https://github.com/SolverForge/solverforge/releases/tag/v0.31.4) |
 
 Each artifact's `.cargo_vcs_info.json` names its tag commit. On each commit
 the CI run passed, and the Release workflow re-ran the CI matrix on Linux,
 macOS, and Windows with the Miri, MSRV, docs, and package jobs, verified the
 release, published to crates.io, and created the GitHub Release; every job of
-all six runs succeeded.
+all ten runs succeeded.
 
 ## Patch History
 
 | Version | Date | Notes |
 | ------- | ---- | ----- |
+| `0.31.4` | 2026-11-28 | Contiguous list ruin (`source_strategy`, `max_source_routes`); `SolverScope::remaining_time`; a partition's optional pass stops at a fifth of its inherited deadline; moves borrow selector state; emptied output-link buckets are reused in place. |
+| `0.31.3` | 2026-11-26 | `BendableScore` implements `ParseableScore`. |
 | `0.31.2` | 2026-11-17 | Fixed fleets completed after Clarke-Wright; default Clarke-Wright keeps 40 savings per element with a neighbour hook; accepted counts per model shape (list 4, scalar groups and nearby/repair scalars 32, precedence ceiling 32); ruin and unbounded k-opt weighted 1 against 4; the optional assignment pass stops at a fifth of the time limit. |
 | `0.31.1` | 2026-11-17 | Cascading moves rescore only the list-shadow rows they change (`PlanningSolution::list_structure_unchanged`); grouped ruin recreates in one pass with shared trial prefixes. |
 | `0.31.0` | 2026-11-17 | List element groups (`element_group_fn`, group change and swap selectors, grouped ruin and construction, `max_member_distance`, `max_group_owners`); joint cascading groups (`cascading_peers`). |
 
 ## Upgrade Checklist
 
-- Move the `solverforge` pin to `0.31.2`. Models built on the attribute
+- Move the `solverforge` pin to `0.31.4`. Models built on the attribute
   macros and `solver.toml` need no code changes.
+- Struct literals of `ListRuinMoveSelectorConfig` set `source_strategy` and
+  `max_source_routes` (or use `..Default::default()`).
 - Code that reads `ListVariableSlot::precedence_successors_fn` as a field
   calls it as a method.
 - Struct literals of `ListRuinMoveSelectorConfig` and
@@ -208,11 +277,14 @@ all six runs succeeded.
 
 Read the [core manual](/docs/solverforge/),
 [List Variables](/docs/solverforge/modeling/list-variables/#element-groups),
+[List Move Selectors](/docs/solverforge/solver/list-move-selectors/#contiguous-ruin),
 [Construction](/docs/solverforge/solver/construction/#default-construction),
 and [Local Search](/docs/solverforge/solver/local-search/#default-policy).
 The [0.31.0](https://github.com/SolverForge/solverforge/compare/v0.30.1...v0.31.0),
 [0.31.1](https://github.com/SolverForge/solverforge/compare/v0.31.0...v0.31.1),
-and [0.31.2](https://github.com/SolverForge/solverforge/compare/v0.31.1...v0.31.2)
-compares cover the line's 12 commits, and the
-[CHANGELOG](https://github.com/SolverForge/solverforge/blob/v0.31.2/CHANGELOG.md)
+[0.31.2](https://github.com/SolverForge/solverforge/compare/v0.31.1...v0.31.2),
+[0.31.3](https://github.com/SolverForge/solverforge/compare/v0.31.2...v0.31.3),
+and [0.31.4](https://github.com/SolverForge/solverforge/compare/v0.31.3...v0.31.4)
+compares cover the line's commits, and the
+[CHANGELOG](https://github.com/SolverForge/solverforge/blob/v0.31.4/CHANGELOG.md)
 lists the breaking change.
