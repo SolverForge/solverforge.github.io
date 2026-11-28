@@ -86,6 +86,19 @@ let bendable_zero = BendableScore::<2, 3>::zero();
 
 Use when you need more than three priority tiers.
 
+`BendableScore` parses its display form, so a planning solution can use it as
+its score and `solver.toml` can set a score limit such as
+`termination.best_score_limit` in that form. A level list whose length is not
+exactly `H` (or `S`) is rejected:
+
+<!-- rust: crate=score-types excerpt -->
+```rust
+let parsed = BendableScore::<2, 3>::parse("[-1/0]hard/[-5/-3/-1]soft").unwrap();
+let wrong_levels = BendableScore::<2, 3>::parse("[-1/0/0]hard/[-5/-3/-1]soft");
+```
+
+`parse` comes from the `ParseableScore` trait (`use solverforge::ParseableScore;`).
+
 ## Score Arithmetic
 
 All score types support standard operations:
@@ -100,11 +113,12 @@ let sum = a + b; // -1hard/-8soft
 ## Try It
 
 The snippets above come from this program. In a binary crate with
-`cargo add solverforge@=0.31.2`, save it as `src/main.rs`:
+`cargo add solverforge@=0.31.4`, save it as `src/main.rs`:
 
 <!-- rust: crate=score-types file=src/main.rs -->
 ```rust
 use solverforge::prelude::*;
+use solverforge::ParseableScore;
 
 fn main() {
     let zero = HardSoftScore::ZERO;
@@ -138,6 +152,11 @@ fn main() {
     let bendable_zero = BendableScore::<2, 3>::zero();
     println!("{bendable} {bendable_zero}");
 
+    let parsed = BendableScore::<2, 3>::parse("[-1/0]hard/[-5/-3/-1]soft").unwrap();
+    let wrong_levels = BendableScore::<2, 3>::parse("[-1/0/0]hard/[-5/-3/-1]soft");
+    println!("{}", parsed == bendable);
+    println!("{}", wrong_levels.unwrap_err());
+
     let a = HardSoftScore::of(-1, -5);
     let b = HardSoftScore::of(0, -3);
     let sum = a + b; // -1hard/-8soft
@@ -157,6 +176,8 @@ hard beats soft: true
 -1hard/-3soft -1.5hard/-3.7soft
 scaled hard level: -100000
 [-1/0]hard/[-5/-3/-1]soft [0/0]hard/[0/0/0]soft
+true
+Score parse error: BendableScore hard levels '[-1/0/0]': expected 2 values, got 3
 -1hard/-8soft
 ```
 

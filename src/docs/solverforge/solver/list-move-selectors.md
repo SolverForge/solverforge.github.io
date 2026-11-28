@@ -175,6 +175,41 @@ max_ruin_count = 8
 The current runtime skips empty owners during list-ruin sampling, so empty
 routes or sequences do not consume ruin attempts.
 
+### Contiguous Ruin
+
+By default a ruin move draws its elements at random from one list.
+`source_strategy = "contiguous"` removes consecutive elements instead, so
+recreate can redraw how neighbouring routes split a local cluster:
+
+```toml
+[phases.move_selector]
+type = "list_ruin_move_selector"
+variable_name = "visits"
+min_ruin_count = 4
+max_ruin_count = 8
+source_strategy = "contiguous"
+max_source_routes = 2
+```
+
+Each move picks a random seed element, finds the element nearest to it on up
+to `max_source_routes - 1` other lists, and grows a segment around each of
+them until the move holds between `min_ruin_count` and `max_ruin_count`
+elements. With routes `A B C D` and `E F G H` and `C` close to `F`, one move
+can remove `B C` and `F G`; recreate then places each of the four stops on its
+own.
+
+- Nearness comes from the list variable's `distance_meter`; with
+  `max_source_routes = 1` the move stays on the seed's list.
+- A segment stops at an element that has no legal destination, and pinned
+  entities are never a source. Recreate keeps every owner restriction.
+- On a list with element groups, each removed element still takes its whole
+  group along.
+- `max_source_routes` takes 1 to 255 and defaults to 2. Setting it without
+  `source_strategy = "contiguous"` fails the solve at that selector's path.
+
+The default `random` strategy, and the move order a seeded solve produces
+with it, are unchanged.
+
 ## Element Groups
 
 A list variable with `element_group_fn` (see

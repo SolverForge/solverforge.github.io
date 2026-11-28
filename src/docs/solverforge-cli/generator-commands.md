@@ -252,8 +252,8 @@ solverforge generate score [OPTIONS] <SCORE_TYPE>
 ```
 
 `<SCORE_TYPE>` can be `HardSoftScore`, `HardSoftDecimalScore`,
-`HardMediumSoftScore`, or `SoftScore`. `BendableScore` is refused: a planning
-solution's score must be parseable, and the runtime parses only those four.
+`HardMediumSoftScore`, or `SoftScore`. `BendableScore` is refused: scaffolds target
+core `0.31.2`, which parses only those four.
 `SimpleScore` is not a score type.
 
 The command rewrites the score type on every surface that carries it — the

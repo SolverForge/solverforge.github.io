@@ -172,8 +172,9 @@ one construction step that can run long without being needed, so it stops
 once a fifth of the solve's time limit has passed (rounded up to whole
 seconds) and leaves the rest to local search, whose optional-assignment moves
 keep filling optional rows. The step reports the share it got as
-`time_budget_seconds`. A solve without a time limit runs the pass to
-completion.
+`time_budget_seconds`. Inside a `partitioned_search` phase, a partition's
+construction takes a fifth of the time its inherited deadline leaves it. A
+solve without a time limit runs the pass to completion.
 
 ## Nullable Construction Obligation
 

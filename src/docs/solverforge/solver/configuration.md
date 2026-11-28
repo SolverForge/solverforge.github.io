@@ -663,6 +663,15 @@ name = "weekend_repair"
 
 There is no arbitrary `custom_phase_class` loader or erased plugin registry.
 
+A custom phase implements `CustomSearchPhase<S>` and receives the solve's
+`SolverScope`. `SolverScope::remaining_time()` returns the time it has left:
+what the solve's time limit leaves after the solver-active time so far, or
+what a deadline inherited from an enclosing solve or `partitioned_search`
+phase leaves, whichever ends first; `None` when no time limit applies, and
+zero once the time is spent. A phase
+that should take only a share of that time returns once the share is spent,
+rather than changing the solve's time limit.
+
 ### Bounded Clarke-Wright Savings
 
 An explicit `list_clarke_wright` phase scores every pair of unassigned

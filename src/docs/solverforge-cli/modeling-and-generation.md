@@ -239,8 +239,9 @@ solverforge generate score HardSoftDecimalScore
 - `SoftScore`
 
 It rewrites the solution, every constraint module, and the generated DTO and
-service files together. `BendableScore` is refused because a planning
-solution's score must be parseable, and `SimpleScore` is not a score type.
+service files together. `BendableScore` is refused because the core
+`0.31.2` that scaffolds target cannot parse it, and `SimpleScore` is not a
+score type.
 
 ## Constraints
 
