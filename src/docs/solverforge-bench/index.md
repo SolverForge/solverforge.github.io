@@ -263,16 +263,16 @@ a run.
 
 The [results page](/benchmarks/) contains the latest publishable full canonical
 run for each problem, with the complete [downloadable evidence](/benchmarks/results.json).
-The catalog cohort is the nightly that completed on November 19–20, 2026 (UTC),
-from benchmark commit `94bccba67924011b8e79141e30c38999fcd01705`:
+The catalog cohort is the nightly that completed on November 29, 2026 (UTC),
+from benchmark commit `5e169af5d1d3d23c7b940a3eab36a37392489327`:
 
 | Problem | Instances | Recorded results | Run |
 | --- | --- | --- | --- |
-| CVRP | 100 | 2,100 | `23f35504-9d25-4c7b-8e28-6a6fcc896d53` |
-| Employee scheduling | 37 | 555 | `28b1cb08-03f4-4148-87f5-4ca6f32ebf4a` |
-| Job-shop scheduling | 162 | 2,430 | `e8cb1fdc-8437-4b75-a791-b2eb8193636a` |
+| CVRP | 100 | 2,100 | `ffddeec2-c425-48af-b5c1-2a7703f0090f` |
+| Employee scheduling | 37 | 555 | `90d031b4-1c1f-4c22-9199-ff2f19d284a4` |
+| Job-shop scheduling | 162 | 2,430 | `745a51dc-72d5-4a75-86ec-78f54f866aed` |
 
-These runs tested native SolverForge **0.31.2** and Python **0.7.2**; the
+These runs tested native SolverForge **0.31.4** and Python **0.8.1**; the
 [results page](/benchmarks/) lists every solver and version in each matrix.
 Each matrix covers the 1, 10, and 60 second budgets.
 Official references cover every selected instance in all three problems.
