@@ -277,15 +277,15 @@ These runs tested native SolverForge **0.31.2** and Python **0.7.2**; the
 Each matrix covers the 1, 10, and 60 second budgets.
 Official references cover every selected instance in all three problems.
 
-The large-scale cohort completed on November 20, 2026 (UTC), from benchmark
-commit `b8f7a893d64ff851e31c6401e7d8d7ba867e85c1`, and tested native
-SolverForge **0.31.2** against three other solvers on hospital rostering and
-four on delivery routing, at one 300-second budget:
+The large-scale runs completed on November 29, 2026 (UTC), from benchmark
+commit `5e169af5d1d3d23c7b940a3eab36a37392489327`, and tested native
+SolverForge **0.31.4** in a field of three solvers on hospital rostering and
+four on delivery routing, each at a 300-second budget:
 
 | Problem | Instances | Recorded results | Run |
 | --- | --- | --- | --- |
-| Hospital rostering at scale | 1 | 3 | `d7d02904-14ff-491c-8033-0a731ce9a817` |
-| Delivery routing at scale | 1 | 4 | `5c2e7e7b-4099-4a68-b97d-fe9ee17fdad7` |
+| Hospital rostering at scale | 1 | 3 | `29cb8777-c868-45b2-ba91-65951987a527` |
+| Delivery routing at scale | 1 | 4 | `01e30bc7-0dcb-47b2-8aa3-d75136749fa2` |
 
 Their instances are synthetic and carry no reference value, so the results page
 ranks their solvers by score: fewer hard-constraint violations first, then lower
