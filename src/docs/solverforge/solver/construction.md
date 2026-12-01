@@ -169,10 +169,10 @@ not capped: every list element, required assignment and non-optional scalar
 must be placed before local search starts, and a solve whose limits end first
 fails rather than publish a partial plan. The optional assignment pass is the
 one construction step that can run long without being needed, so it stops
-once a fifth of the solve's time limit has passed (rounded up to whole
-seconds) and leaves the rest to local search, whose optional-assignment moves
-keep filling optional rows. The step reports the share it got as
-`time_budget_seconds`. Inside a `partitioned_search` phase, a partition's
+once a fifth of the solve's time limit has passed and leaves the rest to
+local search, whose optional-assignment moves keep filling optional rows. The
+step reports the share it got, in milliseconds, as `time_budget_ms`: a 1 s
+solve gives the pass 200 ms and local search the rest. Inside a `partitioned_search` phase, a partition's
 construction takes a fifth of the time its inherited deadline leaves it. A
 solve without a time limit runs the pass to completion.
 
@@ -355,10 +355,14 @@ group_candidate_limit = 64
 ```
 
 Required entities are handled before optional entities. One live placer cursor
-owns the required pass. The dense hard-first batch commits independent direct
-assignments immediately; it does not explore augmenting rematches that cannot
-be retained as part of that batch. Bounded rematches remain available to the
-following required cursor, where their multi-entity edits can be retained.
+owns the required pass and places one assignment per move, each scored
+incrementally, in two passes over the required rows, scarcest first. The
+direct pass gives each row its first free value, ordering values by how many
+rows could still take them as counted when the pass starts. The augmenting
+pass then places the rows left over, moving blockers along bounded augmenting
+paths and recounting the value degrees after each placement. The cursor keeps
+its row order, degrees and buffers across placements, so a placement costs
+the rows it touches rather than the whole group.
 Single-slot required work remains a bounded stream so `cheapest_insertion` and
 weakest/strongest ordering keep their normal semantics.
 
