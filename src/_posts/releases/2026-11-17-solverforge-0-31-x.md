@@ -245,7 +245,7 @@ candidates in the same order. See
 | Surface | Version | Notes |
 | ------- | ------- | ----- |
 | Core runtime | `solverforge 0.31.5` | Rust `1.95`; list element groups; joint cascading groups; row-level cascading rescoring; one-pass grouped recreate; fixed fleets completed after Clarke-Wright; measured default search effort and family weights; exactly a fifth of a time limit for the optional pass; parseable `BendableScore`; contiguous list ruin; `SolverScope::remaining_time`; moves that borrow selector state; required assignments placed by an incrementally scored cursor |
-| Previous core release | `solverforge 0.31.4` | Contiguous list ruin, `SolverScope::remaining_time` and borrowed selector state, with the batched required pass |
+| Previous core release | `solverforge 0.31.4` | Contiguous list ruin, `SolverScope::remaining_time` and borrowed selector state |
 | Earlier core releases | `solverforge 0.31.3`, `0.31.2`, `0.31.1` | 0.31.3 parseable `BendableScore`; 0.31.2 introduced the measured default policy; 0.31.1 row-level cascading rescoring and one-pass grouped recreate |
 | Previous core line | `solverforge 0.30.1` | Cascading list shadows across owners; see the [0.30.x release note](/blog/releases/2026/11/15/solverforge-0-30-x/) |
 | CLI | `solverforge-cli 4.2.2` | Fresh scaffolds target core `0.31.2`; see the [4.1.x and 4.2.x CLI release note](/blog/releases/2026/11/18/solverforge-cli-4-1-4-2-x/) |
@@ -280,7 +280,7 @@ cancelled before its first step and passed when re-run.
 
 | Version | Date | Notes |
 | ------- | ---- | ----- |
-| `0.31.5` | 2026-12-01 | Required assignments placed one incrementally scored move at a time in a direct pass, then an augmenting pass, with no batch move; the optional pass gets exactly a fifth of the time limit and reports `time_budget_ms`; list kernels keep their candidate tables across steps. |
+| `0.31.5` | 2026-12-01 | Required assignments placed one incrementally scored move at a time in a direct pass, then an augmenting pass; the optional pass gets exactly a fifth of the time limit and reports `time_budget_ms`; list kernels keep their candidate tables across steps. |
 | `0.31.4` | 2026-11-28 | Contiguous list ruin (`source_strategy`, `max_source_routes`); `SolverScope::remaining_time`; a partition's optional pass stops at a fifth of its inherited deadline; moves borrow selector state; emptied output-link buckets are reused in place. |
 | `0.31.3` | 2026-11-26 | `BendableScore` implements `ParseableScore`. |
 | `0.31.2` | 2026-11-17 | Fixed fleets completed after Clarke-Wright; default Clarke-Wright keeps 40 savings per element with a neighbour hook; accepted counts per model shape (list 4, scalar groups and nearby/repair scalars 32, precedence ceiling 32); ruin and unbounded k-opt weighted 1 against 4; the optional assignment pass stops at a fifth of the time limit. |
