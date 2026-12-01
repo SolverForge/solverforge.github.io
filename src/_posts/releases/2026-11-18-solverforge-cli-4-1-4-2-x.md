@@ -61,7 +61,7 @@ with `cannot set` and the dotted key, for example
 | Surface | Version | Role |
 | ------- | ------- | ---- |
 | CLI | `solverforge-cli 4.2.2` | Fresh scaffolds target `solverforge 0.31.2` |
-| Runtime | `solverforge 0.31.4` | Current 0.31 release; fresh scaffolds pin `0.31.2`. See the [0.31.x release note](/blog/releases/2026/11/17/solverforge-0-31-x/) |
+| Runtime | `solverforge 0.31.5` | Current 0.31 release; fresh scaffolds pin `0.31.2`. See the [0.31.x release note](/blog/releases/2026/11/17/solverforge-0-31-x/) |
 | Previous CLI line | `solverforge-cli 4.0.4` | Scaffolds `solverforge 0.26.1` with the same project layout; see the [4.0.x release note](/blog/releases/2026/11/10/solverforge-cli-4-0-x/) |
 | Web UI | `solverforge-ui 0.9.1` | Web shell only |
 | Maps | `solverforge-maps 2.3.3` | Web shell only |
