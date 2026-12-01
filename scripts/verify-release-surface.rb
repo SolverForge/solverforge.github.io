@@ -63,12 +63,18 @@ REQUIRED_TEXT = {
     "78889c3ff9fda158c70e6a1f67f8c7f0fdae922e", "a702c08aac207bd5e22763d7f70b1021efdccbb0149c8b82cd1c018ddf940b11",
     "44182372301", "44185759448",
     "compare/v0.30.1...v0.31.0", "compare/v0.31.0...v0.31.1", "compare/v0.31.1...v0.31.2",
-    "compare/v0.31.2...v0.31.3", "compare/v0.31.3...v0.31.4", "blob/v#{CORE}/CHANGELOG.md",
-    "`0.31.4` | 2026-11-28", "`0.31.3` | 2026-11-26",
+    "compare/v0.31.2...v0.31.3", "compare/v0.31.3...v0.31.4", "compare/v0.31.4...v0.31.5",
+    "blob/v#{CORE}/CHANGELOG.md",
+    "`0.31.5` | 2026-12-01", "`0.31.4` | 2026-11-28", "`0.31.3` | 2026-11-26",
     "0edb2092a534fd92b6530cbc11fa1760fe8fa808", "658deb95825544b9936a32efefa71f9a2007fa9f94e7bbd746ffe2c36fa2527a",
     "45860093666", "45860101038",
     "bca2cb678098af308a3f3d8694bb101c179e5c1f", "eccea0c8e16f643ee2988ecc1ccfb0cdba1640e45091c6a4e781bac48d4b3c42",
-    "46152650115", "46152653055", "all ten runs succeeded",
+    "46152650115", "46152653055",
+    "17df8afcb440f3e52918ca4e2a9c62d26fd43cb4", "567755902b86d47c36a2025bbe80941ba1b25b83d94dcd7e984ae30c7f205440",
+    "46662660410", "46665768672", "all twelve runs succeeded",
+    "### Required assignments placed one move at a time (0.31.5)", "`time_budget_ms`",
+    "https://github.com/SolverForge/solverforge/issues/283", "https://github.com/SolverForge/solverforge/pull/290",
+    "reads `time_budget_ms`",
     "`source_strategy = \"contiguous\"`", "`SolverScope::remaining_time()`", "`BendableScore` implements `ParseableScore`",
     "https://github.com/SolverForge/solverforge/pull/280", "https://github.com/SolverForge/solverforge/pull/281",
     "https://github.com/SolverForge/solverforge/pull/282", "`route_rows` peaks 32 bytes\nhigher",
@@ -417,7 +423,8 @@ REQUIRED_TEXT = {
     "### Bounded Clarke-Wright savings", "savings_neighbors = 40", "`savings_neighbors_fn`",
     "## Default Construction", "`element_groups_declared`", "`list_elements_remain_unassigned`",
     "keeps 40 savings per element", "once a fifth of the solve's time limit has passed",
-    "`time_budget_seconds`", "### Element Group Placement", "max_group_owners = 6"
+    "`time_budget_ms`", "### Element Group Placement", "max_group_owners = 6",
+    "places one assignment per move, each scored\nincrementally, in two passes over the required rows, scarcest first"
   ],
   "src/docs/solverforge/constraints/constraint-streams.md" => [
     "CollectionExtract",
@@ -738,8 +745,9 @@ crates.io on 2026-10-14",
     "The independently published CLI line is `solverforge-cli #{CLI}`",
     "Fresh\nscaffolds target `solverforge #{CLI_RUNTIME}`",
     "`solverforge-cli #{CLI}` targets `solverforge #{CLI_RUNTIME}`",
-    "`v#{CORE}` points to `bca2cb678098af308a3f3d8694bb101c179e5c1f`", "46152650115", "46152653055",
-    "list element groups, contiguous list ruin, cascading list shadows across owners, constraint matches with planning ids, and a measured default search policy",
+    "`v#{CORE}` points to `17df8afcb440f3e52918ca4e2a9c62d26fd43cb4`", "46662660410", "46665768672",
+    "- **Required assignment cursor**",
+    "list element groups, contiguous list ruin, required assignments placed by an incrementally scored cursor, cascading list shadows across owners, constraint matches with planning ids, and a measured default search policy",
     "`SolverScope::remaining_time()`", "`source_strategy = \"contiguous\"`",
     "- **List element groups**", "- **Cascading list shadows**", "- **Constraint matches**", "- **Resolved phase plan**",
     "commits the routes that fit, and the default construction places the rest",
@@ -905,7 +913,10 @@ FORBIDDEN_TEXT = {
   "src/_posts/releases/2026-11-10-solverforge-cli-4-0-x.md" => [
     "| CLI | `solverforge-cli 4.0.4` | Fresh scaffolds target `solverforge 0.26.1` |"
   ],
-  "src/docs/solverforge/solver/construction.md" => ["By default `list_clarke_wright` scores every pair"],
+  "src/docs/solverforge/solver/construction.md" => [
+    "By default `list_clarke_wright` scores every pair", "`time_budget_seconds`", "rounded up to whole",
+    "dense hard-first batch"
+  ],
   "src/docs/solverforge/constraints/score-analysis.md" => ["use the lower-level\n`solverforge::analysis`", "as_entity"],
   "src/docs/solverforge/solver/local-search.md" => [
     "a new phase-best committed score fills the entire ring", "re-anchoring the acceptance window"
