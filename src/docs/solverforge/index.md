@@ -14,10 +14,10 @@ declarative rule definition, and metaheuristic algorithms for optimization.
 ## Installation
 
 ```bash
-cargo add solverforge@=0.31.5
+cargo add solverforge@=0.32.0
 ```
 
-These pages track `solverforge 0.31.5`, and every Rust example on them
+These pages track `solverforge 0.32.0`, and every Rust example on them
 compiles against that release. The workspace declares Rust `1.95`.
 
 For end-to-end app scaffolding, prefer the standalone
@@ -25,8 +25,8 @@ For end-to-end app scaffolding, prefer the standalone
 `solverforge-cli 4.2.2` scaffolds `solverforge 0.31.2`; an app
 scaffolded by it or by an earlier CLI pins an older core, so read the
 `solverforge` version in its `Cargo.toml` and see the
-[0.31.x upgrade checklist](/blog/releases/2026/11/17/solverforge-0-31-x/#upgrade-checklist)
-before moving it to 0.31.5.
+[0.32.x upgrade checklist](/blog/releases/2026/12/02/solverforge-0-32-x/#upgrade-checklist)
+before moving it to 0.32.0.
 
 ```bash
 cargo install solverforge-cli
@@ -55,7 +55,7 @@ local-search phase is added only when termination is configured. See
 
 ## Minimal Example
 
-A binary crate with `cargo add solverforge@=0.31.5` and three files.
+A binary crate with `cargo add solverforge@=0.32.0` and three files.
 `src/domain/mod.rs` registers the model:
 
 <!-- rust: crate=minimal file=src/domain/mod.rs -->
@@ -169,7 +169,7 @@ score Some(HardSoftScore(0, 0))
 
 ## API Reference
 
-Consult the [`v0.31.5` implementation](https://github.com/SolverForge/solverforge/tree/v0.31.5)
+Consult the [`v0.32.0` implementation](https://github.com/SolverForge/solverforge/tree/v0.32.0)
 and the repository `crates/*/WIREFRAME.md` API maps for this source line.
 [docs.rs/solverforge](https://docs.rs/solverforge/) serves published crate APIs;
 select the version matching your dependency.

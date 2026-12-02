@@ -10,8 +10,8 @@ description: >
 ---
 
 <%= render Ui::Callout.new(title: "Update, November 18, 2026") do %>
-This is a historical release note. `solverforge 0.31.5` is the current core
-release; its line note is the [0.31.x release note](/blog/releases/2026/11/17/solverforge-0-31-x/).
+This is a historical release note. `solverforge 0.32.0` is the current core
+release; its line note is the [0.32.x release note](/blog/releases/2026/12/02/solverforge-0-32-x/).
 For the 0.19.x line the 0.19 existence-engine rewrite (per-key occurrence counts
 answering semi/anti joins from retained keys, after the buffered Clarke-Wright
 interruption and in-place relationship bookkeeping of `0.19.11` and `0.19.12`)

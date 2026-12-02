@@ -14,15 +14,18 @@ description: >
 ---
 
 **solverforge 0.31.x** follows `solverforge 0.30.1`; the line was published on
-crates.io on 2026-11-17. The current release is
+crates.io on 2026-11-17. The last release in this line is
 [0.31.5](https://crates.io/crates/solverforge/0.31.5), published on
-2026-12-01, with a Rust `1.95` floor. `cargo add solverforge` installs 0.31.5,
+2026-12-01, with a Rust `1.95` floor. At publication `cargo add solverforge` installed 0.31.5,
 and docs.rs serves the 0.31.5
 API. The one breaking change, in 0.31.0, touches the lower-level list slot and
 configuration structs: struct literals and exhaustive matches over them need
 the new fields and variants. Models that only use the attribute macros and
 `solver.toml` upgrade by moving the pin. `solverforge-cli 4.2.2` scaffolds
 0.31.2, and the nine worked use cases pin 0.31.2.
+
+The current core release is `solverforge 0.32.0`; see the
+[0.32.x release note](/blog/releases/2026/12/02/solverforge-0-32-x/).
 
 ## What Changed
 

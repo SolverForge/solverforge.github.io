@@ -1,4 +1,4 @@
-//! Runs the solver documentation against crates.io solverforge 0.31.5.
+//! Runs the solver documentation against crates.io solverforge 0.32.0.
 //!
 //!   solver-config-fixture check <scalar|grouped|visits|operations|savings|rides|parse> <block.toml>
 //!   solver-config-fixture scenario <name>

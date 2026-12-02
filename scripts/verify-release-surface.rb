@@ -8,7 +8,7 @@ CORE = ReleasePins::RUNTIME
 CLI = ReleasePins::CLI
 CLI_RUNTIME = ReleasePins::CLI_SCAFFOLD_RUNTIME
 APP_RUNTIME = "0.31.2"
-NOTE_CORE = "/blog/releases/2026/11/17/solverforge-0-31-x/"
+NOTE_CORE = "/blog/releases/2026/12/02/solverforge-0-32-x/"
 NOTE_CORE_30 = "/blog/releases/2026/11/15/solverforge-0-30-x/"
 NOTE_CORE_29 = "/blog/releases/2026/11/14/solverforge-0-29-x/"
 NOTE_CORE_28 = "/blog/releases/2026/11/14/solverforge-0-28-x/"
@@ -48,10 +48,16 @@ REQUIRED_TEXT = {
   "scripts/fixtures/maintenance-walkthrough/src/data/mod.rs" => [
     "pub use depot::generate;"
   ],
+  "src/_posts/releases/2026-12-02-solverforge-0-32-x.md" => [
+    "**solverforge 0.32.x** follows `solverforge 0.31.5`",
+    "installs #{CORE}", "LoadBalance::loads()", "balance.load(&key)",
+    "GroupEqualPlan", "token returned by", "compare/v0.31.5...v0.32.0",
+    "46841363797", "46841390403", "a610739fbda8e37925de137588c8c4c60a5bcaff"
+  ],
   "src/_posts/releases/2026-11-17-solverforge-0-31-x.md" => [
     "**solverforge 0.31.x** follows `solverforge 0.30.1`",
-    "`cargo add solverforge` installs #{CORE}", "docs.rs serves the #{CORE}\nAPI",
-    "| Core runtime | `solverforge #{CORE}` |",
+    "`cargo add solverforge` installed 0.31.5", "docs.rs serves the 0.31.5\nAPI",
+    "| Core runtime | `solverforge 0.31.5` |",
     "| CLI | `solverforge-cli #{CLI}` | Fresh scaffolds target core `#{CLI_RUNTIME}`",
     "`solverforge-cli #{CLI}` scaffolds\n#{CLI_RUNTIME}, and the nine worked use cases pin #{APP_RUNTIME}",
     "All nine pin core `#{APP_RUNTIME}` and UI `0.9.1`", "#november-18-releases-solverforge-0312",
@@ -64,7 +70,7 @@ REQUIRED_TEXT = {
     "44182372301", "44185759448",
     "compare/v0.30.1...v0.31.0", "compare/v0.31.0...v0.31.1", "compare/v0.31.1...v0.31.2",
     "compare/v0.31.2...v0.31.3", "compare/v0.31.3...v0.31.4", "compare/v0.31.4...v0.31.5",
-    "blob/v#{CORE}/CHANGELOG.md",
+    "blob/v0.31.5/CHANGELOG.md",
     "`0.31.5` | 2026-12-01", "`0.31.4` | 2026-11-28", "`0.31.3` | 2026-11-26",
     "0edb2092a534fd92b6530cbc11fa1760fe8fa808", "658deb95825544b9936a32efefa71f9a2007fa9f94e7bbd746ffe2c36fa2527a",
     "45860093666", "45860101038",
@@ -377,19 +383,19 @@ REQUIRED_TEXT = {
   ],
   "src/_posts/releases/2026-05-23-solverforge-0-15-x.md" => [
     "`solverforge #{CORE}` is the current core",
-    "0.31.x release note", "The `solverforge-cli #{CLI}` line scaffolds core `#{CLI_RUNTIME}`", "3.9.0 targeted\n`0.25.0`"
+    "0.32.x release note", "The `solverforge-cli #{CLI}` line scaffolds core `#{CLI_RUNTIME}`", "3.9.0 targeted\n`0.25.0`"
   ],
   "src/_posts/releases/2026-06-12-solverforge-0-16-x.md" => [
     "`solverforge #{CORE}` is the current core",
-    "0.31.x release note", "The `solverforge-cli #{CLI}` line scaffolds core `#{CLI_RUNTIME}`", "3.9.0 targeted\n`0.25.0`"
+    "0.32.x release note", "The `solverforge-cli #{CLI}` line scaffolds core `#{CLI_RUNTIME}`", "3.9.0 targeted\n`0.25.0`"
   ],
   "src/_posts/releases/2026-06-15-solverforge-0-17-x.md" => [
     "`solverforge #{CORE}` is the current core",
-    "0.31.x release note", "The `solverforge-cli #{CLI}` line scaffolds core `#{CLI_RUNTIME}`", "3.9.0 targeted\n`0.25.0`"
+    "0.32.x release note", "The `solverforge-cli #{CLI}` line scaffolds core `#{CLI_RUNTIME}`", "3.9.0 targeted\n`0.25.0`"
   ],
   "src/_posts/releases/2026-07-13-solverforge-0-18-x.md" => [
     "`solverforge #{CORE}` is the current core",
-    "0.31.x release note", "The `solverforge-cli #{CLI}` line scaffolds core `#{CLI_RUNTIME}`", "3.9.0 targeted\n`0.25.0`"
+    "0.32.x release note", "The `solverforge-cli #{CLI}` line scaffolds core `#{CLI_RUNTIME}`", "3.9.0 targeted\n`0.25.0`"
   ],
 
   "src/docs/solverforge/solver/phases.md" => [
@@ -435,7 +441,7 @@ REQUIRED_TEXT = {
   "src/docs/solverforge/constraints/joiners.md" => [
     "CollectionExtract",
     "PentaConstraintStream",
-    "drops the authored penta filter",
+    "carries the authored penta filter into the",
     "prevent key extraction"
   ],
   "src/docs/solverforge/constraints/constraint-factory-methods.md" => [
@@ -745,7 +751,7 @@ crates.io on 2026-10-14",
     "The independently published CLI line is `solverforge-cli #{CLI}`",
     "Fresh\nscaffolds target `solverforge #{CLI_RUNTIME}`",
     "`solverforge-cli #{CLI}` targets `solverforge #{CLI_RUNTIME}`",
-    "`v#{CORE}` points to `17df8afcb440f3e52918ca4e2a9c62d26fd43cb4`", "46662660410", "46665768672",
+    "`v#{CORE}` points to `a610739fbda8e37925de137588c8c4c60a5bcaff`", "46841363797", "46841390403",
     "- **Required assignment cursor**",
     "list element groups, contiguous list ruin, required assignments placed by an incrementally scored cursor, cascading list shadows across owners, constraint matches with planning ids, and a measured default search policy",
     "`SolverScope::remaining_time()`", "`source_strategy = \"contiguous\"`",
@@ -805,7 +811,7 @@ crates.io on 2026-10-14",
   ],
   "src/_posts/releases/2026-07-17-solverforge-0-19-x.md" => [
     "`solverforge #{CORE}` is the current core",
-    "0.31.x release note",
+    "0.32.x release note",
     "## October 2026 Core Patches (0.19.8–0.19.14)",
     "per-key occurrence counts", "arity-generic cross-join engine", "worker wakeup", "caller-owned buffers",
     "`0.19.13` | 2026-10-11",
@@ -831,7 +837,7 @@ crates.io on 2026-10-14",
     "solverforge 0.19.6",
     "solverforge 0.19.7",
     "`0.19.9` | 2026-10-08",
-    "0.31.x release note",
+    "0.32.x release note",
     "`0.19.8` | 2026-10-02",
     "`0.19.6` | 2026-09-25",
     "`0.19.7` | 2026-09-25",

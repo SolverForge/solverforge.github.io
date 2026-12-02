@@ -9,7 +9,7 @@ description: >
 ---
 
 <%= render Ui::Callout.new(title: "Historical release note", variant: "warning") do %>
-The current core release is `solverforge 0.31.5`; see the [0.31.x release note](/blog/releases/2026/11/17/solverforge-0-31-x/).
+The current core release is `solverforge 0.32.0`; see the [0.32.x release note](/blog/releases/2026/12/02/solverforge-0-32-x/).
 This post describes the 0.8.x release line. Current projects should use the
 [solverforge-cli manual](/docs/solverforge-cli/) and the
 [current architecture article](/blog/technical/2026/04/23/current-solverforge-architecture-cli-first-rust-native/).

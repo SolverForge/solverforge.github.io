@@ -10,17 +10,19 @@ weight: 2
 
 <%= render Ui::Callout.new do %>
 SolverForge is a **production-ready constraint solver** written in Rust. This
-documentation tracks the `solverforge 0.31.5` release and keeps core,
+documentation tracks the `solverforge 0.32.0` release and keeps core,
 CLI scaffold targets, UI assets, maps, and Python bindings separate.
-`cargo add solverforge` installs 0.31.5, and docs.rs serves the 0.31.5 API.
+`cargo add solverforge` installs 0.32.0, and docs.rs serves the 0.32.0 API.
 Rust `1.95` remains the workspace floor.
 
-`v0.31.5` points to `17df8afcb440f3e52918ca4e2a9c62d26fd43cb4`. Its
-[CI run](https://github.com/SolverForge/solverforge/actions/runs/46662660410)
-passed, and its [Release workflow](https://github.com/SolverForge/solverforge/actions/runs/46665768672)
+`v0.32.0` points to `a610739fbda8e37925de137588c8c4c60a5bcaff`. Its
+[CI run](https://github.com/SolverForge/solverforge/actions/runs/46841363797)
+passed, and its [Release workflow](https://github.com/SolverForge/solverforge/actions/runs/46841390403)
 re-ran CI on Linux, macOS, and Windows with the Miri, MSRV, docs, and package
 jobs, verified the release, published all nine crates to crates.io, and
-created the GitHub Release. The 0.31 line moves and constructs list element
+created the GitHub Release. The scoring engine filters join rows before
+retaining them, stores each retained key once, and lends load-balance results
+to the scorer. The 0.31 line moves and constructs list element
 groups as units, computes joint cascading groups together, rescores only the
 list-shadow rows a move changes, completes fixed fleets after Clarke-Wright,
 picks the default search effort, family weights, and construction budget
@@ -31,7 +33,7 @@ incrementally scored move at a time, in a direct pass and then an augmenting
 pass, with the optional pass's exact share of the time limit (0.31.5). Constraint matches name each entity by its planning id
 (0.29.0), describe it without a copy (0.28.0), and cascading list shadows
 follow dependencies across owners (0.30.0). See the
-[0.31.x release note](/blog/releases/2026/11/17/solverforge-0-31-x/) for the
+[0.32.x release note](/blog/releases/2026/12/02/solverforge-0-32-x/) for the
 upgrade checklist; the
 [0.30.x](/blog/releases/2026/11/15/solverforge-0-30-x/),
 [0.29.x](/blog/releases/2026/11/14/solverforge-0-29-x/), and
@@ -94,7 +96,7 @@ The current UI line is `solverforge-ui 0.9.1`, and the current maps line is
 
 | Component     | Status              | Description |
 | ------------- | ------------------- | ----------- |
-| **Rust Core** | Published; CI and release passed | Native Rust constraint solver published as `solverforge 0.31.5`: every termination criterion applied with no hidden time limit, measured automatic parallel evaluation, seeded and checked assert modes, framework partitioned search, validated configuration, replica directors built by `ScoreDirector::with_replicas`, late acceptance that keeps its history across soft-level improvements, pluggable CVRP route metrics, bounded Clarke-Wright savings, list element groups, contiguous list ruin, required assignments placed by an incrementally scored cursor, cascading list shadows across owners, constraint matches with planning ids, and a measured default search policy; Rust `1.95` |
+| **Rust Core** | Published; CI and release passed | Native Rust constraint solver published as `solverforge 0.32.0`: every termination criterion applied with no hidden time limit, measured automatic parallel evaluation, seeded and checked assert modes, framework partitioned search, validated configuration, replica directors built by `ScoreDirector::with_replicas`, late acceptance that keeps its history across soft-level improvements, pluggable CVRP route metrics, bounded Clarke-Wright savings, list element groups, contiguous list ruin, required assignments placed by an incrementally scored cursor, cascading list shadows across owners, constraint matches with planning ids, and a measured default search policy; Rust `1.95` |
 | **CLI Scaffold** | Published; CI and release passed | `solverforge-cli 4.2.2` targets `solverforge 0.31.2`, web `solverforge-ui 0.9.1` + `solverforge-maps 2.3.3`, MCP `rmcp 3.9.0`; constraints declared in `src/constraints/mod.rs` and assembled in `src/constraints/assemble.rs` |
 | **Python** | Published; CI and release passed | `solverforge-py 0.8.1` compiles dynamic CPython 3.14 models into the `solverforge 0.31.2` runtime with `solverforge-ui 0.9.1`; PyPI publishes `solverforge 0.8.1` |
 | **Worked Use Cases** | Released; tag Space syncs passed | `solverforge-hospital@3.0.6`, `solverforge-lessons@3.0.6`, `solverforge-deliveries@3.0.7`, `solverforge-fsr@3.0.7`, plus the repository-only `solverforge-furnace@4.0.3`, `solverforge-orders@0.3.5`, `solverforge-fleet@0.2.5`, `solverforge-flightcrew@0.3.6`, and `solverforge-ev@0.1.0`; all nine target `solverforge 0.31.2` and `solverforge-ui 0.9.1` |
@@ -210,7 +212,7 @@ The current UI line is `solverforge-ui 0.9.1`, and the current maps line is
 
 ## Runtime Notes
 
-- **Core runtime line**: these manuals describe `solverforge 0.31.5`, with
+- **Core runtime line**: these manuals describe `solverforge 0.32.0`, with
   Rust `1.95`. The
   published `solverforge-cli 4.2.2` package targets `solverforge 0.31.2` for
   fresh scaffolds, as 4.2.0 and 4.2.1 did; apps scaffolded by earlier releases pin older cores
@@ -298,8 +300,8 @@ The current UI line is `solverforge-ui 0.9.1`, and the current maps line is
   the first unary join; they do not typecheck on later joins. Named
   cross `Bi`, `Tri`, `Quad`, and `Penta` adapters use the same typed operator
   tree; `stream::cross::Penta::join` continues into `stream::chain::Chain` with no fixed arity
-  ceiling. That continuation discards an authored penta filter; apply it on the
-  returned `Chain`. Same-source `PentaConstraintStream` is terminal. Fluent
+  ceiling and preserves the authored penta filter. Same-source
+  `PentaConstraintStream` is terminal. Fluent
   targets implement `CollectionExtract`, including filtered unary streams;
   arbitrary derived producers belong at the low-level `JoinNode` boundary.
   Grouped results can join another collection. Equality, comparison,

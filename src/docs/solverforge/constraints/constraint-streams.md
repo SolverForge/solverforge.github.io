@@ -263,8 +263,8 @@ using it at a continuation produces a type mismatch (`E0631`). Use `equal_on`
 and choose the prior binding explicitly. These signatures describe the tagged
 fluent source documentation.
 
-Continuing from cross `Penta` drops an authored penta filter; apply the row
-filter on the returned `Chain` instead. Same-source
+Continuing from cross `Penta` carries its row filter into the returned
+`Chain`. Same-source
 `PentaConstraintStream` is terminal and has no join continuation.
 
 `Tri`, `Quad`, and `Penta` keep value-oriented filter and weight closures with

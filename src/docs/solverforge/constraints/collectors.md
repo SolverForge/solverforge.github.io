@@ -83,9 +83,10 @@ Streams::new()
 
 ### `load_balance(key_fn, metric_fn)`
 
-Measures load imbalance across a grouping key. Returns a `LoadBalance<K>` with
-an unfairness metric. Here the group is a day and the balanced key is the
-employee:
+Measures load imbalance within a group. The scoring callback borrows a
+`LoadBalance<K>`: `unfairness()` returns the imbalance, `load(&key)` returns
+one item's total as `Option<i64>`, and `loads()` iterates over `(&K, i64)`
+entries. Here the group is a day and the balanced key is the employee:
 
 <!-- rust: crate=schedule in=example -->
 ```rust

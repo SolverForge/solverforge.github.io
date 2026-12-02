@@ -13,7 +13,7 @@ crates.io (2026-10-12 through 2026-10-13). The line starts with accepted-count
 foraging and covers patches through `0.20.4`. Rust `1.95` remains the workspace
 floor. For the current
 manuals, use the [core overview](/docs/solverforge/) and
-[0.31.x release note](/blog/releases/2026/11/17/solverforge-0-31-x/).
+[0.32.x release note](/blog/releases/2026/12/02/solverforge-0-32-x/).
 
 ## What Changed
 

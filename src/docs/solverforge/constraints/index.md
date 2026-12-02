@@ -41,8 +41,7 @@ borrowed left row and a right `Leaf` view; read fields through `.entity`.
 Plain entity-closure `equal_bi` is for the first join, not a continuation.
 `Tri`, `Quad`, and `Penta` provide named
 cross-stream arity adapters; cross `Penta::join` continues into `Chain` at
-arbitrary depth. That continuation drops an authored penta filter; apply the row
-filter on the returned `Chain`. Same-source
+arbitrary depth and preserves the authored penta filter. Same-source
 `PentaConstraintStream` is terminal.
 Direct pair scoring, chained joins, existence, flattening, and unary complemented
 groups execute through concrete `stream::relational::operator` trees and the shared
@@ -70,7 +69,7 @@ the short name.
 
 Every example in the Constraints pages runs against this shift-scheduling
 model. Start a binary crate with `cargo new` and
-`cargo add solverforge@=0.31.5`, then add these files.
+`cargo add solverforge@=0.32.0`, then add these files.
 
 `src/domain/mod.rs` registers the model. `planning_model!` accepts only
 `mod name;` and `pub use ...;` items, and every planning type must be

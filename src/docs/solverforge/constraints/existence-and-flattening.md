@@ -150,9 +150,10 @@ and `take` check the table length before calling `grow`, then mark a key's
 first touch directly. A key enters the touched list at most once per event,
 even when several right-side contributions change its count.
 Growth is still possible when a key exceeds the current table length; this is
-not an allocation-free update guarantee. Hash-key storage and the public
-existence methods are unchanged. See the
-[tagged count-state implementation](https://github.com/SolverForge/solverforge/blob/v0.31.5/crates/solverforge-scoring/src/stream/relational/count_state.rs).
+not an allocation-free update guarantee. For other key types, a hash table
+owns each key once. Row contributions and the touched list refer to the key
+by slot. See the
+[tagged count-state implementation](https://github.com/SolverForge/solverforge/blob/v0.32.0/crates/solverforge-scoring/src/stream/relational/count_state.rs).
 
 These are internal representation and allocation changes, not a change to
 membership: semi/anti joins still publish left rows according to whether any

@@ -232,7 +232,7 @@ Bundle CI passed at the final app tag, `solverforge-orders@0.3.4`
 
 On November 18 every app released on `solverforge 0.31.2` and
 `solverforge-ui 0.9.1`, and the bundle gained a ninth app; see the
-[0.31.x release note](/blog/releases/2026/11/17/solverforge-0-31-x/). Each app
+[0.32.x release note](/blog/releases/2026/12/02/solverforge-0-32-x/). Each app
 moves its `solverforge` dependency, its lockfile, and the `[runtime]` lines of
 `solverforge.app.toml` to 0.31.2; Field service and Fleet also pin
 `solverforge-core 0.31.2`, and Deliveries and Field service move to

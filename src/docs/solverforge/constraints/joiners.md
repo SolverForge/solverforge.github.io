@@ -359,8 +359,10 @@ For the first unary keyed equality cross-join, apply nullable-row filters on
 both unary inputs before `join((target, equal_bi(...)))`. Left unary membership
 is checked before key extraction and pair creation; a filtered unary right
 target preserves its own membership. Original indexes and incremental change
-metadata are retained. A post-join filter only filters joined rows and does not
-prevent key extraction. This left-source pushdown is not implemented for
+metadata are retained. The join evaluates an authored row filter after finding
+candidate pairs and retains only accepted pairs. A row filter does not prevent
+key extraction; use an input filter when the condition applies to one source.
+This left-source pushdown is not implemented for
 comparison, overlap, composed-condition (`.and(...)`), predicate, or same-source
 self-join dispatch.
 
@@ -368,9 +370,9 @@ Fluent right-hand targets implement `CollectionExtract`, including filtered
 unary streams. Compatible arbitrary derived producers belong at the low-level
 `JoinNode` input boundary, not as interchangeable fluent targets.
 
-`stream::cross::Penta::join` drops the authored penta filter; apply the row
-filter on the returned `Chain` instead. Same-source `PentaConstraintStream` is
-terminal. These are distinct APIs despite sharing the five-source name.
+`stream::cross::Penta::join` carries the authored penta filter into the
+returned `Chain`. The next join reads only the five-source rows that pass it.
+Same-source `PentaConstraintStream` is terminal.
 
 ## Performance Note
 

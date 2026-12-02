@@ -12,7 +12,7 @@ description: >
 
 <%= render Ui::Callout.new(title: "Historical release note", variant: "warning") do %>
 This post records an older core line. The current core release is
-`solverforge 0.31.5`; see the [0.31.x release note](/blog/releases/2026/11/17/solverforge-0-31-x/).
+`solverforge 0.32.0`; see the [0.32.x release note](/blog/releases/2026/12/02/solverforge-0-32-x/).
 <% end %>
 
 **solverforge 0.30.x** follows `solverforge 0.29.0`; the line was published on
@@ -129,7 +129,7 @@ succeeded.
 ## Where to read next
 
 Read [List Variables](/docs/solverforge/modeling/list-variables/#cascading-shadows-across-lists)
-and the [0.31.x release note](/blog/releases/2026/11/17/solverforge-0-31-x/)
+and the [0.32.x release note](/blog/releases/2026/12/02/solverforge-0-32-x/)
 for the current line. The
 [0.30.0 compare](https://github.com/SolverForge/solverforge/compare/v0.29.0...v0.30.0)
 and the [0.30.1 compare](https://github.com/SolverForge/solverforge/compare/v0.30.0...v0.30.1)
