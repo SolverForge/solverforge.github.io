@@ -53,7 +53,9 @@ class Benchmark::Scale < Bridgetown::Component
 
   def fill(metric, value)
     max = metric.fetch("max")
-    return nil if value.nil? || max.nil? || max.zero?
+    return nil if value.nil? || max.nil?
+    # Every solver measured zero: each bar is a measured zero, not a missing value.
+    return 0.0 if max.zero?
 
     (100.0 * value / max).round(2)
   end
