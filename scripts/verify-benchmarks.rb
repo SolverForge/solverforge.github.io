@@ -142,7 +142,13 @@ class BenchmarkSnapshotTest
           hard, soft = parse.call(raw["score"])
           assert_equal([hard, soft], [row["hard_violations"], row["soft_cost"]])
           native = raw.fetch("native")
-          assert_equal(native.fetch("shifts") - native.fetch("unassigned_shifts"), row.fetch("assigned")) if native.key?("unassigned_shifts")
+          if native["termination_status"] == "solution_returned" && native.key?("shifts")
+            assert_equal(native.fetch("shifts"), row.fetch("assigned"))
+          elsif native.key?("unassigned_shifts")
+            assert_equal(native.fetch("shifts") - native.fetch("unassigned_shifts"), row.fetch("assigned"))
+          else
+            assert(!row.key?("assigned"), "#{row.fetch('solver')} returned no roster but shows assigned shifts")
+          end
         end
       end
     end

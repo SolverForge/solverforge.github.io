@@ -1029,7 +1029,8 @@ function checkScaleProblem(problem, section) {
     const rows = outcomes.filter((row) => row.instance === instance).map((row) => {
       const [hard, soft] = parse(row.score);
       const values = row.score ? { hard_violations: hard, soft_cost: soft } : {};
-      if ("unassigned_shifts" in row.native) values.assigned = row.native.shifts - row.native.unassigned_shifts;
+      if (row.native.termination_status === "solution_returned" && "shifts" in row.native) values.assigned = row.native.shifts;
+      else if ("unassigned_shifts" in row.native) values.assigned = row.native.shifts - row.native.unassigned_shifts;
       return { solver: row.solver, hard, soft, values };
     }).sort((a, b) => a.hard - b.hard || a.soft - b.soft || a.solver.localeCompare(b.solver));
     const order = rows.map((row) => row.solver).join("|");

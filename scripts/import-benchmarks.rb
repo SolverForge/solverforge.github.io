@@ -123,7 +123,11 @@ module BenchmarkImport
           "hard_violations" => match && -Integer(match[1]), "soft_cost" => match && -Integer(match[2]),
           "seconds" => row.fetch("actual_time_seconds")
         }
-        if native.key?("unassigned_shifts")
+        # A returned roster has every shift assigned: the wrappers reject any
+        # roster with an unassigned shift and record the count instead.
+        if native["termination_status"] == "solution_returned" && native.key?("shifts")
+          entry["assigned"] = native.fetch("shifts")
+        elsif native.key?("unassigned_shifts")
           entry["assigned"] = native.fetch("shifts") - native.fetch("unassigned_shifts")
         end
         entry
