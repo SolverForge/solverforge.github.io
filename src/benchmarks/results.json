@@ -28,13 +28,13 @@
       "benchmark_category": "list_variable"
     },
     {
-      "id": "01e30bc7-0dcb-47b2-8aa3-d75136749fa2",
+      "id": "4a15b4a4-cee1-43fa-8da4-7262ae5aa4d8",
       "benchmark_name": "delivery-scale",
-      "completed_at": "2026-11-29T06:15:46.919539+00:00",
+      "completed_at": "2026-12-01T18:25:51.704762+00:00",
       "run_kind": "candidate",
       "nightly": true,
       "result_count": 4,
-      "git_commit": "5e169af5d1d3d23c7b940a3eab36a37392489327",
+      "git_commit": "6aa5acc9d28d6ac1a7d215348003f69dc5ae2fa9",
       "git_dirty": false,
       "solvers": [
         "solverforge",
@@ -71,13 +71,13 @@
       "benchmark_category": "scalar_variable"
     },
     {
-      "id": "29cb8777-c868-45b2-ba91-65951987a527",
+      "id": "0801051f-f21d-43f1-baee-b6c25a90598c",
       "benchmark_name": "hospital-scale",
-      "completed_at": "2026-11-29T06:10:32.718091+00:00",
+      "completed_at": "2026-12-01T18:20:34.918158+00:00",
       "run_kind": "candidate",
       "nightly": true,
       "result_count": 3,
-      "git_commit": "5e169af5d1d3d23c7b940a3eab36a37392489327",
+      "git_commit": "6aa5acc9d28d6ac1a7d215348003f69dc5ae2fa9",
       "git_dirty": false,
       "solvers": [
         "solverforge",
@@ -37915,7 +37915,7 @@
       "error": false
     },
     {
-      "run_id": "01e30bc7-0dcb-47b2-8aa3-d75136749fa2",
+      "run_id": "4a15b4a4-cee1-43fa-8da4-7262ae5aa4d8",
       "benchmark_name": "delivery-scale",
       "dataset": "SolverForge delivery-scale synthetic",
       "dataset_set": "canonical",
@@ -37924,16 +37924,16 @@
       "solver_version": "9.15.6755",
       "time_limit_seconds": 300,
       "hard_feasible": true,
-      "cost": 1136075,
+      "cost": 1135959,
       "reference_cost": null,
       "quality_ratio": null,
-      "actual_time_seconds": 300.2199610339994,
+      "actual_time_seconds": 300.31455037600244,
       "wall_time_over_limit": false,
       "watchdog_killed": false,
       "error": false
     },
     {
-      "run_id": "01e30bc7-0dcb-47b2-8aa3-d75136749fa2",
+      "run_id": "4a15b4a4-cee1-43fa-8da4-7262ae5aa4d8",
       "benchmark_name": "delivery-scale",
       "dataset": "SolverForge delivery-scale synthetic",
       "dataset_set": "canonical",
@@ -37945,31 +37945,31 @@
       "cost": 655794,
       "reference_cost": null,
       "quality_ratio": null,
-      "actual_time_seconds": 322.75149004299965,
+      "actual_time_seconds": 325.72654098799103,
       "wall_time_over_limit": false,
       "watchdog_killed": false,
       "error": false
     },
     {
-      "run_id": "01e30bc7-0dcb-47b2-8aa3-d75136749fa2",
+      "run_id": "4a15b4a4-cee1-43fa-8da4-7262ae5aa4d8",
       "benchmark_name": "delivery-scale",
       "dataset": "SolverForge delivery-scale synthetic",
       "dataset_set": "canonical",
       "instance": "ds-s10000",
       "solver": "solverforge",
-      "solver_version": "0.31.4",
+      "solver_version": "0.31.5",
       "time_limit_seconds": 300,
       "hard_feasible": true,
-      "cost": 759616,
+      "cost": 760736,
       "reference_cost": null,
       "quality_ratio": null,
-      "actual_time_seconds": 301.14017143800083,
+      "actual_time_seconds": 301.1275883729977,
       "wall_time_over_limit": false,
       "watchdog_killed": false,
       "error": false
     },
     {
-      "run_id": "01e30bc7-0dcb-47b2-8aa3-d75136749fa2",
+      "run_id": "4a15b4a4-cee1-43fa-8da4-7262ae5aa4d8",
       "benchmark_name": "delivery-scale",
       "dataset": "SolverForge delivery-scale synthetic",
       "dataset_set": "canonical",
@@ -37981,7 +37981,7 @@
       "cost": null,
       "reference_cost": null,
       "quality_ratio": null,
-      "actual_time_seconds": 301.44956539800114,
+      "actual_time_seconds": 301.4748501799768,
       "wall_time_over_limit": false,
       "watchdog_killed": false,
       "error": true
@@ -47977,7 +47977,7 @@
       "error": false
     },
     {
-      "run_id": "29cb8777-c868-45b2-ba91-65951987a527",
+      "run_id": "0801051f-f21d-43f1-baee-b6c25a90598c",
       "benchmark_name": "hospital-scale",
       "dataset": "SolverForge hospital-scale synthetic",
       "dataset_set": "canonical",
@@ -47989,31 +47989,31 @@
       "cost": null,
       "reference_cost": null,
       "quality_ratio": null,
-      "actual_time_seconds": 301.9114061930013,
+      "actual_time_seconds": 302.0812098699971,
       "wall_time_over_limit": false,
       "watchdog_killed": false,
       "error": true
     },
     {
-      "run_id": "29cb8777-c868-45b2-ba91-65951987a527",
+      "run_id": "0801051f-f21d-43f1-baee-b6c25a90598c",
       "benchmark_name": "hospital-scale",
       "dataset": "SolverForge hospital-scale synthetic",
       "dataset_set": "canonical",
       "instance": "hs-e10000-s100000",
       "solver": "solverforge",
-      "solver_version": "0.31.4",
+      "solver_version": "0.31.5",
       "time_limit_seconds": 300,
-      "hard_feasible": true,
-      "cost": 2358120,
+      "hard_feasible": null,
+      "cost": null,
       "reference_cost": null,
       "quality_ratio": null,
-      "actual_time_seconds": 302.09884147199773,
+      "actual_time_seconds": 302.13651582499733,
       "wall_time_over_limit": false,
       "watchdog_killed": false,
-      "error": false
+      "error": true
     },
     {
-      "run_id": "29cb8777-c868-45b2-ba91-65951987a527",
+      "run_id": "0801051f-f21d-43f1-baee-b6c25a90598c",
       "benchmark_name": "hospital-scale",
       "dataset": "SolverForge hospital-scale synthetic",
       "dataset_set": "canonical",
@@ -48025,7 +48025,7 @@
       "cost": null,
       "reference_cost": null,
       "quality_ratio": null,
-      "actual_time_seconds": 306.1512296469991,
+      "actual_time_seconds": 306.5524763769936,
       "wall_time_over_limit": false,
       "watchdog_killed": false,
       "error": true
@@ -91773,12 +91773,12 @@
   ],
   "scale_outcomes": [
     {
-      "run_id": "01e30bc7-0dcb-47b2-8aa3-d75136749fa2",
+      "run_id": "4a15b4a4-cee1-43fa-8da4-7262ae5aa4d8",
       "benchmark_name": "delivery-scale",
       "instance": "ds-s10000",
       "solver": "ortools",
       "time_limit_seconds": 300,
-      "score": "0hard/-1136075soft",
+      "score": "0hard/-1135959soft",
       "native": {
         "vehicles": 239,
         "deliveries": 10000,
@@ -91789,7 +91789,7 @@
       }
     },
     {
-      "run_id": "01e30bc7-0dcb-47b2-8aa3-d75136749fa2",
+      "run_id": "4a15b4a4-cee1-43fa-8da4-7262ae5aa4d8",
       "benchmark_name": "delivery-scale",
       "instance": "ds-s10000",
       "solver": "pyvrp",
@@ -91805,12 +91805,12 @@
       }
     },
     {
-      "run_id": "01e30bc7-0dcb-47b2-8aa3-d75136749fa2",
+      "run_id": "4a15b4a4-cee1-43fa-8da4-7262ae5aa4d8",
       "benchmark_name": "delivery-scale",
       "instance": "ds-s10000",
       "solver": "solverforge",
       "time_limit_seconds": 300,
-      "score": "0hard/-759616soft",
+      "score": "0hard/-760736soft",
       "native": {
         "vehicles": 239,
         "deliveries": 10000,
@@ -91821,12 +91821,12 @@
       }
     },
     {
-      "run_id": "01e30bc7-0dcb-47b2-8aa3-d75136749fa2",
+      "run_id": "4a15b4a4-cee1-43fa-8da4-7262ae5aa4d8",
       "benchmark_name": "delivery-scale",
       "instance": "ds-s10000",
       "solver": "timefold",
       "time_limit_seconds": 300,
-      "score": "-56hard/-4410153soft",
+      "score": "-56hard/-4413112soft",
       "native": {
         "vehicles": 239,
         "deliveries": 10000,
@@ -91837,7 +91837,7 @@
       }
     },
     {
-      "run_id": "29cb8777-c868-45b2-ba91-65951987a527",
+      "run_id": "0801051f-f21d-43f1-baee-b6c25a90598c",
       "benchmark_name": "hospital-scale",
       "instance": "hs-e10000-s100000",
       "solver": "ortools",
@@ -91849,46 +91849,47 @@
         "slot_types": 2062,
         "generator_version": 1,
         "termination_status": "no_incumbent",
-        "cp_sat_num_branches": 2527610,
+        "cp_sat_num_branches": 2527494,
         "cp_sat_num_conflicts": 0,
         "native_solver_status": "UNKNOWN",
         "cp_sat_model_variables": 1629507,
         "cp_sat_model_constraints": 1244878,
-        "cp_sat_user_time_seconds": 300.387020316,
-        "cp_sat_wall_time_seconds": 300.387020275
+        "cp_sat_user_time_seconds": 300.419191279,
+        "cp_sat_wall_time_seconds": 300.41919123
       }
     },
     {
-      "run_id": "29cb8777-c868-45b2-ba91-65951987a527",
+      "run_id": "0801051f-f21d-43f1-baee-b6c25a90598c",
       "benchmark_name": "hospital-scale",
       "instance": "hs-e10000-s100000",
       "solver": "solverforge",
       "time_limit_seconds": 300,
-      "score": "0hard/-2358120soft",
+      "score": "-760hard/-2321546soft",
       "native": {
         "shifts": 100000,
         "employees": 10000,
-        "score_drift": false,
         "generator_version": 1,
-        "termination_status": "solution_returned",
-        "validator_model_delta": 0
+        "unassigned_shifts": 760,
+        "termination_status": "no_solution",
+        "native_reported_score": "-760hard/-2321546soft",
+        "native_hard_violations": 760
       }
     },
     {
-      "run_id": "29cb8777-c868-45b2-ba91-65951987a527",
+      "run_id": "0801051f-f21d-43f1-baee-b6c25a90598c",
       "benchmark_name": "hospital-scale",
       "instance": "hs-e10000-s100000",
       "solver": "timefold",
       "time_limit_seconds": 300,
-      "score": "-15579hard/-593521soft",
+      "score": "-14214hard/-615862soft",
       "native": {
         "shifts": 100000,
         "employees": 10000,
         "generator_version": 1,
-        "unassigned_shifts": 15579,
+        "unassigned_shifts": 14214,
         "termination_status": "no_solution",
-        "native_reported_score": "-15579hard/-593521soft",
-        "native_hard_violations": 15579
+        "native_reported_score": "-14214hard/-615862soft",
+        "native_hard_violations": 14214
       }
     }
   ],

@@ -1184,9 +1184,9 @@
       "first_feasible_gates": {
         "solverforge": {
           "counts": {
-            "300": 1
+            "300": 0
           },
-          "never": 0
+          "never": 1
         },
         "timefold": {
           "counts": {
@@ -1201,13 +1201,13 @@
           "never": 1
         }
       },
-      "id": "29cb8777-c868-45b2-ba91-65951987a527",
+      "id": "0801051f-f21d-43f1-baee-b6c25a90598c",
       "benchmark_name": "hospital-scale",
-      "completed_at": "2026-11-29T06:10:32.718091+00:00",
+      "completed_at": "2026-12-01T18:20:34.918158+00:00",
       "run_kind": "candidate",
       "nightly": true,
       "result_count": 3,
-      "git_commit": "5e169af5d1d3d23c7b940a3eab36a37392489327",
+      "git_commit": "6aa5acc9d28d6ac1a7d215348003f69dc5ae2fa9",
       "git_dirty": false,
       "time_limits_seconds": [
         300
@@ -1234,7 +1234,7 @@
           "feasible_time_samples": 0,
           "gap_percent": null,
           "mean_cost": null,
-          "mean_seconds": 301.9114061930013,
+          "mean_seconds": 302.0812098699971,
           "mean_feasible_seconds": null,
           "errors": 1,
           "over_budget": 0
@@ -1242,17 +1242,17 @@
         {
           "budget": 300,
           "solver": "solverforge",
-          "version": "0.31.4",
+          "version": "0.31.5",
           "total": 1,
-          "feasible": 1,
+          "feasible": 0,
           "quality_samples": 0,
-          "cost_samples": 1,
-          "feasible_time_samples": 1,
+          "cost_samples": 0,
+          "feasible_time_samples": 0,
           "gap_percent": null,
-          "mean_cost": 2358120.0,
-          "mean_seconds": 302.09884147199773,
-          "mean_feasible_seconds": 302.09884147199773,
-          "errors": 0,
+          "mean_cost": null,
+          "mean_seconds": 302.13651582499733,
+          "mean_feasible_seconds": null,
+          "errors": 1,
           "over_budget": 0
         },
         {
@@ -1266,7 +1266,7 @@
           "feasible_time_samples": 0,
           "gap_percent": null,
           "mean_cost": null,
-          "mean_seconds": 306.1512296469991,
+          "mean_seconds": 306.5524763769936,
           "mean_feasible_seconds": null,
           "errors": 1,
           "over_budget": 0
@@ -1311,22 +1311,23 @@
             "rows": [
               {
                 "solver": "solverforge",
-                "version": "0.31.4",
-                "score": "0hard/-2358120soft",
-                "feasible": true,
-                "hard_violations": 0,
-                "soft_cost": 2358120,
-                "seconds": 302.09884147199773
+                "version": "0.31.5",
+                "score": "-760hard/-2321546soft",
+                "feasible": false,
+                "hard_violations": 760,
+                "soft_cost": 2321546,
+                "seconds": 302.13651582499733,
+                "assigned": 99240
               },
               {
                 "solver": "timefold",
                 "version": "2.8.0",
-                "score": "-15579hard/-593521soft",
+                "score": "-14214hard/-615862soft",
                 "feasible": false,
-                "hard_violations": 15579,
-                "soft_cost": 593521,
-                "seconds": 306.1512296469991,
-                "assigned": 84421
+                "hard_violations": 14214,
+                "soft_cost": 615862,
+                "seconds": 306.5524763769936,
+                "assigned": 85786
               },
               {
                 "solver": "ortools",
@@ -1335,7 +1336,7 @@
                 "feasible": false,
                 "hard_violations": null,
                 "soft_cost": null,
-                "seconds": 301.9114061930013
+                "seconds": 302.0812098699971
               }
             ]
           }
@@ -1369,13 +1370,13 @@
           "never": 0
         }
       },
-      "id": "01e30bc7-0dcb-47b2-8aa3-d75136749fa2",
+      "id": "4a15b4a4-cee1-43fa-8da4-7262ae5aa4d8",
       "benchmark_name": "delivery-scale",
-      "completed_at": "2026-11-29T06:15:46.919539+00:00",
+      "completed_at": "2026-12-01T18:25:51.704762+00:00",
       "run_kind": "candidate",
       "nightly": true,
       "result_count": 4,
-      "git_commit": "5e169af5d1d3d23c7b940a3eab36a37392489327",
+      "git_commit": "6aa5acc9d28d6ac1a7d215348003f69dc5ae2fa9",
       "git_dirty": false,
       "time_limits_seconds": [
         300
@@ -1401,9 +1402,9 @@
           "cost_samples": 1,
           "feasible_time_samples": 1,
           "gap_percent": null,
-          "mean_cost": 1136075.0,
-          "mean_seconds": 300.2199610339994,
-          "mean_feasible_seconds": 300.2199610339994,
+          "mean_cost": 1135959.0,
+          "mean_seconds": 300.31455037600244,
+          "mean_feasible_seconds": 300.31455037600244,
           "errors": 0,
           "over_budget": 0
         },
@@ -1418,24 +1419,24 @@
           "feasible_time_samples": 1,
           "gap_percent": null,
           "mean_cost": 655794.0,
-          "mean_seconds": 322.75149004299965,
-          "mean_feasible_seconds": 322.75149004299965,
+          "mean_seconds": 325.72654098799103,
+          "mean_feasible_seconds": 325.72654098799103,
           "errors": 0,
           "over_budget": 0
         },
         {
           "budget": 300,
           "solver": "solverforge",
-          "version": "0.31.4",
+          "version": "0.31.5",
           "total": 1,
           "feasible": 1,
           "quality_samples": 0,
           "cost_samples": 1,
           "feasible_time_samples": 1,
           "gap_percent": null,
-          "mean_cost": 759616.0,
-          "mean_seconds": 301.14017143800083,
-          "mean_feasible_seconds": 301.14017143800083,
+          "mean_cost": 760736.0,
+          "mean_seconds": 301.1275883729977,
+          "mean_feasible_seconds": 301.1275883729977,
           "errors": 0,
           "over_budget": 0
         },
@@ -1450,7 +1451,7 @@
           "feasible_time_samples": 0,
           "gap_percent": null,
           "mean_cost": null,
-          "mean_seconds": 301.44956539800114,
+          "mean_seconds": 301.4748501799768,
           "mean_feasible_seconds": null,
           "errors": 1,
           "over_budget": 0
@@ -1499,7 +1500,7 @@
                 "better": "lower",
                 "unit": "s",
                 "note": "Driving seconds over every route, depot to depot. Lower is better.",
-                "max": 4410153
+                "max": 4413112
               }
             ],
             "rows": [
@@ -1510,34 +1511,34 @@
                 "feasible": true,
                 "hard_violations": 0,
                 "soft_cost": 655794,
-                "seconds": 322.75149004299965
+                "seconds": 325.72654098799103
               },
               {
                 "solver": "solverforge",
-                "version": "0.31.4",
-                "score": "0hard/-759616soft",
+                "version": "0.31.5",
+                "score": "0hard/-760736soft",
                 "feasible": true,
                 "hard_violations": 0,
-                "soft_cost": 759616,
-                "seconds": 301.14017143800083
+                "soft_cost": 760736,
+                "seconds": 301.1275883729977
               },
               {
                 "solver": "ortools",
                 "version": "9.15.6755",
-                "score": "0hard/-1136075soft",
+                "score": "0hard/-1135959soft",
                 "feasible": true,
                 "hard_violations": 0,
-                "soft_cost": 1136075,
-                "seconds": 300.2199610339994
+                "soft_cost": 1135959,
+                "seconds": 300.31455037600244
               },
               {
                 "solver": "timefold",
                 "version": "2.8.0",
-                "score": "-56hard/-4410153soft",
+                "score": "-56hard/-4413112soft",
                 "feasible": false,
                 "hard_violations": 56,
-                "soft_cost": 4410153,
-                "seconds": 301.44956539800114
+                "soft_cost": 4413112,
+                "seconds": 301.4748501799768
               }
             ]
           }
