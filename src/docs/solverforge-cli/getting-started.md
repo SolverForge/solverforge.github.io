@@ -49,13 +49,13 @@ solverforge --version
 output names the CLI and every crate a new project depends on:
 
 ```text
-solverforge solverforge-cli 4.2.2
-CLI version: 4.2.2
-Scaffold runtime target: SolverForge crate target 0.31.2
+solverforge solverforge-cli 4.3.0
+CLI version: 4.3.0
+Scaffold runtime target: SolverForge crate target 0.32.1
 Scaffold UI target: solverforge-ui 0.9.1
 Scaffold maps target: solverforge-maps 2.3.3
 Scaffold MCP target: rmcp 3.9.0
-Runtime source: crates.io: solverforge 0.31.2
+Runtime source: crates.io: solverforge 0.32.1
 UI source: crates.io: solverforge-ui 0.9.1
 Maps source: crates.io: solverforge-maps 2.3.3
 MCP source: crates.io: rmcp 3.9.0

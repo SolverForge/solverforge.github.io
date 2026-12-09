@@ -9,6 +9,12 @@ description: >
   `check` and `config set` load solver.toml with the runtime's own parser.
 ---
 
+<%= render Ui::Callout.new(title: "Historical release note", variant: "warning") do %>
+This post records an older CLI line. The current CLI is `solverforge-cli 4.3.0`,
+which scaffolds `solverforge 0.32.1` with the same project layout; see the
+[4.3.x CLI release note](/blog/releases/2026/12/09/solverforge-cli-4-3-x/).
+<% end %>
+
 **solverforge-cli 4.2.2 was published on November 21, 2026**, a day after
 `4.2.1`. `solverforge-cli 4.2.2` targets
 `solverforge 0.31.2`, as 4.2.0 and 4.2.1 do, and 4.1.0 targets `solverforge 0.31.1`. All of them keep
@@ -61,7 +67,7 @@ with `cannot set` and the dotted key, for example
 | Surface | Version | Role |
 | ------- | ------- | ---- |
 | CLI | `solverforge-cli 4.2.2` | Fresh scaffolds target `solverforge 0.31.2` |
-| Runtime | `solverforge 0.32.0` | Current core release; fresh scaffolds pin `0.31.2`. See the [0.32.x release note](/blog/releases/2026/12/02/solverforge-0-32-x/) |
+| Runtime | `solverforge 0.31.2` | Scaffold target of the 4.2 line. The current core is `solverforge 0.32.1`; see the [0.32.x release note](/blog/releases/2026/12/02/solverforge-0-32-x/) |
 | Previous CLI line | `solverforge-cli 4.0.4` | Scaffolds `solverforge 0.26.1` with the same project layout; see the [4.0.x release note](/blog/releases/2026/11/10/solverforge-cli-4-0-x/) |
 | Web UI | `solverforge-ui 0.9.1` | Web shell only |
 | Maps | `solverforge-maps 2.3.3` | Web shell only |

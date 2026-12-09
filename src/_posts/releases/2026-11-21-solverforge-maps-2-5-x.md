@@ -59,7 +59,7 @@ cached network of the same mode. Car keys are unchanged, so regions cached by
 | Product | Version | Maps dependency |
 | ------- | ------- | --------------- |
 | `solverforge-maps` | `2.5.0` | current |
-| `solverforge-cli` web scaffold | `4.2.2` | `solverforge-maps = { version = "2.3.3" }`, which resolves to `2.5.0` |
+| `solverforge-cli` web scaffold | `4.3.0` | `solverforge-maps = { version = "2.3.3" }`, which resolves to `2.5.0` |
 | `solverforge-deliveries` | `3.0.1` | `solverforge-maps 2.1.5` |
 | `solverforge-fsr` | `3.0.1` | `solverforge-maps 2.1.5` |
 

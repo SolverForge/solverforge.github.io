@@ -15,7 +15,8 @@ NOTE_CORE_28 = "/blog/releases/2026/11/14/solverforge-0-28-x/"
 NOTE_CORE_27 = "/blog/releases/2026/11/13/solverforge-0-27-x/"
 NOTE_CORE_26 = "/blog/releases/2026/11/10/solverforge-0-26-x/"
 NOTE_CORE_25 = "/blog/releases/2026/11/09/solverforge-0-25-x/"
-NOTE_CLI = "/blog/releases/2026/11/18/solverforge-cli-4-1-4-2-x/"
+NOTE_CLI = "/blog/releases/2026/12/09/solverforge-cli-4-3-x/"
+NOTE_CLI_42 = "/blog/releases/2026/11/18/solverforge-cli-4-1-4-2-x/"
 NOTE_CLI_40 = "/blog/releases/2026/11/10/solverforge-cli-4-0-x/"
 NOTE_CLI_39 = "/blog/releases/2026/11/09/solverforge-cli-3-9-x/"
 NOTE_APPS = "/blog/releases/2026/11/03/solverforge-usecases-3-0/"
@@ -29,8 +30,8 @@ REQUIRED_TEXT = {
   "scripts/verify-cli-release.rb" => [
     "EXPECTED_CLI_VERSION = ReleasePins::CLI", "EXPECTED_RUNTIME_VERSION = ReleasePins::CLI_SCAFFOLD_RUNTIME",
     'EXPECTED_MCP_VERSION = "3.9.0"',
-    "bd0b5427cc985067a905d4a9361a9fc160429551",
-    "84ae9fc20bb838d42e7954404c5adf24ca9ee47f13b6e7a3a2da0e66641762c7",
+    "125317e6362176210777d7dc7c838450a629f681",
+    "71de0aa907cb5c6bc0ad4ca092456be3e67e7971c1901da93fa5b6bea884c07e",
     "pub resolved_phase_plan: Option<CandidateTracePhasePlanDto>",
     "super::assigned::constraint()", "module roots may hold only module declarations",
     "pub phases: Vec<PhaseTelemetryDto>", "pub moves_speculative: u64",
@@ -65,7 +66,7 @@ REQUIRED_TEXT = {
     "`cargo add solverforge` installed 0.31.5", "docs.rs serves the 0.31.5\nAPI",
     "| Core runtime | `solverforge 0.31.5` |",
     "| CLI | `solverforge-cli #{CLI}` | Fresh scaffolds target core `#{CLI_RUNTIME}`",
-    "`solverforge-cli #{CLI}` scaffolds\n#{CLI_RUNTIME}, and the nine worked use cases pin #{APP_RUNTIME}",
+    "`solverforge-cli #{CLI}` scaffolds\n#{CLI_RUNTIME} (4.2.x scaffolded 0.31.2), and the nine worked use cases pin #{APP_RUNTIME}",
     "All nine pin core `#{APP_RUNTIME}` and UI `0.9.1`", "#november-18-releases-solverforge-0312",
     "`0.31.2` | 2026-11-17", "`0.31.1` | 2026-11-17", "`0.31.0` | 2026-11-17",
     "c2d4fa27bf0081a6b0db6a0c5ca5961802a3b93a", "f5b6940b80070446130a11b9288ae11c7f6b662800fe92afc2a36071bc729bdf",
@@ -131,11 +132,22 @@ REQUIRED_TEXT = {
     "https://github.com/SolverForge/solverforge/pull/260", "https://github.com/SolverForge/solverforge/pull/262",
     "https://github.com/SolverForge/solverforge/pull/264", "compare/v0.27.0...v0.28.0"
   ],
-  "src/_posts/releases/2026-11-18-solverforge-cli-4-1-4-2-x.md" => [
-    "**solverforge-cli #{CLI} was published on November 21, 2026**",
-    "`solverforge-cli #{CLI}` targets\n`solverforge #{CLI_RUNTIME}`",
+  "src/_posts/releases/2026-12-09-solverforge-cli-4-3-x.md" => [
+    "**solverforge-cli #{CLI} was published on December 9, 2026.**",
+    "`solverforge-cli #{CLI}` targets `solverforge #{CLI_RUNTIME}`",
     "| CLI | `solverforge-cli #{CLI}` | Fresh scaffolds target `solverforge #{CLI_RUNTIME}` |",
-    "`#{CLI}` | 2026-11-21", "`4.2.1` | 2026-11-20", "`4.2.0` | 2026-11-18", "`4.1.0` | 2026-11-17", "8a5c3e206fcbcffb5c44f68b5b23f29d263c185d",
+    "`#{CLI}` | 2026-12-09", "125317e6362176210777d7dc7c838450a629f681",
+    "71de0aa907cb5c6bc0ad4ca092456be3e67e7971c1901da93fa5b6bea884c07e",
+    "48224750293", "48224753813", "48224753699", "compare/v4.2.2...v4.3.0",
+    "### Bendable scores", "solverforge generate score 'BendableScore<1, 2>'",
+    "cargo install solverforge-cli --version #{CLI} --locked --force",
+    "from a `solverforge-cli` checkout at `v#{CLI}`", NOTE_CORE, NOTE_CLI_42
+  ],
+  "src/_posts/releases/2026-11-18-solverforge-cli-4-1-4-2-x.md" => [
+    "**solverforge-cli 4.2.2 was published on November 21, 2026**", "Historical release note", NOTE_CLI,
+    "`solverforge-cli 4.2.2` targets\n`solverforge 0.31.2`",
+    "| CLI | `solverforge-cli 4.2.2` | Fresh scaffolds target `solverforge 0.31.2` |",
+    "`4.2.2` | 2026-11-21", "`4.2.1` | 2026-11-20", "`4.2.0` | 2026-11-18", "`4.1.0` | 2026-11-17", "8a5c3e206fcbcffb5c44f68b5b23f29d263c185d",
     "9428468cd009bdea80fd24f0eaba9c79dcfd36cc", "74cfe8f3a3f4a1d5182f594f646897fa85f8f63557a58f4a7c7e45da420ddb51",
     "44835073190", "44835077788", "44835077773", "compare/v4.2.0...v4.2.1",
     "bd0b5427cc985067a905d4a9361a9fc160429551", "84ae9fc20bb838d42e7954404c5adf24ca9ee47f13b6e7a3a2da0e66641762c7",
@@ -145,8 +157,8 @@ REQUIRED_TEXT = {
     "compare/v4.1.0...v4.2.0",
     "b0d2bf99006c581a144ccdcb9e71e672878dc5ae", "13e9d9ff39b28442affc9004d202926d52f956bc937cb3bc0183e03cf54bbe41",
     "44152833105", "44152837060", "44152836862", "`resolvedPhasePlan`",
-    "cargo install solverforge-cli --version #{CLI} --locked --force",
-    "from a `solverforge-cli` checkout at `v#{CLI}`", NOTE_CORE, NOTE_CLI_40
+    "cargo install solverforge-cli --version 4.2.2 --locked --force",
+    "from a `solverforge-cli` checkout at `v4.2.2`", NOTE_CORE, NOTE_CLI_40
   ],
   "src/docs/solverforge/constraints/score-analysis.md" => [
     "## Constraint Matches", "ScoreDirector::constraint_analyses()", "`planning_id`",
@@ -569,7 +581,7 @@ crates.io on 2026-10-14",
     "`SimpleScore` is not a score type",
     "computing all rewrites before it writes any of them",
     "`// @generated by solverforge-cli: data v1` header",
-    "`BendableScore` is refused", "rejects `--field id:...`",
+    "`BendableScore<H, S>`", "rejects `--field id:...`",
     "Remove dependents before what they depend on",
     "because source files still reference it",
     "`super::<NAME>::constraint()`", "`src/constraints/assemble.rs`"
@@ -765,8 +777,8 @@ crates.io on 2026-10-14",
     "commits the routes that fit, and the default construction places the rest",
     NOTE_CORE_28, NOTE_CORE_29, NOTE_CORE_30,
     "refills its window with a new phase best only when a hard or medium level of\n  the best score changes",
-    "bd0b5427cc985067a905d4a9361a9fc160429551", "44878601505", "44878601542", "44878598757",
-    "`0.31.1` from 4.1.0, `0.26.1` from\n4.0.4, `0.26.0` from 4.0.2 and 4.0.3", "`0.25.1` from 4.0.0 and 4.0.1",
+    "125317e6362176210777d7dc7c838450a629f681", "48224753813", "48224753699", "48224750293",
+    "`0.31.2` from 4.2.x, `0.31.1` from 4.1.0, `0.26.1` from\n4.0.4, `0.26.0` from 4.0.2 and 4.0.3", "`0.25.1` from 4.0.0 and 4.0.1",
     "assembled in `src/constraints/assemble.rs`",
     "The current UI line is `solverforge-ui #{ReleasePins::UI}`, and the current maps line is\n`solverforge-maps #{ReleasePins::MAPS}`",
     "solverforge-hospital@3.0.6", "solverforge-lessons@3.0.6", "solverforge-deliveries@3.0.7",
