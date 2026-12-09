@@ -11,7 +11,7 @@ description: >
 
 <%= render Ui::Callout.new(title: "Historical release note", variant: "warning") do %>
 This post records an older core line. The current core release is
-`solverforge 0.32.0`; see the [0.32.x release note](/blog/releases/2026/12/02/solverforge-0-32-x/).
+`solverforge 0.32.1`; see the [0.32.x release note](/blog/releases/2026/12/02/solverforge-0-32-x/).
 <% end %>
 
 **solverforge 0.28.x** follows `solverforge 0.27.0`; the line was published on

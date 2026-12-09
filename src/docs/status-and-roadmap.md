@@ -10,19 +10,22 @@ weight: 2
 
 <%= render Ui::Callout.new do %>
 SolverForge is a **production-ready constraint solver** written in Rust. This
-documentation tracks the `solverforge 0.32.0` release and keeps core,
+documentation tracks the `solverforge 0.32.1` release and keeps core,
 CLI scaffold targets, UI assets, maps, and Python bindings separate.
 `cargo add solverforge` installs 0.32.0, and docs.rs serves the 0.32.0 API.
 Rust `1.95` remains the workspace floor.
 
-`v0.32.0` points to `a610739fbda8e37925de137588c8c4c60a5bcaff`. Its
-[CI run](https://github.com/SolverForge/solverforge/actions/runs/46841363797)
-passed, and its [Release workflow](https://github.com/SolverForge/solverforge/actions/runs/46841390403)
+`v0.32.1` points to `ad67d2e007b1823c3bb53cd6a526f5623720f8da`. Its
+[CI run](https://github.com/SolverForge/solverforge/actions/runs/48186107836)
+passed, and its [Release workflow](https://github.com/SolverForge/solverforge/actions/runs/48186111842)
 re-ran CI on Linux, macOS, and Windows with the Miri, MSRV, docs, and package
 jobs, verified the release, published all nine crates to crates.io, and
-created the GitHub Release. The scoring engine filters join rows before
-retaining them, stores each retained key once, and lends load-balance results
-to the scorer. The 0.31 line moves and constructs list element
+created the GitHub Release. List ruin-and-recreate tries the lists near the
+removed elements, list moves run without undo journals, local search skips
+trials that only reverse whole lists or rebuild ruined lists unchanged, and
+custom savings hooks can share feasibility by metric class (0.32.1). The
+scoring engine filters join rows before retaining them, stores each retained
+key once, and lends load-balance results to the scorer (0.32.0). The 0.31 line moves and constructs list element
 groups as units, computes joint cascading groups together, rescores only the
 list-shadow rows a move changes, completes fixed fleets after Clarke-Wright,
 picks the default search effort, family weights, and construction budget
@@ -212,7 +215,7 @@ The current UI line is `solverforge-ui 0.9.1`, and the current maps line is
 
 ## Runtime Notes
 
-- **Core runtime line**: these manuals describe `solverforge 0.32.0`, with
+- **Core runtime line**: these manuals describe `solverforge 0.32.1`, with
   Rust `1.95`. The
   published `solverforge-cli 4.2.2` package targets `solverforge 0.31.2` for
   fresh scaffolds, as 4.2.0 and 4.2.1 did; apps scaffolded by earlier releases pin older cores

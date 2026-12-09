@@ -24,7 +24,7 @@ the new fields and variants. Models that only use the attribute macros and
 `solver.toml` upgrade by moving the pin. `solverforge-cli 4.2.2` scaffolds
 0.31.2, and the nine worked use cases pin 0.31.2.
 
-The current core release is `solverforge 0.32.0`; see the
+The current core release is `solverforge 0.32.1`; see the
 [0.32.x release note](/blog/releases/2026/12/02/solverforge-0-32-x/).
 
 ## What Changed
