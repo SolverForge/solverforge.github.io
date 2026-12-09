@@ -349,7 +349,6 @@ pub fn constraint() -> impl IncrementalConstraint<Plan, HardSoftScore> {
 fn balance_weight(_scope: &usize, load: &LoadBalance<Option<usize>>) -> HardSoftScore {
     let squared_loads = load
         .loads()
-        .iter()
         .filter(|(technician_idx, _)| technician_idx.is_some())
         .map(|(_, jobs)| jobs * jobs)
         .sum();
