@@ -56,7 +56,9 @@ standard `solverforge::cvrp::savings_hooks`, `savings_metric_class`, and
 the profile and wire `savings_hooks` explicitly; the module must export
 `depot`, `distance`, and `feasible`, while optional `savings_metric_class_fn`
 lets owners with the same construction depot and distance behavior share
-savings rows, and optional `savings_neighbors_fn` supplies the nearest
+savings rows, `savings_feasible_shared_by_metric_class = true` lets
+Clarke-Wright ask one owner per class whether a merge is feasible, and optional
+`savings_neighbors_fn` supplies the nearest
 neighbours that bounded savings need. Route-local behavior stays separate in
 `route_hooks`, which exports `get`, `set`, `depot`, `distance`, and `feasible`
 for route assignment and k-opt improvement. Stock CVRP distance hooks turn

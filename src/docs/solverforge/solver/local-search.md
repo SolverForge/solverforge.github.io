@@ -307,9 +307,9 @@ progress events and snapshots intentionally omit it.
 Candidate accounting follows the engine boundary: a yielded but not-doable
 candidate is generated, not evaluated. An evaluated candidate can be accepted
 without being selected, and an accepted non-winner is forager-ignored. Preview
-generation and rollback do not count as committed applied moves. Undo journals
-can be reused across trials; that storage reuse does not change score deltas or
-trace disposition order.
+generation and rollback do not count as committed applied moves. Undoing a
+trial restores the exact state the move started from, so the order in which
+trials run does not change score deltas or trace disposition order.
 
 ## Variable Neighborhood Descent
 

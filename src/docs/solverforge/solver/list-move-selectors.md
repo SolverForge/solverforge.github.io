@@ -118,7 +118,9 @@ variable_name = "operations"
 ### `list_reverse_move_selector`
 
 Reverses a contiguous segment. Use it as the basic 2-opt style improvement for
-routes and ordered sequences.
+routes and ordered sequences. Local search skips a reversal of a whole list
+when the score stays the same: when the score does not see a list's
+direction, that step reaches no solution the score can tell apart.
 
 ```toml
 [phases.move_selector]
@@ -141,7 +143,9 @@ max_nearby = 0
 
 `k` (2 to 5), `min_segment_len` (at least 1), and `max_nearby` are required.
 `max_nearby = 0` enumerates every cut; a positive value uses distance-pruned
-nearby k-opt candidates.
+nearby k-opt candidates. The selector never emits a reconnection that reverses
+a one-element segment: it would reproduce the starting route or a
+reconnection the selector already emits.
 
 K-opt improvement uses the route-local hook bundle declared on
 `#[planning_list_variable]`. Stock CVRP lists can use `domain = "cvrp"`; that
@@ -174,6 +178,17 @@ max_ruin_count = 8
 
 The current runtime skips empty owners during list-ruin sampling, so empty
 routes or sequences do not consume ruin attempts.
+
+Recreate puts each removed element back at its best insertion. On a list
+variable with a cross-position distance meter and no owner hook, precedence or
+element groups, it tries only the lists near the removed elements: the lists
+the ruin removed from and the non-empty lists nearest the first and last
+removed position of each of them, at most eight lists, plus the first empty
+list unless `skip_empty_destinations` is set. Every other list variable, and
+a meter that ranks no other list at a finite distance, keeps recreate on
+every list. A recreate that puts every element back where it was removed is
+not a candidate, and neither is one that only rebuilds whole lists back to
+front while the score stays the same.
 
 ### Contiguous Ruin
 

@@ -435,6 +435,7 @@ For non-CVRP route domains, or for a custom pruning policy, omit
 | `route_hooks` | module path exporting `get`, `set`, `depot`, `distance`, and `feasible` |
 | `savings_hooks` | module path exporting `depot`, `distance`, and `feasible` |
 | `savings_metric_class_fn` | function grouping owners that share construction depot and distance behavior |
+| `savings_feasible_shared_by_metric_class` | `true` when the savings `feasible` hook answers alike for every owner of one metric class |
 | `savings_neighbors_fn` | function appending each element's nearest other elements, for bounded Clarke-Wright savings |
 
 A `savings_neighbors_fn` has the shape
@@ -451,7 +452,11 @@ Use `savings_metric_class_fn` when several owners share the same construction
 depot and distance behavior. Clarke-Wright computes savings once per savings
 metric class, while savings feasibility is still checked against the candidate
 owners needed to admit routes and merges. Metric classes share distance behavior,
-not a blanket feasibility policy. Interruption-time assignment of complete
+not a blanket feasibility policy. When the savings `feasible` hook reads only
+data the class shares, as the `domain = "cvrp"` profile's does, add
+`savings_feasible_shared_by_metric_class = true`: Clarke-Wright then asks one
+owner per class, so a merge costs the same however many owners a class holds.
+The `domain = "cvrp"` profile implies it and rejects `false`. Interruption-time assignment of complete
 buffered merges reuses the already verified class-wide (or all-owner)
 feasibility evidence instead of calling `feasible` again or spending more
 candidate budget. If that evidence cannot place the route set, construction
@@ -1227,7 +1232,14 @@ solving, that is expressed through `move_selector` variants such as:
 For ruin-and-recreate search, the current runtime samples only non-empty list
 owners for the ruin step. That keeps a vehicle with no visits, or a machine
 with no queued jobs, from using a local-search attempt that cannot remove
-anything.
+anything. Recreate reads from the constraints how edits to different lists
+interact: when every constraint scores single entities (route distance, route
+load) or counts which values the lists hold (every element assigned once), it
+re-tries only the list its last placement changed instead of every list each
+round, and places exactly what full rounds place. A constraint that compares
+lists with each other, such as a balance across routes, keeps the full rounds.
+See [List Ruin](/docs/solverforge/solver/list-move-selectors/#list-ruin) for
+which lists recreate tries.
 
 ## See Also
 

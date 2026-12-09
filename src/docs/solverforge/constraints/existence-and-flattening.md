@@ -153,12 +153,14 @@ Growth is still possible when a key exceeds the current table length; this is
 not an allocation-free update guarantee. For other key types, a hash table
 owns each key once. Row contributions and the touched list refer to the key
 by slot. See the
-[tagged count-state implementation](https://github.com/SolverForge/solverforge/blob/v0.32.0/crates/solverforge-scoring/src/stream/relational/count_state.rs).
+[tagged count-state implementation](https://github.com/SolverForge/solverforge/blob/v0.32.1/crates/solverforge-scoring/src/stream/relational/count_state.rs).
 
 These are internal representation and allocation changes, not a change to
 membership: semi/anti joins still publish left rows according to whether any
 matching key is present. The per-event membership pass is idempotent, so a key
-removed and re-added inside one event settles on its final state; retained
+removed and re-added inside one event settles on its final state, and
+membership settles once per variable change: a route retracted and re-inserted
+around one list edit publishes only the left rows whose keys that edit moved; retained
 right-row key contributions remove exactly the old keys after a value changes;
 generational handles prevent a reused storage slot from reviving an old
 relationship; and reset clears retained keys, counts, contributions, and

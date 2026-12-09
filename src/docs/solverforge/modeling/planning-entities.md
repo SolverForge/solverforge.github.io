@@ -278,6 +278,11 @@ pub pinned: bool,
 ```
 
 When `pinned` is `true`, the solver treats the entity as immovable.
+`#[planning_solution]` generates `PlanningSolution::is_entity_pinned` from each
+entity type's `PlanningEntity::is_pinned`, and every solver phase reads pins
+through it. A
+hand-written `PlanningSolution` implementation overrides `is_entity_pinned`
+and sets `HAS_PINNED_ENTITIES = true`.
 
 ## Shadow Variables
 
