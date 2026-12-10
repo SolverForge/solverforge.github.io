@@ -12,7 +12,7 @@ require "uri"
 # to move, so a stale "current" claim cannot stay green.
 module ReleasePins
   CURRENT = {
-    "solverforge" => "0.32.1",
+    "solverforge" => "0.32.2",
     "solverforge-cli" => "4.3.0",
     "solverforge-ui" => "0.9.1",
     "solverforge-maps" => "2.5.0"

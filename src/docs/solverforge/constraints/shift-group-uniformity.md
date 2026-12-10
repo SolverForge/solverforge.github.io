@@ -170,7 +170,7 @@ for scoring; the collection itself is not cloned.
 
 ## Complete runnable example
 
-In a binary crate with `cargo add solverforge@=0.32.1`, save this listing as
+In a binary crate with `cargo add solverforge@=0.32.2`, save this listing as
 `src/main.rs`. Run it with `cargo run`. `check()` covers
 uniform and mixed groups, duplicate values, unassigned and empty input,
 separate shift IDs, exact shared blocks, different times and locations, overlap,

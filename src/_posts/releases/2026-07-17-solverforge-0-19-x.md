@@ -18,7 +18,7 @@ The workspace keeps its Rust `1.95` floor and publishes all nine crates on the
 same version line.
 
 <%= render Ui::Callout.new(title: "Update, November 18, 2026") do %>
-This is a historical release note. `solverforge 0.32.1` is the current core
+This is a historical release note. `solverforge 0.32.2` is the current core
 release; its line note is the [0.32.x release note](/blog/releases/2026/12/02/solverforge-0-32-x/).
 For the 0.19.x line the 0.19 existence-engine rewrite (per-key occurrence counts
 answering semi/anti joins from retained keys, after the buffered Clarke-Wright

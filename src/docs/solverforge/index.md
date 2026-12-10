@@ -14,10 +14,10 @@ declarative rule definition, and metaheuristic algorithms for optimization.
 ## Installation
 
 ```bash
-cargo add solverforge@=0.32.1
+cargo add solverforge@=0.32.2
 ```
 
-These pages track `solverforge 0.32.1`, and every Rust example on them
+These pages track `solverforge 0.32.2`, and every Rust example on them
 compiles against that release. The workspace declares Rust `1.95`.
 
 For end-to-end app scaffolding, prefer the standalone
@@ -55,7 +55,7 @@ local-search phase is added only when termination is configured. See
 
 ## Minimal Example
 
-A binary crate with `cargo add solverforge@=0.32.1` and three files.
+A binary crate with `cargo add solverforge@=0.32.2` and three files.
 `src/domain/mod.rs` registers the model:
 
 <!-- rust: crate=minimal file=src/domain/mod.rs -->
