@@ -16,7 +16,7 @@ solves it, and shows the equivalent config forms.
 - Rust 1.95.0 when pip has no wheel for your platform, and for every source
   checkout build
 
-The published `solverforge 0.8.1` package ships wheels for three platforms:
+The published `solverforge 0.8.2` package ships wheels for three platforms:
 
 | Platform | Wheel tag |
 | -------- | --------- |
@@ -43,14 +43,14 @@ version:
 python3.14 -m venv .venv
 . .venv/bin/activate
 python -m pip install --upgrade pip
-python -m pip install "solverforge==0.8.1"
+python -m pip install "solverforge==0.8.2"
 python -c "import solverforge; print(solverforge.__version__)"
 ```
 
 The last command prints:
 
 ```text
-0.8.1
+0.8.2
 ```
 
 ### From The Tagged Source
@@ -62,13 +62,13 @@ compiles the native extension with Rust 1.95.0:
 ```bash
 git clone https://github.com/SolverForge/solverforge-py.git
 cd solverforge-py
-git checkout v0.8.1
+git checkout v0.8.2
 make develop
 . .venv/bin/activate
 python -c "import solverforge; print(solverforge.__version__)"
 ```
 
-This also prints `0.8.1`.
+This also prints `0.8.2`.
 
 ## A Minimal Model
 
@@ -145,7 +145,7 @@ model has no preference between nurses, so both shifts keep the first one.
 
 `Solver.solve(...)` reads the Python object graph, runs SolverForge, then writes
 the solved variables and score back to a Python solution object. The schema is
-compiled into the SolverForge 0.31.2 runtime graph; Python-authored models do not
+compiled into the SolverForge 0.32.2 runtime graph; Python-authored models do not
 use a separate search engine.
 
 ## Analyze A Solution

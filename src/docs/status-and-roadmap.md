@@ -71,26 +71,26 @@ Apps scaffolded by earlier releases pin older cores (`0.31.2` from 4.2.x, `0.31.
 constraint assembly in `src/constraints/mod.rs` until moved, and an app moves
 to a newer core line only when deliberately upgraded and validated.
 
-The worked-use-case bundle ships nine apps on `solverforge 0.31.2` and
+The worked-use-case bundle ships nine apps on `solverforge 0.32.2` and
 `solverforge-ui 0.9.1`, in the CLI 4 constraint layout:
-`solverforge-hospital@3.0.6`, `solverforge-lessons@3.0.6`,
-`solverforge-deliveries@3.0.7`, `solverforge-fsr@3.0.7`,
-`solverforge-furnace@4.0.3`, `solverforge-orders@0.3.5`,
-`solverforge-fleet@0.2.5`, `solverforge-flightcrew@0.3.6`, and
-`solverforge-ev@0.1.0`. Furnace reports snake_case constraint ids. The four
+`solverforge-hospital@3.0.8`, `solverforge-lessons@3.0.8`,
+`solverforge-deliveries@3.0.9`, `solverforge-fsr@3.0.9`,
+`solverforge-furnace@4.0.5`, `solverforge-orders@0.3.7`,
+`solverforge-fleet@0.2.7`, `solverforge-flightcrew@0.3.8`, and
+`solverforge-ev@0.1.2`. Furnace reports snake_case constraint ids. The four
 Space-backed apps' release-tag sync workflows succeeded. Bundle CI passed at
-the final app tag, `solverforge-lessons@3.0.6`
-([run 44286382345](https://github.com/SolverForge/solverforge-usecases/actions/runs/44286382345)); see the
-[use-case release note](/blog/releases/2026/11/03/solverforge-usecases-3-0/#november-18-releases-solverforge-0312).
+the final app tag, `solverforge-orders@0.3.7`
+([run 48478025453](https://github.com/SolverForge/solverforge-usecases/actions/runs/48478025453)); see the
+[use-case release note](/blog/releases/2026/11/03/solverforge-usecases-3-0/#december-10-releases-solverforge-0322).
 Furnace, Orders, Fleet, and Flight crew are repository-only. See the
 [use-case 3.0 release note](/blog/releases/2026/11/03/solverforge-usecases-3-0/).
 
-SolverForge Python has a tagged `solverforge-py 0.8.1` source line for CPython
-3.14, compiled onto the `solverforge 0.31.2` runtime with embedded
-`solverforge-ui 0.9.1` assets; PyPI serves `solverforge 0.8.1`. Python's
-exact-tag [CI](https://github.com/SolverForge/solverforge-py/actions/runs/44814575001)
-and [release/PyPI publication](https://github.com/SolverForge/solverforge-py/actions/runs/44814580348)
-passed at `6776c18c76134b40ecc8a459c6d74fe771c49210`. The `0.8.0` number was
+SolverForge Python has a tagged `solverforge-py 0.8.2` source line for CPython
+3.14, compiled onto the `solverforge 0.32.2` runtime with embedded
+`solverforge-ui 0.9.1` assets; PyPI serves `solverforge 0.8.2`. Python's
+exact-tag [CI](https://github.com/SolverForge/solverforge-py/actions/runs/48477072563)
+and [release/PyPI publication](https://github.com/SolverForge/solverforge-py/actions/runs/48477076344)
+passed at `10c1cdd58e43d24c6cff53edb719bb976fa18667`. The `0.8.0` number was
 tagged but never published: its release run could not build the macOS wheel.
 See the [0.8.x Python release note](/blog/releases/2026/11/20/solverforge-python-0-8-x/).
 The current UI line is `solverforge-ui 0.9.1`, and the current maps line is
@@ -104,8 +104,8 @@ The current UI line is `solverforge-ui 0.9.1`, and the current maps line is
 | ------------- | ------------------- | ----------- |
 | **Rust Core** | Published; CI and release passed | Native Rust constraint solver published as `solverforge 0.32.2`: every termination criterion applied with no hidden time limit, measured automatic parallel evaluation, seeded and checked assert modes, framework partitioned search, validated configuration, replica directors built by `ScoreDirector::with_replicas`, late acceptance that keeps its history across soft-level improvements, pluggable CVRP route metrics, bounded Clarke-Wright savings, list element groups, contiguous list ruin and nearby-list recreate, required assignments placed by an incrementally scored cursor, cascading list shadows across owners, constraint matches with planning ids, and a measured default search policy; Rust `1.95` |
 | **CLI Scaffold** | Published; CI and release passed | `solverforge-cli 4.3.0` targets `solverforge 0.32.1`, web `solverforge-ui 0.9.1` + `solverforge-maps 2.3.3`, MCP `rmcp 3.9.0`; constraints declared in `src/constraints/mod.rs` and assembled in `src/constraints/assemble.rs` |
-| **Python** | Published; CI and release passed | `solverforge-py 0.8.1` compiles dynamic CPython 3.14 models into the `solverforge 0.31.2` runtime with `solverforge-ui 0.9.1`; PyPI publishes `solverforge 0.8.1` |
-| **Worked Use Cases** | Released; tag Space syncs passed | `solverforge-hospital@3.0.6`, `solverforge-lessons@3.0.6`, `solverforge-deliveries@3.0.7`, `solverforge-fsr@3.0.7`, plus the repository-only `solverforge-furnace@4.0.3`, `solverforge-orders@0.3.5`, `solverforge-fleet@0.2.5`, `solverforge-flightcrew@0.3.6`, and `solverforge-ev@0.1.0`; all nine target `solverforge 0.31.2` and `solverforge-ui 0.9.1` |
+| **Python** | Published; CI and release passed | `solverforge-py 0.8.2` compiles dynamic CPython 3.14 models into the `solverforge 0.32.2` runtime with `solverforge-ui 0.9.1`; PyPI publishes `solverforge 0.8.2` |
+| **Worked Use Cases** | Released; tag Space syncs passed | `solverforge-hospital@3.0.8`, `solverforge-lessons@3.0.8`, `solverforge-deliveries@3.0.9`, `solverforge-fsr@3.0.9`, plus the repository-only `solverforge-furnace@4.0.5`, `solverforge-orders@0.3.7`, `solverforge-fleet@0.2.7`, `solverforge-flightcrew@0.3.8`, and `solverforge-ev@0.1.2`; all nine target `solverforge 0.32.2` and `solverforge-ui 0.9.1` |
 | **UI** | Published | `solverforge-ui 0.9.1` exposes framework-neutral embedded assets; `solverforge-cli 4.3.0` scaffolds it directly |
 | **Maps** | Published | `solverforge-maps 2.5.0` builds car-legal road graphs and bicycle and foot networks, reports street names on routes, snaps itinerary stops by access direction, slows chosen roads for busy periods, and identifies its client to Overpass |
 
@@ -171,8 +171,8 @@ The current UI line is `solverforge-ui 0.9.1`, and the current maps line is
 
 ## Python Package
 
-- **Install**: `python3.14 -m pip install "solverforge==0.8.1"`; use the
-  matching `solverforge-py` `v0.8.1` tag for source and example development.
+- **Install**: `python3.14 -m pip install "solverforge==0.8.2"`; use the
+  matching `solverforge-py` `v0.8.2` tag for source and example development.
 - **Modeling**: Python classes, decorators, scalar variables, list variables,
   explicit assignment metadata, scoped route/savings bundles, named candidate
   metrics, hard per-row scalar candidate domains, native static same-value
@@ -183,7 +183,7 @@ The current UI line is `solverforge-ui 0.9.1`, and the current maps line is
   failure. Recognized callback-error payloads do not print a redundant Rust
   panic preamble, while unrelated Rust panics reach the previous hook.
 - **Runtime entry points**: `Solver.solve(...)`, `Solver.analyze(...)`, and
-  `SolverManager(config=None)` over one compiled SolverForge 0.31.2 runtime graph,
+  `SolverManager(config=None)` over one compiled SolverForge 0.32.2 runtime graph,
   with `score_director.constraint_provider` naming the solution's provider.
 - **Termination and config**: every configured termination criterion applies
   with no implicit time limit; the core rejects unknown keys and zero-valued
@@ -589,9 +589,9 @@ scaffolds aligned as releases move.
 
 ### Python Package
 
-`solverforge-py 0.8.1` is the current tagged SolverForge Python source line for
+`solverforge-py 0.8.2` is the current tagged SolverForge Python source line for
 CPython 3.14. It compiles explicit Python model metadata into the
-`solverforge 0.31.2` runtime, applies every configured termination criterion
+`solverforge 0.32.2` runtime, applies every configured termination criterion
 with no implicit time limit, follows the core's measured `"auto"` parallel
 evaluation policy, selects the constraint provider by name, reports the
 resolved phase plan in detailed retained telemetry, and keeps shared

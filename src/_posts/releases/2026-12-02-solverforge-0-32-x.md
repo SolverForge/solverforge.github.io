@@ -10,8 +10,8 @@ description: >
 
 **solverforge 0.32.x** follows `solverforge 0.31.5`. `cargo add solverforge`
 installs 0.32.2; Rust `1.95` remains the minimum. `solverforge-cli 4.3.0`
-scaffolds core `0.32.1`. The Python binding and worked use cases have separate
-release schedules and still target core `0.31.2`.
+scaffolds core `0.32.1`. The Python binding (`solverforge 0.8.2`) and the nine worked use cases target
+core `0.32.2`.
 
 ## What Changed
 

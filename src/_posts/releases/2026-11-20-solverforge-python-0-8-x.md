@@ -1,25 +1,38 @@
 ---
-title: "SolverForge Python 0.8.x: The SolverForge 0.31.2 Runtime"
+title: "SolverForge Python 0.8.x: The SolverForge 0.31 and 0.32 Runtimes"
 date: 2026-11-20
 draft: false
 description: >
-  Python models compile onto the SolverForge 0.31.2 runtime: every termination
+  Python models compile onto the SolverForge 0.32.2 runtime: every termination
   criterion applies with no implicit time limit, the auto evaluator policy can
   run in parallel, the constraint provider is selected by name, and detailed
   telemetry reports the resolved phase plan.
 ---
 
 **SolverForge Python 0.8.x** follows `solverforge 0.7.2`. The current PyPI
-package is `solverforge 0.8.1`, published on 2026-11-20. Install it with
-`python3.14 -m pip install "solverforge==0.8.1"`. The source tag is
-`solverforge-py v0.8.1`; Python package versions remain independent of Rust
+package is `solverforge 0.8.2`, published on 2026-12-10. Install it with
+`python3.14 -m pip install "solverforge==0.8.2"`. The source tag is
+`solverforge-py v0.8.2`; Python package versions remain independent of Rust
 core, CLI, UI, and application versions. The `0.8.0` number was tagged but
 never published: its release run could not build the macOS wheel, and no
 artifact carries it.
 
 ## What Changed
 
-### The SolverForge 0.31.2 runtime
+### The SolverForge 0.32.2 runtime (0.8.2)
+
+The six direct SolverForge Rust dependencies move from `=0.31.2` to exactly
+`=0.32.2`; the embedded UI stays `=0.9.1`. Python solves get the core's 0.32
+join retention, load-balance and list-move work. Core 0.32.2 also fixes a hang
+that 0.31.5 through 0.32.1 had: default construction on a grouped assignment
+whose required-entity predicate reads the row's own value, such as "required
+while unassigned", could trade one value between two rows forever. The binding
+never shipped on those cores; `0.8.2` moves straight from 0.31.2 to the fixed
+release. Entity pins reach the core through the solution's
+`is_entity_pinned` hook, which replaced the descriptor pin predicate in 0.32;
+pinning behaves as before.
+
+### The SolverForge 0.31.2 runtime (0.8.0)
 
 The six direct SolverForge Rust dependencies move from `=0.23.0` to exactly
 `=0.31.2`, and the embedded UI from `=0.9.0` to `=0.9.1`. Python solves run on
@@ -91,13 +104,26 @@ workflow change.
 
 | Surface | Version | Runtime or compatibility boundary |
 | ------- | ------- | --------------------------------- |
-| PyPI package | `solverforge 0.8.1` | CPython 3.14; `cp314` wheels for Linux x86_64, macOS arm64, and Windows x64 |
-| Python source | `solverforge-py v0.8.1` | Core dependencies exactly `=0.31.2`; UI exactly `=0.9.1` |
+| PyPI package | `solverforge 0.8.2` | CPython 3.14; `cp314` wheels for Linux x86_64, macOS arm64, and Windows x64 |
+| Python source | `solverforge-py v0.8.2` | Core dependencies exactly `=0.32.2`; UI exactly `=0.9.1` |
 | Retired number | `solverforge-py v0.8.0` | Tagged, never published to PyPI |
 | Previous Python package | `solverforge 0.7.2` | Core `0.23.0`; 30/60-second cap on solves without a time limit |
-| Rust core | `solverforge 0.32.1` | Separate registry release; the binding compiles `0.31.2`. See the [core release note](/blog/releases/2026/12/02/solverforge-0-32-x/) |
+| Rust core | `solverforge 0.32.2` | The binding compiles exactly this release. See the [core release note](/blog/releases/2026/12/02/solverforge-0-32-x/) |
 | CLI | `solverforge-cli 4.3.0` | Fresh scaffolds target core `0.32.1`; see the [CLI release note](/blog/releases/2026/12/09/solverforge-cli-4-3-x/) |
-| Rust use-case bundle | November 18 app releases | All nine pin core `0.31.2` and UI `0.9.1`; see the [use-case 3.0 release note](/blog/releases/2026/11/03/solverforge-usecases-3-0/#november-18-releases-solverforge-0312) |
+| Rust use-case bundle | December 10 app releases | All nine target core `0.32.2` and UI `0.9.1`; see the [use-case 3.0 release note](/blog/releases/2026/11/03/solverforge-usecases-3-0/#december-10-releases-solverforge-0322) |
+
+The `v0.8.2` source tag points to
+`10c1cdd58e43d24c6cff53edb719bb976fa18667`. Its exact-commit
+[CI](https://github.com/SolverForge/solverforge-py/actions/runs/48477072563)
+and [release/PyPI publication](https://github.com/SolverForge/solverforge-py/actions/runs/48477076344)
+passed.
+
+| Artifact | SHA-256 |
+| -------- | ------- |
+| `solverforge-0.8.2-cp314-cp314-manylinux_2_17_x86_64.manylinux2014_x86_64.whl` | `52f06d8688b022171442f1bac9b037eab2b2997ebb0126da80a3363964ad1c1d` |
+| `solverforge-0.8.2-cp314-cp314-macosx_11_0_arm64.whl` | `1f561c0bfded1330e2a950e4a13d6c3628ea659e974f31993b693cd7c986bf8b` |
+| `solverforge-0.8.2-cp314-cp314-win_amd64.whl` | `53d6e3a2688d178301787703b70aa057a7b2683557d02a1f1e10875c4f77606c` |
+| `solverforge-0.8.2.tar.gz` | `8b100941221aa0d77e50414a133de891c3a44f7a2586c681bd9d853d4dd19992` |
 
 The `v0.8.1` source tag points to
 `6776c18c76134b40ecc8a459c6d74fe771c49210`. Its exact-commit
@@ -124,12 +150,13 @@ PyPI publication never ran.
 
 | Version | Date | Notes |
 | ------- | ---- | ----- |
+| `0.8.2` | 2026-12-10 | Core `0.32.2`; entity pins through the solution's `is_entity_pinned` hook. |
 | `0.8.1` | 2026-11-20 | Builds the macOS arm64 wheel on `macos-15`; first published 0.8.x package. |
 | `0.8.0` | 2026-11-20 | Retired: tagged, never published. Core `0.31.2`, UI `0.9.1`; no implicit time limit; validated config; named constraint provider; `problem_changes_applied` and `resolved_phase_plan` telemetry. |
 
 ## Upgrade Checklist
 
-- Install `solverforge==0.8.1` and use source tag `v0.8.1` for examples and
+- Install `solverforge==0.8.2` and use source tag `v0.8.2` for examples and
   development. Package wheels do not contain the repository example apps.
 - Give every config that runs local search a termination criterion; a solve
   that relied on the old 30/60-second cap now runs until it is cancelled.
@@ -154,4 +181,4 @@ PyPI publication never ran.
 - [Hospital example](/docs/solverforge-python/hospital-example/)
 - [Deliveries example](/docs/solverforge-python/deliveries-example/)
 - [Previous Python line](/blog/releases/2026/10/27/solverforge-python-0-7-x/)
-- [Full tagged comparison](https://github.com/SolverForge/solverforge-py/compare/v0.7.2...v0.8.1)
+- [Full tagged comparison](https://github.com/SolverForge/solverforge-py/compare/v0.7.2...v0.8.2)

@@ -7,7 +7,7 @@ ROOT = File.expand_path("..", __dir__)
 CORE = ReleasePins::RUNTIME
 CLI = ReleasePins::CLI
 CLI_RUNTIME = ReleasePins::CLI_SCAFFOLD_RUNTIME
-APP_RUNTIME = "0.31.2"
+APP_RUNTIME = "0.32.2"
 NOTE_CORE = "/blog/releases/2026/12/02/solverforge-0-32-x/"
 NOTE_CORE_30 = "/blog/releases/2026/11/15/solverforge-0-30-x/"
 NOTE_CORE_29 = "/blog/releases/2026/11/14/solverforge-0-29-x/"
@@ -68,7 +68,7 @@ REQUIRED_TEXT = {
     "| Core runtime | `solverforge 0.31.5` |",
     "| CLI | `solverforge-cli #{CLI}` | Fresh scaffolds target core `#{CLI_RUNTIME}`",
     "`solverforge-cli #{CLI}` scaffolds\n#{CLI_RUNTIME} (4.2.x scaffolded 0.31.2), and the nine worked use cases pin #{APP_RUNTIME}",
-    "All nine pin core `#{APP_RUNTIME}` and UI `0.9.1`", "#november-18-releases-solverforge-0312",
+    "All nine pin core `0.31.2` and UI `0.9.1`", "#november-18-releases-solverforge-0312",
     "`0.31.2` | 2026-11-17", "`0.31.1` | 2026-11-17", "`0.31.0` | 2026-11-17",
     "c2d4fa27bf0081a6b0db6a0c5ca5961802a3b93a", "f5b6940b80070446130a11b9288ae11c7f6b662800fe92afc2a36071bc729bdf",
     "43996989765", "43999401432",
@@ -273,7 +273,7 @@ REQUIRED_TEXT = {
     "all eight apps released on `solverforge 0.26.0`",
     "### November 11 releases: solverforge 0.26.1",
     "all eight apps released on `solverforge 0.26.1`",
-    "### November 18 releases: solverforge #{APP_RUNTIME}", "the bundle gained a ninth app",
+    "### November 18 releases: solverforge 0.31.2", "### December 10 releases: solverforge 0.32.2", "c14691b0786640247c8a4906de0559193503db3e", "the bundle gained a ninth app",
     "| `solverforge-hospital@3.0.6` | `67cc197b27eb422032ccf540af9c72658454b895` |",
     "| `solverforge-lessons@3.0.6` | `47b88cef9dd7194c0a5cb155ec22c354c8111a63` |",
     "| `solverforge-deliveries@3.0.7` | `2612a887130c2f9cbf78e4773f9d3d691d0841f4` |",
@@ -338,15 +338,15 @@ REQUIRED_TEXT = {
     "RAYON_NUM_THREADS", "32"
   ],
   "src/_posts/releases/2026-06-02-solverforge-python-0-4-x.md" => [
-    "The current binding is `solverforge 0.8.1` on core `0.31.2`",
+    "The current binding is `solverforge 0.8.2` on core `0.32.2`",
     "/blog/releases/2026/11/20/solverforge-python-0-8-x/"
   ],
   "src/_posts/releases/2026-07-03-solverforge-python-0-5-x.md" => [
-    "The current binding is `solverforge 0.8.1` on core `0.31.2`",
+    "The current binding is `solverforge 0.8.2` on core `0.32.2`",
     "/blog/releases/2026/11/20/solverforge-python-0-8-x/"
   ],
   "src/_posts/releases/2026-10-27-solverforge-python-0-7-x.md" => [
-    "The current binding is `solverforge 0.8.1` on core `0.31.2`",
+    "The current binding is `solverforge 0.8.2` on core `0.32.2`",
     "/blog/releases/2026/11/20/solverforge-python-0-8-x/",
     "**SolverForge Python 0.7.x** follows `solverforge 0.6.15`",
     "solverforge==0.7.2", "`0.7.2` | 2026-10-28", "`0.7.1` | 2026-10-28", "`0.7.0` | 2026-10-27",
@@ -534,18 +534,18 @@ crates.io on 2026-10-14",
     "DenseKeys::add", "per event", "at most once"
   ],
   "src/docs/solverforge-python/index.md" => [
-    "solverforge-py v0.8.1",
-    "solverforge==0.8.1",
-    "solverforge 0.31.2",
+    "solverforge-py v0.8.2",
+    "solverforge==0.8.2",
+    "solverforge 0.32.2",
     "solverforge-ui 0.9.1",
     "/blog/releases/2026/11/20/solverforge-python-0-8-x/"
   ],
   "src/_posts/releases/2026-11-20-solverforge-python-0-8-x.md" => [
     "**SolverForge Python 0.8.x** follows `solverforge 0.7.2`",
-    "solverforge==0.8.1", "`0.8.1` | 2026-11-20", "`0.8.0` | 2026-11-20",
-    "never published", "6776c18c76134b40ecc8a459c6d74fe771c49210",
+    "solverforge==0.8.2", "`0.8.2` | 2026-12-10", "`0.8.1` | 2026-11-20", "`0.8.0` | 2026-11-20",
+    "never published", "6776c18c76134b40ecc8a459c6d74fe771c49210", "10c1cdd58e43d24c6cff53edb719bb976fa18667",
     "7c8a5f8a3dbfbbedd7e72e4295b797d8faca7dce",
-    "44814575001", "44814580348", "44812794516", "44812798819",
+    "44814575001", "44814580348", "48477072563", "48477076344", "44812794516", "44812798819",
     "44eea1e3f1f5035e128e7d1c1ae9814c53347730b98e54fb49877def76e7f064",
     "5e6e05d284e1430571e2f50051fb4d71c717327150c66996517cf076005d81bf",
     "6ad1f1285a01c663f75efb8c864eb3c9239b5eb43a2cf6d12bdd381b95825862",
@@ -668,10 +668,10 @@ crates.io on 2026-10-14",
     "| `solverforge-cli` web scaffold | `#{CLI}` | `solverforge-ui = { version = \"#{ReleasePins::UI}\" }` |"
   ],
   "src/docs/solverforge-python/getting-started.md" => [
-    "SolverForge 0.31.2", "`cp314` ABI, not `cp314t`", "solverforge==0.8.1"
+    "SolverForge 0.32.2", "`cp314` ABI, not `cp314t`", "solverforge==0.8.2"
   ],
   "src/docs/solverforge-python/solving-and-runtime.md" => [
-    "0.31.2 runtime graph", "`resolved_phase_plan`", "`problem_changes_applied`",
+    "0.32.2 runtime graph", "`resolved_phase_plan`", "`problem_changes_applied`",
     "No time limit is added for you", "`score_director.constraint_provider`",
     "`{\"count\": 0}` is a configuration error", "moves_speculative", "discarded_speculative",
     "phases = telemetry[\"phases\"]", "releases the GIL",
@@ -731,8 +731,8 @@ crates.io on 2026-10-14",
   "src/reference/crate-map.md" => [
     "solverforge #{CORE}",
     "`AcceptedCount(4)` for list models and `AcceptedCount(32)` for\nscalar groups",
-    "solverforge 0.8.1",
-    "solverforge-py v0.8.1"
+    "solverforge 0.8.2",
+    "solverforge-py v0.8.2"
   ],
   "src/reference/lifecycle-pause-resume-contract.md" => [
     "solverforge #{CORE}",
@@ -782,9 +782,9 @@ crates.io on 2026-10-14",
     "`0.31.2` from 4.2.x, `0.31.1` from 4.1.0, `0.26.1` from\n4.0.4, `0.26.0` from 4.0.2 and 4.0.3", "`0.25.1` from 4.0.0 and 4.0.1",
     "assembled in `src/constraints/assemble.rs`",
     "The current UI line is `solverforge-ui #{ReleasePins::UI}`, and the current maps line is\n`solverforge-maps #{ReleasePins::MAPS}`",
-    "solverforge-hospital@3.0.6", "solverforge-lessons@3.0.6", "solverforge-deliveries@3.0.7",
-    "solverforge-fsr@3.0.7", "solverforge-furnace@4.0.3", "solverforge-orders@0.3.5",
-    "solverforge-fleet@0.2.5", "solverforge-flightcrew@0.3.6", "solverforge-ev@0.1.0", "44286382345",
+    "solverforge-hospital@3.0.8", "solverforge-lessons@3.0.8", "solverforge-deliveries@3.0.9",
+    "solverforge-fsr@3.0.9", "solverforge-furnace@4.0.5", "solverforge-orders@0.3.7",
+    "solverforge-fleet@0.2.7", "solverforge-flightcrew@0.3.8", "solverforge-ev@0.1.2", "48478025453",
     "nine apps on `solverforge #{APP_RUNTIME}`", "all nine target `solverforge #{APP_RUNTIME}` and `solverforge-ui 0.9.1`",
     "- **Termination**",
     NOTE_CORE, NOTE_CLI, NOTE_APPS,
@@ -801,31 +801,31 @@ crates.io on 2026-10-14",
     "retained `KeyOf` keys", "caller-owned", "`RowChanges` is gone",
     "lists are updated in place", "residual predicates", "duplicate",
     "benchmark results or measured performance gains",
-    "solverforge-py 0.8.1",
-    "44814575001", "44814580348",
-    "6776c18c76134b40ecc8a459c6d74fe771c49210",
+    "solverforge-py 0.8.2",
+    "48477072563", "48477076344",
+    "10c1cdd58e43d24c6cff53edb719bb976fa18667",
     "Callback failures and interrupts",
-    "over one compiled SolverForge 0.31.2 runtime graph",
+    "over one compiled SolverForge 0.32.2 runtime graph",
     "`moves_speculative`, `discarded_speculative`",
     "solverforge-ui 0.9.1",
     "**Explicit configuration**", "**Constraint weights and problem changes**"
   ],
   "src/docs/getting-started/solverforge-hospital-use-case.md" => [
-    "solverforge-hospital@3.0.6", "solverforge-ui 0.9.1",
+    "solverforge-hospital@3.0.8", "solverforge-ui 0.9.1",
     "solverforge #{APP_RUNTIME}",
     "super::assigned_shift::constraint(),", "`src/constraints/assemble.rs`"
   ],
   "src/docs/getting-started/solverforge-lessons-use-case.md" => [
-    "solverforge-lessons@3.0.6", "solverforge-ui 0.9.1",
+    "solverforge-lessons@3.0.8", "solverforge-ui 0.9.1",
     "solverforge #{APP_RUNTIME}", "`src/constraints/assemble.rs`"
   ],
   "src/docs/getting-started/solverforge-deliveries-use-case.md" => [
-    "solverforge-deliveries@3.0.7", "solverforge-ui 0.9.1",
+    "solverforge-deliveries@3.0.9", "solverforge-ui 0.9.1",
     "solverforge #{APP_RUNTIME}",
     "super::all_deliveries_assigned::constraint(),", "`src/constraints/assemble.rs`"
   ],
   "src/docs/getting-started/solverforge-fsr-use-case.md" => [
-    "solverforge-fsr@3.0.7", "solverforge-ui 0.9.1",
+    "solverforge-fsr@3.0.9", "solverforge-ui 0.9.1",
     "solverforge #{APP_RUNTIME}", "`src/constraints/assemble.rs`"
   ],
   "src/_posts/releases/2026-07-17-solverforge-0-19-x.md" => [
@@ -863,7 +863,7 @@ crates.io on 2026-10-14",
     "pinned"
   ],
       "src/_posts/releases/2026-09-29-solverforge-python-0-6-10-x.md" => [
-    "The current binding is `solverforge 0.8.1` on core `0.31.2`",
+    "The current binding is `solverforge 0.8.2` on core `0.32.2`",
     "/blog/releases/2026/11/20/solverforge-python-0-8-x/",
     "solverforge-py 0.6.15",
     "solverforge==0.6.15",
@@ -901,7 +901,7 @@ crates.io on 2026-10-14",
     "repository-only"
   ],
   "src/_posts/releases/2026-07-13-solverforge-python-0-6-x.md" => [
-    "The current Python source line is `solverforge-py 0.8.1`",
+    "The current Python source line is `solverforge-py 0.8.2`",
     "/blog/releases/2026/11/20/solverforge-python-0-8-x/",
     "`0.6.10` | 2026-09-29",
     "`0.6.6` | 2026-08-11",

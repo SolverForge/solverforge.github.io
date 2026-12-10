@@ -40,7 +40,7 @@ UseCaseTutorial.run(
     page: site_file("src/docs/getting-started/solverforge-fsr-use-case.md"),
     page_url: "docs/getting-started/solverforge-fsr-use-case",
     cli_version: CLI_VERSION,
-    runtime_version: "0.31.2",
+    runtime_version: "0.32.2",
     scaffold_version: "0.32.1",
     space_url: "https://huggingface.co/spaces/SolverForge/solverforge-fsr",
     app: "fsr",

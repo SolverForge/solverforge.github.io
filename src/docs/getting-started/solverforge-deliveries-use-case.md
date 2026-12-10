@@ -649,12 +649,12 @@ Current dataset sizes:
 
 ### Published Dependency Shape
 
-The tagged `solverforge-deliveries@3.0.7` release uses SolverForge core, UI,
+The tagged `solverforge-deliveries@3.0.9` release uses SolverForge core, UI,
 and Maps from crates.io:
 
 ```toml
 [dependencies]
-solverforge = { version = "0.31.2", features = [
+solverforge = { version = "0.32.2", features = [
   "serde",
   "console",
   "verbose-logging",
@@ -689,8 +689,8 @@ cli_version = "2.2.2"
 shell = "web"
 
 [runtime]
-target = "solverforge 0.31.2"
-runtime_source = "crates.io: solverforge 0.31.2"
+target = "solverforge 0.32.2"
+runtime_source = "crates.io: solverforge 0.32.2"
 ui_source = "crates.io: solverforge-ui 0.9.1"
 
 [demo]
@@ -832,7 +832,7 @@ pub struct Vehicle {
 }
 ```
 
-The CVRP domain profile is stock SolverForge 0.31.2; `solverforge generate
+The CVRP domain profile is stock SolverForge 0.32.2; `solverforge generate
 variable ... --domain cvrp` writes the same attribute. It expands to the
 `VrpSolution` bound, CVRP distance meters, strict route-local hooks for route
 assignment and k-opt, relaxed Clarke-Wright savings hooks, and the stock savings
@@ -1200,7 +1200,7 @@ make test-live-road
 
 | Need                             | File or directory                   |
 | -------------------------------- | ----------------------------------- |
-| Tagged app release               | `solverforge-deliveries@3.0.7`       |
+| Tagged app release               | `solverforge-deliveries@3.0.9`       |
 | App metadata                     | `solverforge.app.toml`              |
 | Solver policy                    | `solver.toml`                       |
 | Planning model manifest          | `src/domain/mod.rs`                 |

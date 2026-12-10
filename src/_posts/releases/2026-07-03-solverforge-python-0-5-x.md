@@ -9,7 +9,7 @@ description: >
 ---
 
 <%= render Ui::Callout.new(title: "Historical Python release", variant: "warning") do %>
-The current binding is `solverforge 0.8.1` on core `0.31.2`; see the
+The current binding is `solverforge 0.8.2` on core `0.32.2`; see the
 [0.8.x release note](/blog/releases/2026/11/20/solverforge-python-0-8-x/).
 The versions, install commands, and publication status below describe this
 historical release, not the current PyPI package.

@@ -277,6 +277,46 @@ Playwright pin, the dropped dependencies, and a Furnace test helper. Bundle
 CI passed at the final app tag, `solverforge-lessons@3.0.6`
 ([run 44286382345](https://github.com/SolverForge/solverforge-usecases/actions/runs/44286382345)).
 
+### December 9 releases: solverforge 0.32.1
+
+All nine apps target [SolverForge 0.32.1](/blog/releases/2026/12/02/solverforge-0-32-x/).
+The four hosted demos synced from their release tags, and bundle CI passed
+at `solverforge-orders@0.3.6`
+([run 48275927004](https://github.com/SolverForge/solverforge-usecases/actions/runs/48275927004)).
+
+| App tag | Source commit | Space sync |
+| --- | --- | --- |
+| `solverforge-hospital@3.0.7` | `e63e0d549ee42b370ca83105e61cb0520a9d4928` | [passed](https://github.com/SolverForge/solverforge-usecases/actions/runs/48275993623) |
+| `solverforge-lessons@3.0.7` | `4b0a41af5e0d04d0efbcf49b2d1c8abdf11bba5c` | [passed](https://github.com/SolverForge/solverforge-usecases/actions/runs/48276002135) |
+| `solverforge-deliveries@3.0.8` | `136ef1e53818b8a76115a153ca136cece40eda42` | [passed](https://github.com/SolverForge/solverforge-usecases/actions/runs/48275936239) |
+| `solverforge-fsr@3.0.8` | `5e602d3ce65e3afe301ce09ee8979236fbaff710` | [passed](https://github.com/SolverForge/solverforge-usecases/actions/runs/48275973904) |
+| `solverforge-furnace@4.0.4` | `7527617b9683f5f85f323fa2667fe9c9f3838750` | repository-only |
+| `solverforge-orders@0.3.6` | `375677d1963a7b9551f6e3373fc35281f273b17d` | repository-only |
+| `solverforge-fleet@0.2.6` | `37235912dbc79a719abd88ab4c51a553e2641774` | repository-only |
+| `solverforge-flightcrew@0.3.7` | `3958674b72d8599609d286e62703a63a808cff2f` | repository-only |
+| `solverforge-ev@0.1.1` | `9464ce25540e876c345eb85a6b1acd94b7d929ce` | repository-only |
+
+### December 10 releases: solverforge 0.32.2
+
+All nine apps move to [SolverForge 0.32.2](/blog/releases/2026/12/02/solverforge-0-32-x/),
+which fixes a construction hang in required assignment groups. None of the
+nine apps declares one, so their behavior is unchanged; the release keeps every
+app on the current core. The four hosted demos synced from their release tags,
+and bundle CI passed at `solverforge-orders@0.3.7`
+([run 48478025453](https://github.com/SolverForge/solverforge-usecases/actions/runs/48478025453)).
+
+| App tag | Source commit | Space sync |
+| --- | --- | --- |
+| `solverforge-hospital@3.0.8` | `a20370829c81a58148940150d8bd3d610742c24f` | [passed](https://github.com/SolverForge/solverforge-usecases/actions/runs/48478073781) |
+| `solverforge-lessons@3.0.8` | `9a66c67782547ce1d6ef5864c721c8b1ee45f5ef` | [passed](https://github.com/SolverForge/solverforge-usecases/actions/runs/48478080294) |
+| `solverforge-deliveries@3.0.9` | `0ea479b65bba6176ade5d6b534ed6132fad95379` | [passed](https://github.com/SolverForge/solverforge-usecases/actions/runs/48478033468) |
+| `solverforge-fsr@3.0.9` | `c3f95352d9ae851771e0a681991410c8ea0607dd` | [passed](https://github.com/SolverForge/solverforge-usecases/actions/runs/48478060063) |
+| `solverforge-furnace@4.0.5` | `edf6f724661f795b1861b5ece79827feabbb8d6e` | repository-only |
+| `solverforge-orders@0.3.7` | `c14691b0786640247c8a4906de0559193503db3e` | repository-only |
+| `solverforge-fleet@0.2.7` | `b19d0dd7a04b2ff12f5137569eca8bbfaf12e0e2` | repository-only |
+| `solverforge-flightcrew@0.3.8` | `1890addb58e50bb0c97034ff01aa768e40bba0e2` | repository-only |
+| `solverforge-ev@0.1.2` | `b44dd8d341b41575e26f6cf548a9f70b5c96eed2` | repository-only |
+
 ## Upgrade Checklist
 
 - Check out the app's own release tag from the tables above.

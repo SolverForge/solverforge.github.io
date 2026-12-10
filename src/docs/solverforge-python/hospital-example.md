@@ -120,7 +120,7 @@ The app lives in the tagged source checkout:
 ```bash
 git clone https://github.com/SolverForge/solverforge-py.git
 cd solverforge-py
-git checkout v0.8.1
+git checkout v0.8.2
 ```
 
 ### With The Published Package
@@ -131,7 +131,7 @@ into a separate venv and start the app:
 ```bash
 python3.14 -m venv .venv-examples
 . .venv-examples/bin/activate
-python -m pip install "solverforge[examples]==0.8.1"
+python -m pip install "solverforge[examples]==0.8.2"
 python -m examples.solverforge_hospital --port 7860
 ```
 

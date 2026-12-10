@@ -35,7 +35,7 @@ RENDERED = File.join(SITE_ROOT, "output", PAGE_URL, "index.html")
 CLI_VERSION = "4.3.0"
 RUNTIME_VERSION = "0.32.1"
 UI_VERSION = "0.9.1"
-APP_VERSION = "3.0.6"
+APP_VERSION = "3.0.8"
 SPACE_URL = "https://huggingface.co/spaces/SolverForge/solverforge-hospital"
 
 SCAFFOLD_SECTIONS = ["Getting Started", "Build the App from the Scaffold"].freeze

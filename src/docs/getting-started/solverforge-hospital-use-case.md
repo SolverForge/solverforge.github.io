@@ -817,16 +817,16 @@ another). Open `http://localhost:7860` and press **Solve**.
 
 The Space source is the finished app: it includes the deterministic hospital
 benchmark generator, retained-job API, modular schedule frontend, tests, and
-deployment files. The tagged release is `solverforge-hospital@3.0.6`.
+deployment files. The tagged release is `solverforge-hospital@3.0.8`.
 
 ### Keep the Published Dependency Shape
 
-The finished app runs on `solverforge 0.31.2` and the `solverforge-ui 0.9.1`
+The finished app runs on `solverforge 0.32.2` and the `solverforge-ui 0.9.1`
 web-shell assets. Its `Cargo.toml` dependencies:
 
 ```toml
 [dependencies]
-solverforge = { version = "0.31.2", features = [
+solverforge = { version = "0.32.2", features = [
   "serde",
   "console",
   "verbose-logging",
@@ -858,8 +858,8 @@ shell = "web"
 cli_version = "2.2.2"
 
 [runtime]
-target = "solverforge 0.31.2"
-runtime_source = "crates.io: solverforge 0.31.2"
+target = "solverforge 0.32.2"
+runtime_source = "crates.io: solverforge 0.32.2"
 ui_source = "crates.io: solverforge-ui 0.9.1"
 
 [demo]
@@ -1450,7 +1450,7 @@ state.
 
 | Need                             | File or directory                          |
 | -------------------------------- | ------------------------------------------ |
-| Tagged app release               | `solverforge-hospital@3.0.6`               |
+| Tagged app release               | `solverforge-hospital@3.0.8`               |
 | App metadata                     | `solverforge.app.toml`                     |
 | Solver policy                    | `solver.toml`                              |
 | Planning model manifest          | `src/domain/mod.rs`                        |
