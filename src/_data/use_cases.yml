@@ -972,6 +972,10 @@
   intro: "SolverForge Workbench turns Hermes Agent into a planning platform on your own machine. It ships four planning models with every one of their constraints (employee scheduling, task scheduling, pick-up and delivery routing, field service routing) and hosts any model Hermes builds for you with solverforge-cli. Every model gets the same workflow: datasets you can edit, profiles of weights and settings, background solves, explanations by rule, replanning, experiments and trends, in the chat or on the plugin's own page in Hermes Desktop."
   docs_url: "/docs/solverforge-workbench/"
   repo_url: "https://github.com/blackopsrepl/hermes-solverforge-workbench"
+  # A retired product keeps its page with `notice` (markdown) shown above its
+  # content on the case page, the carousel slide, the home band and every
+  # page under its docs_url.
+  notice: "**Deprecated.** SolverForge Workbench is superseded by [SolverForge Studio](https://github.com/SolverForge/solverforge-studio), the desktop app for planning problems that carries its four models forward. The plugin's repository is archived read-only and no longer maintained."
   icon: "fa-solid fa-flask"
   teaser_metric: "4 models / 250 constraints / 37 Hermes tools"
   teaser_copy: "Stock models for rosters, schedules and routes, models Hermes builds for you, and one workflow to solve, explain, replan and compare them."

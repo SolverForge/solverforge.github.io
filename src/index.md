@@ -149,6 +149,8 @@ Inspect the zero-erasure runtime, phases, moves, and score analysis tools.
         <div>
           <p class="page-shell__eyebrow"><%= product["eyebrow"] %></p>
           <h3><%= product["home"]["heading"] %></h3>
+          <%# The band links only to its case page, which carries the notice's links. %>
+          <% if product["notice"] %><%= render Ui::Callout.new(variant: "warning") do %><%= product["notice"].gsub(/\[([^\]]+)\]\([^)]+\)/, '\1') %><% end %><% end %>
           <p><%= index.zero? ? "#{product["teaser_copy"]} #{product["home"]["copy"]}" : product["home"]["copy"] %></p>
           <a class="button button--secondary" href="<%= relative_url("/use-cases/#{product["id"]}/") %>">
             <%= product["home"]["cta"] %> <i class="fa-solid fa-play"></i>
