@@ -21,3 +21,6 @@ pyvrp:
 pyhygese:
   name: HGS-CVRP (PyHygese)
   url: https://github.com/chkwon/PyHygese
+optimaru:
+  name: optimaru
+  url: https://github.com/optimaru/optimaru
