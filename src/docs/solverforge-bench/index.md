@@ -263,29 +263,28 @@ a run.
 
 The [results page](/benchmarks/) contains the latest publishable full canonical
 run for each problem, with the complete [downloadable evidence](/benchmarks/results.json).
-The catalog cohort is the nightly that completed on December 3, 2026 (UTC),
-from benchmark commit `6aa5acc9d28d6ac1a7d215348003f69dc5ae2fa9` with the
-SolverForge 0.32.0 adapter pins committed as `30a164ab0ed5560bb9ab942b791710602a18c8c7`:
+The catalog cohort is the nightly that completed on December 14, 2026 (UTC),
+from benchmark commit `2642ff486339f1d523219b1568110b9a23325264`:
 
 | Problem | Instances | Recorded results | Run |
 | --- | --- | --- | --- |
-| CVRP | 100 | 2,100 | `9ec0f898-ea87-491e-8f54-6b743f39d3ee` |
-| Employee scheduling | 37 | 555 | `79023e76-7b4e-43e7-b279-ccd69bb3a9cd` |
-| Job-shop scheduling | 162 | 2,430 | `d7128a16-9b4c-4c8a-ba1e-fec5cf0d24c9` |
+| CVRP | 100 | 2,100 | `15bf1175-258d-4924-96c1-ace6e488ea6a` |
+| Employee scheduling | 37 | 555 | `43eed714-c61c-407c-9816-77a74b5b454d` |
+| Job-shop scheduling | 162 | 2,430 | `5b53e349-cbea-40c8-b951-7dfe4c41cc9f` |
 
-These runs tested native SolverForge **0.32.0** and Python **0.8.1**; the
+These runs tested native SolverForge **0.32.2** and Python **0.8.2**; the
 [results page](/benchmarks/) lists every solver and version in each matrix.
 Each matrix covers the 1, 10, and 60 second budgets.
 Official references cover every selected instance in all three problems.
 
-The large-scale runs completed on December 2, 2026 (UTC), in the same nightly
-and from the same tree, and tested native SolverForge **0.32.0** in a field of three solvers on hospital rostering and
+The large-scale runs completed on December 13, 2026 (UTC), in the same nightly
+and from the same commit, and tested native SolverForge **0.32.2** in a field of three solvers on hospital rostering and
 four on delivery routing, each at a 300-second budget:
 
 | Problem | Instances | Recorded results | Run |
 | --- | --- | --- | --- |
-| Hospital rostering at scale | 1 | 3 | `68c98c9a-a4b5-45c4-95ca-a96c69d915c9` |
-| Delivery routing at scale | 1 | 4 | `60b235c2-84a0-424d-9773-880907f62201` |
+| Hospital rostering at scale | 1 | 3 | `ba140da7-6ca1-41f6-9396-d098d09c8c4b` |
+| Delivery routing at scale | 1 | 4 | `387516ca-4d20-408d-baf8-51a6865aac39` |
 
 Their instances are synthetic and carry no reference value, so the results page
 ranks their solvers by score: fewer hard-constraint violations first, then lower
