@@ -37,7 +37,7 @@ BOUNDARIES = File.join(SITE_ROOT, "src/reference/integration-surfaces.md")
 BENCH_PAGE = File.join(SITE_ROOT, "src/docs/solverforge-bench/index.md")
 BENCH_URL = "https://github.com/SolverForge/solverforge-bench"
 # The documented solverforge-bench revision. Move it with the page.
-BENCH_REF = "712a30205590f8aad81ce42bf360a281cd152f0f"
+BENCH_REF = "8dac3179e05e294f03150e0abb9703613e930e01"
 CACHE = ENV.fetch("SOLVERFORGE_SITE_CACHE", File.join(Dir.home, ".cache", "solverforge-site"))
 USER_AGENT = "solverforge.org docs gate (https://solverforge.org)"
 
@@ -207,7 +207,7 @@ def check_bench
   makefile = read(File.join(repo, "Makefile"))
   targets = makefile_targets(makefile)
 
-  families = %w[list-variable scalar-variable].flat_map do |kind|
+  families = %w[list-variable scalar-variable huge-scale].flat_map do |kind|
     Dir.children(File.join(repo, kind)).select { |name| File.directory?(File.join(repo, kind, name)) }.map { |name| "#{kind}/#{name}" }
   end.sort
   fail!("found no benchmark families in solverforge-bench") if families.empty?

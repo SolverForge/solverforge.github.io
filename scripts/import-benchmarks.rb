@@ -175,6 +175,26 @@ module BenchmarkImport
     end
   end
 
+  # A newer published bound changes the gap, never the recorded solution.
+  def apply_catalog!(snapshot)
+    costs = snapshot.fetch("references").to_h do |entry|
+      [entry.values_at("benchmark_name", "dataset", "instance"), entry.fetch("reference_cost")]
+    end
+    snapshot.fetch("results").each do |row|
+      next unless row.fetch("reference_cost")
+
+      cost = costs.fetch(row.values_at("benchmark_name", "dataset", "instance"))
+      next if row.fetch("reference_cost") == cost
+
+      raise ArgumentError, "Invalid catalog cost" unless cost.positive?
+
+      row["recorded_reference_cost"] ||= row.fetch("reference_cost")
+      row["recorded_quality_ratio"] = row.fetch("quality_ratio") unless row.key?("recorded_quality_ratio")
+      row["reference_cost"] = cost
+      row["quality_ratio"] = row.fetch("cost").fdiv(cost) if row.fetch("quality_ratio")
+    end
+  end
+
   def summarize(snapshot)
     runs = snapshot["runs"] || []
     results = snapshot["results"] || []
@@ -310,6 +330,7 @@ module BenchmarkImport
       end
       snapshot = JSON.parse(response)
     end
+    apply_catalog!(snapshot) unless options[:summary_only]
     summary = summarize(snapshot)
     outputs = [[options[:summary_output], summary]]
     outputs << [options[:results_output], snapshot] unless options[:summary_only]

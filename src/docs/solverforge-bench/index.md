@@ -16,7 +16,7 @@ when you need reproducible evidence for SolverForge releases, candidate
 changes, or runtime tuning.
 <% end %>
 
-`solverforge-bench` is the official SolverForge benchmark surface. It groups
+[solverforge-bench 0.1.9](https://github.com/SolverForge/solverforge-bench/releases/tag/v0.1.9) groups
 benchmarks by SolverForge solve shape and runs them through one shared Python
 harness so timing, watchdog handling, result rows, logging, CSV output, and
 optional PostgreSQL persistence stay comparable across problem families.
@@ -34,6 +34,8 @@ result back to the shared framework.
   rostering corpus
 - **Scalar-variable job-shop scheduling benchmarks** under
   `scalar-variable/job-shop-scheduling/`, using the bundled JSPLIB instances
+- **Large-scale benchmarks** for synthetic hospital rosters and delivery routes
+  with time windows, each with a 300-second budget
 - **One shared harness** for solver registration, run matrices, wall-clock
   timing, overshoot calculation, watchdog containment, result rows, CSV files,
   run logs, and solver stdout/stderr capture
@@ -71,8 +73,8 @@ python3.14 -m venv .venv
 pip install -e .
 ```
 
-The root Makefile uses the same `.venv` for CVRP, employee scheduling, job-shop
-scheduling, normalization, and nightly runs. `make install-python-deps` creates
+The root Makefile uses the same `.venv` for all five suites, normalization,
+and nightly runs. `make install-python-deps` creates
 or refreshes it and installs the pinned published `solverforge` Python package
 into it.
 
@@ -83,6 +85,8 @@ into it.
 | CVRP | `list-variable/cvrp/` | List-variable route planning |
 | Employee scheduling | `scalar-variable/employee-scheduling/` | Scalar-variable shift assignment |
 | Job-shop scheduling | `scalar-variable/job-shop-scheduling/` | Scalar-variable sequencing and machine allocation |
+| Hospital rostering | `huge-scale/hospital-scale/` | Up to 100,000 shifts and 10,000 employees |
+| Delivery routing | `huge-scale/delivery-scale/` | Up to 10,000 stops with time windows |
 
 CVRP is the canonical list-variable benchmark. Employee scheduling and job-shop
 scheduling are the canonical scalar-variable benchmarks: the first covers
@@ -99,6 +103,10 @@ make validate-cvrp
 make validate-employee-scheduling
 make validate-employee-model-parity
 make validate-job-shop-scheduling
+make validate-hospital-scale
+make validate-hospital-scale-model-parity
+make validate-delivery-scale
+make validate-delivery-scale-model-parity
 ```
 
 Run quick smoke benchmarks:
@@ -110,6 +118,8 @@ make bench-employee-scheduling-quick
 make bench-employee-scheduling-solverforge-quick
 make bench-job-shop-scheduling-quick
 make bench-job-shop-scheduling-solverforge-quick
+make bench-hospital-scale-quick
+make bench-delivery-scale-quick
 ```
 
 Run canonical benchmark sets:
@@ -118,6 +128,8 @@ Run canonical benchmark sets:
 make bench-cvrp
 make bench-employee-scheduling
 make bench-job-shop-scheduling
+make bench-hospital-scale
+make bench-delivery-scale
 ```
 
 The quick CVRP target runs three instances at `1` and `10` seconds. The quick
@@ -150,6 +162,14 @@ PYTHONPATH=src:list-variable/cvrp/src:scalar-variable/employee-scheduling/src:sc
   --run-kind quick \
   --dataset-set quick \
   --time-limits 1 10
+
+PYTHONPATH=src:huge-scale/hospital-scale/src:huge-scale/delivery-scale/src \
+  .venv/bin/python3 scripts/run_benchmark.py hospital-scale \
+  --run-kind quick --dataset-set quick --time-limits 300
+
+PYTHONPATH=src:huge-scale/hospital-scale/src:huge-scale/delivery-scale/src \
+  .venv/bin/python3 scripts/run_benchmark.py delivery-scale \
+  --run-kind quick --dataset-set quick --time-limits 300
 ```
 
 Shared options include:
@@ -173,12 +193,13 @@ add `--dataset-set` and `--datasets`.
 
 ## Timing Contract
 
-The requested time limit is passed to the solver and measured with wall-clock
-timing around the solver call. The watchdog is separate: it exists to contain
-runaway invocations, not to discard every solution that returns slightly after
-the nominal budget.
+The solver receives the requested time limit. The parent measures elapsed time
+from worker launch, including startup. A result returned after 110% of the
+budget remains in the evidence but earns no competitive credit. The watchdog
+stops a runaway worker at the greater of 125% of the budget or the budget plus
+5 seconds.
 
-The harness records:
+The harness records these diagnostics at the default tolerance:
 
 ```text
 overshoot_seconds = max(0, actual_time_seconds - time_limit_seconds)
@@ -294,9 +315,17 @@ soft cost. A feasible plan's score is its validator cost.
 
 ## Official References
 
-A gap is only meaningful against a stated reference, so every problem resolves
-its reference from a versioned catalog beside its instances: one mechanism
-across routing, scheduling, and rostering, instead of one per problem.
+CVRP, employee scheduling and job-shop scheduling each keep a versioned catalog
+beside their instances. The two synthetic suites use validator scores instead.
+
+The December 15, 2026 CVRPLIB Set X table lowered 13 best-known costs. All 100
+inputs were unchanged. The 18 updated solution files serve only to validate
+routes. Solvers start with empty routes.
+
+Published gaps use the catalog included in the [download](/benchmarks/results.json).
+When a bound changes, `recorded_reference_cost` and `recorded_quality_ratio`
+retain the original values alongside the updated comparison. The measured
+costs, run IDs and original warehouse catalog pins stay unchanged.
 
 Each value carries the source that published it, that source's revision, and
 whether the value is a proven optimum or a best known upper bound. Those are
@@ -335,8 +364,9 @@ make load-reference-catalogs     # carry the committed values into PostgreSQL
 `verify-reference-catalogs` fails when a committed value no longer regenerates,
 so a hand-edited reference cannot reach the warehouse. Loading is idempotent and
 updates `benchmark_reference_catalog`; the `benchmark_reference_resolved` view
-then reports the effective reference for each result, preferring the pinned
-official value over whatever a run recorded.
+shows the current catalog cost alongside the recorded cost. It uses the current
+cost when available and falls back to the recorded one. Each run keeps its
+original catalog digest.
 
 Where no official value exists, the run reports that absence rather than
 substituting a bound of its own. The employee-scheduling canonical selection

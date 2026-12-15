@@ -143,12 +143,14 @@
       "time_limit_seconds": 1,
       "hard_feasible": true,
       "cost": 85400,
-      "reference_cost": 72346,
-      "quality_ratio": 1.1804384485666104,
+      "reference_cost": 72332,
+      "quality_ratio": 1.1806669247359398,
       "actual_time_seconds": 1.3556691330013564,
       "wall_time_over_limit": true,
       "watchdog_killed": false,
-      "error": false
+      "error": false,
+      "recorded_reference_cost": 72346,
+      "recorded_quality_ratio": 1.1804384485666104
     },
     {
       "run_id": "15bf1175-258d-4924-96c1-ace6e488ea6a",
@@ -161,12 +163,14 @@
       "time_limit_seconds": 1,
       "hard_feasible": true,
       "cost": 76611,
-      "reference_cost": 72346,
-      "quality_ratio": 1.0589528101069858,
+      "reference_cost": 72332,
+      "quality_ratio": 1.0591577724935022,
       "actual_time_seconds": 3.2564938209980028,
       "wall_time_over_limit": true,
       "watchdog_killed": false,
-      "error": false
+      "error": false,
+      "recorded_reference_cost": 72346,
+      "recorded_quality_ratio": 1.0589528101069858
     },
     {
       "run_id": "15bf1175-258d-4924-96c1-ace6e488ea6a",
@@ -179,12 +183,14 @@
       "time_limit_seconds": 1,
       "hard_feasible": true,
       "cost": 76881,
-      "reference_cost": 72346,
-      "quality_ratio": 1.062684875459597,
+      "reference_cost": 72332,
+      "quality_ratio": 1.0628905601946579,
       "actual_time_seconds": 1.1300816319999285,
       "wall_time_over_limit": true,
       "watchdog_killed": false,
-      "error": false
+      "error": false,
+      "recorded_reference_cost": 72346,
+      "recorded_quality_ratio": 1.062684875459597
     },
     {
       "run_id": "15bf1175-258d-4924-96c1-ace6e488ea6a",
@@ -215,12 +221,14 @@
       "time_limit_seconds": 1,
       "hard_feasible": false,
       "cost": 23818,
-      "reference_cost": 72346,
+      "reference_cost": 72332,
       "quality_ratio": null,
       "actual_time_seconds": 2.2350897190044634,
       "wall_time_over_limit": true,
       "watchdog_killed": false,
-      "error": true
+      "error": true,
+      "recorded_reference_cost": 72346,
+      "recorded_quality_ratio": null
     },
     {
       "run_id": "15bf1175-258d-4924-96c1-ace6e488ea6a",
@@ -251,12 +259,14 @@
       "time_limit_seconds": 10,
       "hard_feasible": true,
       "cost": 79443,
-      "reference_cost": 72346,
-      "quality_ratio": 1.0980980289165954,
+      "reference_cost": 72332,
+      "quality_ratio": 1.0983105679367362,
       "actual_time_seconds": 10.320101812001667,
       "wall_time_over_limit": false,
       "watchdog_killed": false,
-      "error": false
+      "error": false,
+      "recorded_reference_cost": 72346,
+      "recorded_quality_ratio": 1.0980980289165954
     },
     {
       "run_id": "15bf1175-258d-4924-96c1-ace6e488ea6a",
@@ -269,12 +279,14 @@
       "time_limit_seconds": 10,
       "hard_feasible": true,
       "cost": 74695,
-      "reference_cost": 72346,
-      "quality_ratio": 1.0324689685677162,
+      "reference_cost": 72332,
+      "quality_ratio": 1.03266880495493,
       "actual_time_seconds": 12.352759693996632,
       "wall_time_over_limit": true,
       "watchdog_killed": false,
-      "error": false
+      "error": false,
+      "recorded_reference_cost": 72346,
+      "recorded_quality_ratio": 1.0324689685677162
     },
     {
       "run_id": "15bf1175-258d-4924-96c1-ace6e488ea6a",
@@ -287,12 +299,14 @@
       "time_limit_seconds": 10,
       "hard_feasible": true,
       "cost": 76650,
-      "reference_cost": 72346,
-      "quality_ratio": 1.0594918862134741,
+      "reference_cost": 72332,
+      "quality_ratio": 1.0596969529392246,
       "actual_time_seconds": 10.098917334005819,
       "wall_time_over_limit": false,
       "watchdog_killed": false,
-      "error": false
+      "error": false,
+      "recorded_reference_cost": 72346,
+      "recorded_quality_ratio": 1.0594918862134741
     },
     {
       "run_id": "15bf1175-258d-4924-96c1-ace6e488ea6a",
@@ -323,12 +337,14 @@
       "time_limit_seconds": 10,
       "hard_feasible": true,
       "cost": 177184,
-      "reference_cost": 72346,
-      "quality_ratio": 2.4491195090260693,
+      "reference_cost": 72332,
+      "quality_ratio": 2.449593540894763,
       "actual_time_seconds": 11.182264428003691,
       "wall_time_over_limit": true,
       "watchdog_killed": false,
-      "error": false
+      "error": false,
+      "recorded_reference_cost": 72346,
+      "recorded_quality_ratio": 2.4491195090260693
     },
     {
       "run_id": "15bf1175-258d-4924-96c1-ace6e488ea6a",
@@ -359,12 +375,14 @@
       "time_limit_seconds": 60,
       "hard_feasible": true,
       "cost": 79285,
-      "reference_cost": 72346,
-      "quality_ratio": 1.0959140795621043,
+      "reference_cost": 72332,
+      "quality_ratio": 1.0961261958745783,
       "actual_time_seconds": 60.32177861899254,
       "wall_time_over_limit": false,
       "watchdog_killed": false,
-      "error": false
+      "error": false,
+      "recorded_reference_cost": 72346,
+      "recorded_quality_ratio": 1.0959140795621043
     },
     {
       "run_id": "15bf1175-258d-4924-96c1-ace6e488ea6a",
@@ -377,12 +395,14 @@
       "time_limit_seconds": 60,
       "hard_feasible": true,
       "cost": 73247,
-      "reference_cost": 72346,
-      "quality_ratio": 1.0124540403063058,
+      "reference_cost": 72332,
+      "quality_ratio": 1.012650002765028,
       "actual_time_seconds": 62.37566570099443,
       "wall_time_over_limit": false,
       "watchdog_killed": false,
-      "error": false
+      "error": false,
+      "recorded_reference_cost": 72346,
+      "recorded_quality_ratio": 1.0124540403063058
     },
     {
       "run_id": "15bf1175-258d-4924-96c1-ace6e488ea6a",
@@ -395,12 +415,14 @@
       "time_limit_seconds": 60,
       "hard_feasible": true,
       "cost": 76637,
-      "reference_cost": 72346,
-      "quality_ratio": 1.059312194177978,
+      "reference_cost": 72332,
+      "quality_ratio": 1.0595172261239838,
       "actual_time_seconds": 60.10001915000612,
       "wall_time_over_limit": false,
       "watchdog_killed": false,
-      "error": false
+      "error": false,
+      "recorded_reference_cost": 72346,
+      "recorded_quality_ratio": 1.059312194177978
     },
     {
       "run_id": "15bf1175-258d-4924-96c1-ace6e488ea6a",
@@ -431,12 +453,14 @@
       "time_limit_seconds": 60,
       "hard_feasible": true,
       "cost": 140785,
-      "reference_cost": 72346,
-      "quality_ratio": 1.945995632101291,
+      "reference_cost": 72332,
+      "quality_ratio": 1.9463722833600619,
       "actual_time_seconds": 61.21409672300797,
       "wall_time_over_limit": false,
       "watchdog_killed": false,
-      "error": false
+      "error": false,
+      "recorded_reference_cost": 72346,
+      "recorded_quality_ratio": 1.945995632101291
     },
     {
       "run_id": "15bf1175-258d-4924-96c1-ace6e488ea6a",
@@ -23471,12 +23495,14 @@
       "time_limit_seconds": 1,
       "hard_feasible": true,
       "cost": 109288,
-      "reference_cost": 94840,
-      "quality_ratio": 1.1523407844791227,
+      "reference_cost": 94832,
+      "quality_ratio": 1.152437995613295,
       "actual_time_seconds": 1.1134797880004044,
       "wall_time_over_limit": true,
       "watchdog_killed": false,
-      "error": false
+      "error": false,
+      "recorded_reference_cost": 94840,
+      "recorded_quality_ratio": 1.1523407844791227
     },
     {
       "run_id": "15bf1175-258d-4924-96c1-ace6e488ea6a",
@@ -23489,12 +23515,14 @@
       "time_limit_seconds": 1,
       "hard_feasible": true,
       "cost": 97900,
-      "reference_cost": 94840,
-      "quality_ratio": 1.0322648671446646,
+      "reference_cost": 94832,
+      "quality_ratio": 1.0323519487092965,
       "actual_time_seconds": 1.6405206490017008,
       "wall_time_over_limit": true,
       "watchdog_killed": false,
-      "error": false
+      "error": false,
+      "recorded_reference_cost": 94840,
+      "recorded_quality_ratio": 1.0322648671446646
     },
     {
       "run_id": "15bf1175-258d-4924-96c1-ace6e488ea6a",
@@ -23507,12 +23535,14 @@
       "time_limit_seconds": 1,
       "hard_feasible": true,
       "cost": 99214,
-      "reference_cost": 94840,
-      "quality_ratio": 1.046119780683256,
+      "reference_cost": 94832,
+      "quality_ratio": 1.046208031044373,
       "actual_time_seconds": 1.0394953940049163,
       "wall_time_over_limit": false,
       "watchdog_killed": false,
-      "error": false
+      "error": false,
+      "recorded_reference_cost": 94840,
+      "recorded_quality_ratio": 1.046119780683256
     },
     {
       "run_id": "15bf1175-258d-4924-96c1-ace6e488ea6a",
@@ -23543,12 +23573,14 @@
       "time_limit_seconds": 1,
       "hard_feasible": false,
       "cost": 79583,
-      "reference_cost": 94840,
+      "reference_cost": 94832,
       "quality_ratio": null,
       "actual_time_seconds": 2.0980745459964965,
       "wall_time_over_limit": true,
       "watchdog_killed": false,
-      "error": true
+      "error": true,
+      "recorded_reference_cost": 94840,
+      "recorded_quality_ratio": null
     },
     {
       "run_id": "15bf1175-258d-4924-96c1-ace6e488ea6a",
@@ -23579,12 +23611,14 @@
       "time_limit_seconds": 10,
       "hard_feasible": true,
       "cost": 105217,
-      "reference_cost": 94840,
-      "quality_ratio": 1.1094158582876423,
+      "reference_cost": 94832,
+      "quality_ratio": 1.1095094482874979,
       "actual_time_seconds": 10.112132431000646,
       "wall_time_over_limit": false,
       "watchdog_killed": false,
-      "error": false
+      "error": false,
+      "recorded_reference_cost": 94840,
+      "recorded_quality_ratio": 1.1094158582876423
     },
     {
       "run_id": "15bf1175-258d-4924-96c1-ace6e488ea6a",
@@ -23597,12 +23631,14 @@
       "time_limit_seconds": 10,
       "hard_feasible": true,
       "cost": 96429,
-      "reference_cost": 94840,
-      "quality_ratio": 1.016754533951919,
+      "reference_cost": 94832,
+      "quality_ratio": 1.0168403070693437,
       "actual_time_seconds": 10.639891728998919,
       "wall_time_over_limit": false,
       "watchdog_killed": false,
-      "error": false
+      "error": false,
+      "recorded_reference_cost": 94840,
+      "recorded_quality_ratio": 1.016754533951919
     },
     {
       "run_id": "15bf1175-258d-4924-96c1-ace6e488ea6a",
@@ -23615,12 +23651,14 @@
       "time_limit_seconds": 10,
       "hard_feasible": true,
       "cost": 97979,
-      "reference_cost": 94840,
-      "quality_ratio": 1.033097849008857,
+      "reference_cost": 94832,
+      "quality_ratio": 1.033185000843597,
       "actual_time_seconds": 10.03824943699874,
       "wall_time_over_limit": false,
       "watchdog_killed": false,
-      "error": false
+      "error": false,
+      "recorded_reference_cost": 94840,
+      "recorded_quality_ratio": 1.033097849008857
     },
     {
       "run_id": "15bf1175-258d-4924-96c1-ace6e488ea6a",
@@ -23651,12 +23689,14 @@
       "time_limit_seconds": 10,
       "hard_feasible": true,
       "cost": 138676,
-      "reference_cost": 94840,
-      "quality_ratio": 1.4622100379586673,
+      "reference_cost": 94832,
+      "quality_ratio": 1.4623333895731399,
       "actual_time_seconds": 11.048517129995162,
       "wall_time_over_limit": true,
       "watchdog_killed": false,
-      "error": false
+      "error": false,
+      "recorded_reference_cost": 94840,
+      "recorded_quality_ratio": 1.4622100379586673
     },
     {
       "run_id": "15bf1175-258d-4924-96c1-ace6e488ea6a",
@@ -23669,12 +23709,14 @@
       "time_limit_seconds": 60,
       "hard_feasible": true,
       "cost": 481422,
-      "reference_cost": 94840,
-      "quality_ratio": 5.076149304091101,
+      "reference_cost": 94832,
+      "quality_ratio": 5.076577526573309,
       "actual_time_seconds": 65.81743326199648,
       "wall_time_over_limit": false,
       "watchdog_killed": false,
-      "error": false
+      "error": false,
+      "recorded_reference_cost": 94840,
+      "recorded_quality_ratio": 5.076149304091101
     },
     {
       "run_id": "15bf1175-258d-4924-96c1-ace6e488ea6a",
@@ -23687,12 +23729,14 @@
       "time_limit_seconds": 60,
       "hard_feasible": true,
       "cost": 103047,
-      "reference_cost": 94840,
-      "quality_ratio": 1.0865352172079292,
+      "reference_cost": 94832,
+      "quality_ratio": 1.0866268770035432,
       "actual_time_seconds": 60.11426935999771,
       "wall_time_over_limit": false,
       "watchdog_killed": false,
-      "error": false
+      "error": false,
+      "recorded_reference_cost": 94840,
+      "recorded_quality_ratio": 1.0865352172079292
     },
     {
       "run_id": "15bf1175-258d-4924-96c1-ace6e488ea6a",
@@ -23705,12 +23749,14 @@
       "time_limit_seconds": 60,
       "hard_feasible": true,
       "cost": 95733,
-      "reference_cost": 94840,
-      "quality_ratio": 1.0094158582876422,
+      "reference_cost": 94832,
+      "quality_ratio": 1.0095010123165176,
       "actual_time_seconds": 60.647243177001656,
       "wall_time_over_limit": false,
       "watchdog_killed": false,
-      "error": false
+      "error": false,
+      "recorded_reference_cost": 94840,
+      "recorded_quality_ratio": 1.0094158582876422
     },
     {
       "run_id": "15bf1175-258d-4924-96c1-ace6e488ea6a",
@@ -23723,12 +23769,14 @@
       "time_limit_seconds": 60,
       "hard_feasible": true,
       "cost": 97824,
-      "reference_cost": 94840,
-      "quality_ratio": 1.0314635175031632,
+      "reference_cost": 94832,
+      "quality_ratio": 1.0315505314661717,
       "actual_time_seconds": 60.03842504000204,
       "wall_time_over_limit": false,
       "watchdog_killed": false,
-      "error": false
+      "error": false,
+      "recorded_reference_cost": 94840,
+      "recorded_quality_ratio": 1.0314635175031632
     },
     {
       "run_id": "15bf1175-258d-4924-96c1-ace6e488ea6a",
@@ -23741,12 +23789,14 @@
       "time_limit_seconds": 60,
       "hard_feasible": true,
       "cost": 99256,
-      "reference_cost": 94840,
-      "quality_ratio": 1.0465626318009278,
+      "reference_cost": 94832,
+      "quality_ratio": 1.0466509195208369,
       "actual_time_seconds": 70.8953448750035,
       "wall_time_over_limit": true,
       "watchdog_killed": false,
-      "error": false
+      "error": false,
+      "recorded_reference_cost": 94840,
+      "recorded_quality_ratio": 1.0465626318009278
     },
     {
       "run_id": "15bf1175-258d-4924-96c1-ace6e488ea6a",
@@ -23759,12 +23809,14 @@
       "time_limit_seconds": 60,
       "hard_feasible": true,
       "cost": 106004,
-      "reference_cost": 94840,
-      "quality_ratio": 1.1177140447068747,
+      "reference_cost": 94832,
+      "quality_ratio": 1.1178083347393284,
       "actual_time_seconds": 61.0591310000018,
       "wall_time_over_limit": false,
       "watchdog_killed": false,
-      "error": false
+      "error": false,
+      "recorded_reference_cost": 94840,
+      "recorded_quality_ratio": 1.1177140447068747
     },
     {
       "run_id": "15bf1175-258d-4924-96c1-ace6e488ea6a",
@@ -27359,12 +27411,14 @@
       "time_limit_seconds": 1,
       "hard_feasible": true,
       "cost": 92220,
-      "reference_cost": 81923,
-      "quality_ratio": 1.1256911978321107,
+      "reference_cost": 81899,
+      "quality_ratio": 1.1260210747383972,
       "actual_time_seconds": 1.1762257940063137,
       "wall_time_over_limit": true,
       "watchdog_killed": false,
-      "error": false
+      "error": false,
+      "recorded_reference_cost": 81923,
+      "recorded_quality_ratio": 1.1256911978321107
     },
     {
       "run_id": "15bf1175-258d-4924-96c1-ace6e488ea6a",
@@ -27377,12 +27431,14 @@
       "time_limit_seconds": 1,
       "hard_feasible": true,
       "cost": 85224,
-      "reference_cost": 81923,
-      "quality_ratio": 1.0402939345482953,
+      "reference_cost": 81899,
+      "quality_ratio": 1.040598786309967,
       "actual_time_seconds": 2.49856412599911,
       "wall_time_over_limit": true,
       "watchdog_killed": false,
-      "error": false
+      "error": false,
+      "recorded_reference_cost": 81923,
+      "recorded_quality_ratio": 1.0402939345482953
     },
     {
       "run_id": "15bf1175-258d-4924-96c1-ace6e488ea6a",
@@ -27395,12 +27451,14 @@
       "time_limit_seconds": 1,
       "hard_feasible": true,
       "cost": 84978,
-      "reference_cost": 81923,
-      "quality_ratio": 1.0372911148273378,
+      "reference_cost": 81899,
+      "quality_ratio": 1.0375950866310943,
       "actual_time_seconds": 1.0572990590007976,
       "wall_time_over_limit": false,
       "watchdog_killed": false,
-      "error": false
+      "error": false,
+      "recorded_reference_cost": 81923,
+      "recorded_quality_ratio": 1.0372911148273378
     },
     {
       "run_id": "15bf1175-258d-4924-96c1-ace6e488ea6a",
@@ -27431,12 +27489,14 @@
       "time_limit_seconds": 1,
       "hard_feasible": false,
       "cost": 33802,
-      "reference_cost": 81923,
+      "reference_cost": 81899,
       "quality_ratio": null,
       "actual_time_seconds": 2.211965867005347,
       "wall_time_over_limit": true,
       "watchdog_killed": false,
-      "error": true
+      "error": true,
+      "recorded_reference_cost": 81923,
+      "recorded_quality_ratio": null
     },
     {
       "run_id": "15bf1175-258d-4924-96c1-ace6e488ea6a",
@@ -27467,12 +27527,14 @@
       "time_limit_seconds": 10,
       "hard_feasible": true,
       "cost": 89250,
-      "reference_cost": 81923,
-      "quality_ratio": 1.0894376426644532,
+      "reference_cost": 81899,
+      "quality_ratio": 1.0897568956885921,
       "actual_time_seconds": 10.16475361299672,
       "wall_time_over_limit": false,
       "watchdog_killed": false,
-      "error": false
+      "error": false,
+      "recorded_reference_cost": 81923,
+      "recorded_quality_ratio": 1.0894376426644532
     },
     {
       "run_id": "15bf1175-258d-4924-96c1-ace6e488ea6a",
@@ -27485,12 +27547,14 @@
       "time_limit_seconds": 10,
       "hard_feasible": true,
       "cost": 83795,
-      "reference_cost": 81923,
-      "quality_ratio": 1.0228507256814325,
+      "reference_cost": 81899,
+      "quality_ratio": 1.0231504658176533,
       "actual_time_seconds": 11.122406324997428,
       "wall_time_over_limit": true,
       "watchdog_killed": false,
-      "error": false
+      "error": false,
+      "recorded_reference_cost": 81923,
+      "recorded_quality_ratio": 1.0228507256814325
     },
     {
       "run_id": "15bf1175-258d-4924-96c1-ace6e488ea6a",
@@ -27503,12 +27567,14 @@
       "time_limit_seconds": 10,
       "hard_feasible": true,
       "cost": 84798,
-      "reference_cost": 81923,
-      "quality_ratio": 1.0350939296656616,
+      "reference_cost": 81899,
+      "quality_ratio": 1.0353972575977728,
       "actual_time_seconds": 10.062076431000605,
       "wall_time_over_limit": false,
       "watchdog_killed": false,
-      "error": false
+      "error": false,
+      "recorded_reference_cost": 81923,
+      "recorded_quality_ratio": 1.0350939296656616
     },
     {
       "run_id": "15bf1175-258d-4924-96c1-ace6e488ea6a",
@@ -27539,12 +27605,14 @@
       "time_limit_seconds": 10,
       "hard_feasible": true,
       "cost": 148054,
-      "reference_cost": 81923,
-      "quality_ratio": 1.8072336218156073,
+      "reference_cost": 81899,
+      "quality_ratio": 1.8077632205521434,
       "actual_time_seconds": 11.096229115995811,
       "wall_time_over_limit": true,
       "watchdog_killed": false,
-      "error": false
+      "error": false,
+      "recorded_reference_cost": 81923,
+      "recorded_quality_ratio": 1.8072336218156073
     },
     {
       "run_id": "15bf1175-258d-4924-96c1-ace6e488ea6a",
@@ -27557,12 +27625,14 @@
       "time_limit_seconds": 60,
       "hard_feasible": true,
       "cost": 1142096,
-      "reference_cost": 81923,
-      "quality_ratio": 13.941091024498615,
+      "reference_cost": 81899,
+      "quality_ratio": 13.945176375779925,
       "actual_time_seconds": 62.61095153000497,
       "wall_time_over_limit": false,
       "watchdog_killed": false,
-      "error": false
+      "error": false,
+      "recorded_reference_cost": 81923,
+      "recorded_quality_ratio": 13.941091024498615
     },
     {
       "run_id": "15bf1175-258d-4924-96c1-ace6e488ea6a",
@@ -27575,12 +27645,14 @@
       "time_limit_seconds": 60,
       "hard_feasible": true,
       "cost": 89250,
-      "reference_cost": 81923,
-      "quality_ratio": 1.0894376426644532,
+      "reference_cost": 81899,
+      "quality_ratio": 1.0897568956885921,
       "actual_time_seconds": 60.16851681299886,
       "wall_time_over_limit": false,
       "watchdog_killed": false,
-      "error": false
+      "error": false,
+      "recorded_reference_cost": 81923,
+      "recorded_quality_ratio": 1.0894376426644532
     },
     {
       "run_id": "15bf1175-258d-4924-96c1-ace6e488ea6a",
@@ -27593,12 +27665,14 @@
       "time_limit_seconds": 60,
       "hard_feasible": true,
       "cost": 82880,
-      "reference_cost": 81923,
-      "quality_ratio": 1.0116817011095784,
+      "reference_cost": 81899,
+      "quality_ratio": 1.0119781682316022,
       "actual_time_seconds": 61.14861887200095,
       "wall_time_over_limit": false,
       "watchdog_killed": false,
-      "error": false
+      "error": false,
+      "recorded_reference_cost": 81923,
+      "recorded_quality_ratio": 1.0116817011095784
     },
     {
       "run_id": "15bf1175-258d-4924-96c1-ace6e488ea6a",
@@ -27611,12 +27685,14 @@
       "time_limit_seconds": 60,
       "hard_feasible": true,
       "cost": 84796,
-      "reference_cost": 81923,
-      "quality_ratio": 1.0350695164971986,
+      "reference_cost": 81899,
+      "quality_ratio": 1.0353728372751805,
       "actual_time_seconds": 60.055473113003245,
       "wall_time_over_limit": false,
       "watchdog_killed": false,
-      "error": false
+      "error": false,
+      "recorded_reference_cost": 81923,
+      "recorded_quality_ratio": 1.0350695164971986
     },
     {
       "run_id": "15bf1175-258d-4924-96c1-ace6e488ea6a",
@@ -27647,12 +27723,14 @@
       "time_limit_seconds": 60,
       "hard_feasible": true,
       "cost": 117426,
-      "reference_cost": 81923,
-      "quality_ratio": 1.433370359972169,
+      "reference_cost": 81899,
+      "quality_ratio": 1.433790400371189,
       "actual_time_seconds": 61.107048823003424,
       "wall_time_over_limit": false,
       "watchdog_killed": false,
-      "error": false
+      "error": false,
+      "recorded_reference_cost": 81923,
+      "recorded_quality_ratio": 1.433370359972169
     },
     {
       "run_id": "15bf1175-258d-4924-96c1-ace6e488ea6a",
@@ -28007,12 +28085,14 @@
       "time_limit_seconds": 1,
       "hard_feasible": true,
       "cost": 160691,
-      "reference_cost": 136187,
-      "quality_ratio": 1.1799290681195709,
+      "reference_cost": 136186,
+      "quality_ratio": 1.1799377322191709,
       "actual_time_seconds": 1.1828996220065164,
       "wall_time_over_limit": true,
       "watchdog_killed": false,
-      "error": false
+      "error": false,
+      "recorded_reference_cost": 136187,
+      "recorded_quality_ratio": 1.1799290681195709
     },
     {
       "run_id": "15bf1175-258d-4924-96c1-ace6e488ea6a",
@@ -28025,12 +28105,14 @@
       "time_limit_seconds": 1,
       "hard_feasible": true,
       "cost": 140275,
-      "reference_cost": 136187,
-      "quality_ratio": 1.0300175493989883,
+      "reference_cost": 136186,
+      "quality_ratio": 1.0300251127134947,
       "actual_time_seconds": 2.28145683099865,
       "wall_time_over_limit": true,
       "watchdog_killed": false,
-      "error": false
+      "error": false,
+      "recorded_reference_cost": 136187,
+      "recorded_quality_ratio": 1.0300175493989883
     },
     {
       "run_id": "15bf1175-258d-4924-96c1-ace6e488ea6a",
@@ -28043,12 +28125,14 @@
       "time_limit_seconds": 1,
       "hard_feasible": true,
       "cost": 139462,
-      "reference_cost": 136187,
-      "quality_ratio": 1.0240478166051092,
+      "reference_cost": 136186,
+      "quality_ratio": 1.0240553360844726,
       "actual_time_seconds": 1.0589788249999401,
       "wall_time_over_limit": false,
       "watchdog_killed": false,
-      "error": false
+      "error": false,
+      "recorded_reference_cost": 136187,
+      "recorded_quality_ratio": 1.0240478166051092
     },
     {
       "run_id": "15bf1175-258d-4924-96c1-ace6e488ea6a",
@@ -28079,12 +28163,14 @@
       "time_limit_seconds": 1,
       "hard_feasible": false,
       "cost": 50933,
-      "reference_cost": 136187,
+      "reference_cost": 136186,
       "quality_ratio": null,
       "actual_time_seconds": 2.2092943060051766,
       "wall_time_over_limit": true,
       "watchdog_killed": false,
-      "error": true
+      "error": true,
+      "recorded_reference_cost": 136187,
+      "recorded_quality_ratio": null
     },
     {
       "run_id": "15bf1175-258d-4924-96c1-ace6e488ea6a",
@@ -28115,12 +28201,14 @@
       "time_limit_seconds": 10,
       "hard_feasible": true,
       "cost": 146232,
-      "reference_cost": 136187,
-      "quality_ratio": 1.0737588756636096,
+      "reference_cost": 136186,
+      "quality_ratio": 1.0737667601662433,
       "actual_time_seconds": 10.198620021998067,
       "wall_time_over_limit": false,
       "watchdog_killed": false,
-      "error": false
+      "error": false,
+      "recorded_reference_cost": 136187,
+      "recorded_quality_ratio": 1.0737588756636096
     },
     {
       "run_id": "15bf1175-258d-4924-96c1-ace6e488ea6a",
@@ -28133,12 +28221,14 @@
       "time_limit_seconds": 10,
       "hard_feasible": true,
       "cost": 138283,
-      "reference_cost": 136187,
-      "quality_ratio": 1.0153906026272699,
+      "reference_cost": 136186,
+      "quality_ratio": 1.0153980585375884,
       "actual_time_seconds": 11.267247921001399,
       "wall_time_over_limit": true,
       "watchdog_killed": false,
-      "error": false
+      "error": false,
+      "recorded_reference_cost": 136187,
+      "recorded_quality_ratio": 1.0153906026272699
     },
     {
       "run_id": "15bf1175-258d-4924-96c1-ace6e488ea6a",
@@ -28151,12 +28241,14 @@
       "time_limit_seconds": 10,
       "hard_feasible": true,
       "cost": 138772,
-      "reference_cost": 136187,
-      "quality_ratio": 1.018981253717315,
+      "reference_cost": 136186,
+      "quality_ratio": 1.0189887359934207,
       "actual_time_seconds": 10.060198926003068,
       "wall_time_over_limit": false,
       "watchdog_killed": false,
-      "error": false
+      "error": false,
+      "recorded_reference_cost": 136187,
+      "recorded_quality_ratio": 1.018981253717315
     },
     {
       "run_id": "15bf1175-258d-4924-96c1-ace6e488ea6a",
@@ -28187,12 +28279,14 @@
       "time_limit_seconds": 10,
       "hard_feasible": true,
       "cost": 234569,
-      "reference_cost": 136187,
-      "quality_ratio": 1.7224037536622439,
+      "reference_cost": 136186,
+      "quality_ratio": 1.7224164010984977,
       "actual_time_seconds": 11.119957032999082,
       "wall_time_over_limit": true,
       "watchdog_killed": false,
-      "error": false
+      "error": false,
+      "recorded_reference_cost": 136187,
+      "recorded_quality_ratio": 1.7224037536622439
     },
     {
       "run_id": "15bf1175-258d-4924-96c1-ace6e488ea6a",
@@ -28205,12 +28299,14 @@
       "time_limit_seconds": 60,
       "hard_feasible": true,
       "cost": 574228,
-      "reference_cost": 136187,
-      "quality_ratio": 4.216467063669807,
+      "reference_cost": 136186,
+      "quality_ratio": 4.216498024760254,
       "actual_time_seconds": 62.40270791600051,
       "wall_time_over_limit": false,
       "watchdog_killed": false,
-      "error": false
+      "error": false,
+      "recorded_reference_cost": 136187,
+      "recorded_quality_ratio": 4.216467063669807
     },
     {
       "run_id": "15bf1175-258d-4924-96c1-ace6e488ea6a",
@@ -28223,12 +28319,14 @@
       "time_limit_seconds": 60,
       "hard_feasible": true,
       "cost": 144965,
-      "reference_cost": 136187,
-      "quality_ratio": 1.0644554913464574,
+      "reference_cost": 136186,
+      "quality_ratio": 1.0644633075352827,
       "actual_time_seconds": 60.19167152499722,
       "wall_time_over_limit": false,
       "watchdog_killed": false,
-      "error": false
+      "error": false,
+      "recorded_reference_cost": 136187,
+      "recorded_quality_ratio": 1.0644554913464574
     },
     {
       "run_id": "15bf1175-258d-4924-96c1-ace6e488ea6a",
@@ -28241,12 +28339,14 @@
       "time_limit_seconds": 60,
       "hard_feasible": true,
       "cost": 136567,
-      "reference_cost": 136187,
-      "quality_ratio": 1.0027902810106692,
+      "reference_cost": 136186,
+      "quality_ratio": 1.0027976443981026,
       "actual_time_seconds": 61.19490928199957,
       "wall_time_over_limit": false,
       "watchdog_killed": false,
-      "error": false
+      "error": false,
+      "recorded_reference_cost": 136187,
+      "recorded_quality_ratio": 1.0027902810106692
     },
     {
       "run_id": "15bf1175-258d-4924-96c1-ace6e488ea6a",
@@ -28259,12 +28359,14 @@
       "time_limit_seconds": 60,
       "hard_feasible": true,
       "cost": 138766,
-      "reference_cost": 136187,
-      "quality_ratio": 1.0189371966487257,
+      "reference_cost": 136186,
+      "quality_ratio": 1.0189446786013248,
       "actual_time_seconds": 60.060287791995506,
       "wall_time_over_limit": false,
       "watchdog_killed": false,
-      "error": false
+      "error": false,
+      "recorded_reference_cost": 136187,
+      "recorded_quality_ratio": 1.0189371966487257
     },
     {
       "run_id": "15bf1175-258d-4924-96c1-ace6e488ea6a",
@@ -28295,12 +28397,14 @@
       "time_limit_seconds": 60,
       "hard_feasible": true,
       "cost": 163219,
-      "reference_cost": 136187,
-      "quality_ratio": 1.1984917796852856,
+      "reference_cost": 136186,
+      "quality_ratio": 1.1985005800889958,
       "actual_time_seconds": 61.18465301100514,
       "wall_time_over_limit": false,
       "watchdog_killed": false,
-      "error": false
+      "error": false,
+      "recorded_reference_cost": 136187,
+      "recorded_quality_ratio": 1.1984917796852856
     },
     {
       "run_id": "15bf1175-258d-4924-96c1-ace6e488ea6a",
@@ -28331,12 +28435,14 @@
       "time_limit_seconds": 1,
       "hard_feasible": true,
       "cost": 101157,
-      "reference_cost": 77269,
-      "quality_ratio": 1.3091537356507785,
+      "reference_cost": 77237,
+      "quality_ratio": 1.30969613009309,
       "actual_time_seconds": 1.189102903001185,
       "wall_time_over_limit": true,
       "watchdog_killed": false,
-      "error": false
+      "error": false,
+      "recorded_reference_cost": 77269,
+      "recorded_quality_ratio": 1.3091537356507785
     },
     {
       "run_id": "15bf1175-258d-4924-96c1-ace6e488ea6a",
@@ -28349,12 +28455,14 @@
       "time_limit_seconds": 1,
       "hard_feasible": true,
       "cost": 80324,
-      "reference_cost": 77269,
-      "quality_ratio": 1.0395372012061759,
+      "reference_cost": 77237,
+      "quality_ratio": 1.0399678910366794,
       "actual_time_seconds": 2.2596802889966057,
       "wall_time_over_limit": true,
       "watchdog_killed": false,
-      "error": false
+      "error": false,
+      "recorded_reference_cost": 77269,
+      "recorded_quality_ratio": 1.0395372012061759
     },
     {
       "run_id": "15bf1175-258d-4924-96c1-ace6e488ea6a",
@@ -28367,12 +28475,14 @@
       "time_limit_seconds": 1,
       "hard_feasible": true,
       "cost": 79586,
-      "reference_cost": 77269,
-      "quality_ratio": 1.0299861522732272,
+      "reference_cost": 77237,
+      "quality_ratio": 1.0304128850162486,
       "actual_time_seconds": 1.0648577739993925,
       "wall_time_over_limit": false,
       "watchdog_killed": false,
-      "error": false
+      "error": false,
+      "recorded_reference_cost": 77269,
+      "recorded_quality_ratio": 1.0299861522732272
     },
     {
       "run_id": "15bf1175-258d-4924-96c1-ace6e488ea6a",
@@ -28403,12 +28513,14 @@
       "time_limit_seconds": 1,
       "hard_feasible": false,
       "cost": 25047,
-      "reference_cost": 77269,
+      "reference_cost": 77237,
       "quality_ratio": null,
       "actual_time_seconds": 2.171027051997953,
       "wall_time_over_limit": true,
       "watchdog_killed": false,
-      "error": true
+      "error": true,
+      "recorded_reference_cost": 77269,
+      "recorded_quality_ratio": null
     },
     {
       "run_id": "15bf1175-258d-4924-96c1-ace6e488ea6a",
@@ -28439,12 +28551,14 @@
       "time_limit_seconds": 10,
       "hard_feasible": true,
       "cost": 83385,
-      "reference_cost": 77269,
-      "quality_ratio": 1.0791520532166845,
+      "reference_cost": 77237,
+      "quality_ratio": 1.0795991558449967,
       "actual_time_seconds": 10.186336692000623,
       "wall_time_over_limit": false,
       "watchdog_killed": false,
-      "error": false
+      "error": false,
+      "recorded_reference_cost": 77269,
+      "recorded_quality_ratio": 1.0791520532166845
     },
     {
       "run_id": "15bf1175-258d-4924-96c1-ace6e488ea6a",
@@ -28457,12 +28571,14 @@
       "time_limit_seconds": 10,
       "hard_feasible": true,
       "cost": 79232,
-      "reference_cost": 77269,
-      "quality_ratio": 1.0254047548175853,
+      "reference_cost": 77237,
+      "quality_ratio": 1.025829589445473,
       "actual_time_seconds": 11.254922955005895,
       "wall_time_over_limit": true,
       "watchdog_killed": false,
-      "error": false
+      "error": false,
+      "recorded_reference_cost": 77269,
+      "recorded_quality_ratio": 1.0254047548175853
     },
     {
       "run_id": "15bf1175-258d-4924-96c1-ace6e488ea6a",
@@ -28475,12 +28591,14 @@
       "time_limit_seconds": 10,
       "hard_feasible": true,
       "cost": 79427,
-      "reference_cost": 77269,
-      "quality_ratio": 1.027928405958405,
+      "reference_cost": 77237,
+      "quality_ratio": 1.0283542861581885,
       "actual_time_seconds": 10.061452238005586,
       "wall_time_over_limit": false,
       "watchdog_killed": false,
-      "error": false
+      "error": false,
+      "recorded_reference_cost": 77269,
+      "recorded_quality_ratio": 1.027928405958405
     },
     {
       "run_id": "15bf1175-258d-4924-96c1-ace6e488ea6a",
@@ -28511,12 +28629,14 @@
       "time_limit_seconds": 10,
       "hard_feasible": true,
       "cost": 144398,
-      "reference_cost": 77269,
-      "quality_ratio": 1.8687701406773738,
+      "reference_cost": 77237,
+      "quality_ratio": 1.8695443893470747,
       "actual_time_seconds": 11.174360379998689,
       "wall_time_over_limit": true,
       "watchdog_killed": false,
-      "error": false
+      "error": false,
+      "recorded_reference_cost": 77269,
+      "recorded_quality_ratio": 1.8687701406773738
     },
     {
       "run_id": "15bf1175-258d-4924-96c1-ace6e488ea6a",
@@ -28529,12 +28649,14 @@
       "time_limit_seconds": 60,
       "hard_feasible": true,
       "cost": 524706,
-      "reference_cost": 77269,
-      "quality_ratio": 6.790640489717739,
+      "reference_cost": 77237,
+      "quality_ratio": 6.793453914574621,
       "actual_time_seconds": 62.989065087997005,
       "wall_time_over_limit": false,
       "watchdog_killed": false,
-      "error": false
+      "error": false,
+      "recorded_reference_cost": 77269,
+      "recorded_quality_ratio": 6.790640489717739
     },
     {
       "run_id": "15bf1175-258d-4924-96c1-ace6e488ea6a",
@@ -28547,12 +28669,14 @@
       "time_limit_seconds": 60,
       "hard_feasible": true,
       "cost": 83257,
-      "reference_cost": 77269,
-      "quality_ratio": 1.077495502724249,
+      "reference_cost": 77237,
+      "quality_ratio": 1.077941919028445,
       "actual_time_seconds": 60.18737732400041,
       "wall_time_over_limit": false,
       "watchdog_killed": false,
-      "error": false
+      "error": false,
+      "recorded_reference_cost": 77269,
+      "recorded_quality_ratio": 1.077495502724249
     },
     {
       "run_id": "15bf1175-258d-4924-96c1-ace6e488ea6a",
@@ -28565,12 +28689,14 @@
       "time_limit_seconds": 60,
       "hard_feasible": true,
       "cost": 78091,
-      "reference_cost": 77269,
-      "quality_ratio": 1.0106381601936094,
+      "reference_cost": 77237,
+      "quality_ratio": 1.0110568768854307,
       "actual_time_seconds": 61.78306719199463,
       "wall_time_over_limit": false,
       "watchdog_killed": false,
-      "error": false
+      "error": false,
+      "recorded_reference_cost": 77269,
+      "recorded_quality_ratio": 1.0106381601936094
     },
     {
       "run_id": "15bf1175-258d-4924-96c1-ace6e488ea6a",
@@ -28583,12 +28709,14 @@
       "time_limit_seconds": 60,
       "hard_feasible": true,
       "cost": 79388,
-      "reference_cost": 77269,
-      "quality_ratio": 1.027423675730241,
+      "reference_cost": 77237,
+      "quality_ratio": 1.0278493468156453,
       "actual_time_seconds": 60.06243547100166,
       "wall_time_over_limit": false,
       "watchdog_killed": false,
-      "error": false
+      "error": false,
+      "recorded_reference_cost": 77269,
+      "recorded_quality_ratio": 1.027423675730241
     },
     {
       "run_id": "15bf1175-258d-4924-96c1-ace6e488ea6a",
@@ -28619,12 +28747,14 @@
       "time_limit_seconds": 60,
       "hard_feasible": true,
       "cost": 101672,
-      "reference_cost": 77269,
-      "quality_ratio": 1.315818763022687,
+      "reference_cost": 77237,
+      "quality_ratio": 1.3163639188471847,
       "actual_time_seconds": 61.1823499250022,
       "wall_time_over_limit": false,
       "watchdog_killed": false,
-      "error": false
+      "error": false,
+      "recorded_reference_cost": 77269,
+      "recorded_quality_ratio": 1.315818763022687
     },
     {
       "run_id": "15bf1175-258d-4924-96c1-ace6e488ea6a",
@@ -28655,12 +28785,14 @@
       "time_limit_seconds": 1,
       "hard_feasible": true,
       "cost": 137565,
-      "reference_cost": 114417,
-      "quality_ratio": 1.202312593408322,
+      "reference_cost": 114410,
+      "quality_ratio": 1.2023861550563761,
       "actual_time_seconds": 1.1927167429967085,
       "wall_time_over_limit": true,
       "watchdog_killed": false,
-      "error": false
+      "error": false,
+      "recorded_reference_cost": 114417,
+      "recorded_quality_ratio": 1.202312593408322
     },
     {
       "run_id": "15bf1175-258d-4924-96c1-ace6e488ea6a",
@@ -28673,12 +28805,14 @@
       "time_limit_seconds": 1,
       "hard_feasible": true,
       "cost": 120029,
-      "reference_cost": 114417,
-      "quality_ratio": 1.0490486553571585,
+      "reference_cost": 114410,
+      "quality_ratio": 1.049112839786732,
       "actual_time_seconds": 2.3274413619947154,
       "wall_time_over_limit": true,
       "watchdog_killed": false,
-      "error": false
+      "error": false,
+      "recorded_reference_cost": 114417,
+      "recorded_quality_ratio": 1.0490486553571585
     },
     {
       "run_id": "15bf1175-258d-4924-96c1-ace6e488ea6a",
@@ -28691,12 +28825,14 @@
       "time_limit_seconds": 1,
       "hard_feasible": true,
       "cost": 118976,
-      "reference_cost": 114417,
-      "quality_ratio": 1.039845477507713,
+      "reference_cost": 114410,
+      "quality_ratio": 1.0399090988549953,
       "actual_time_seconds": 1.0642040159946191,
       "wall_time_over_limit": false,
       "watchdog_killed": false,
-      "error": false
+      "error": false,
+      "recorded_reference_cost": 114417,
+      "recorded_quality_ratio": 1.039845477507713
     },
     {
       "run_id": "15bf1175-258d-4924-96c1-ace6e488ea6a",
@@ -28727,12 +28863,14 @@
       "time_limit_seconds": 1,
       "hard_feasible": false,
       "cost": 104207,
-      "reference_cost": 114417,
+      "reference_cost": 114410,
       "quality_ratio": null,
       "actual_time_seconds": 2.1845607230061432,
       "wall_time_over_limit": true,
       "watchdog_killed": false,
-      "error": true
+      "error": true,
+      "recorded_reference_cost": 114417,
+      "recorded_quality_ratio": null
     },
     {
       "run_id": "15bf1175-258d-4924-96c1-ace6e488ea6a",
@@ -28763,12 +28901,14 @@
       "time_limit_seconds": 10,
       "hard_feasible": true,
       "cost": 126833,
-      "reference_cost": 114417,
-      "quality_ratio": 1.108515342999729,
+      "reference_cost": 114410,
+      "quality_ratio": 1.1085831658071847,
       "actual_time_seconds": 10.204057977003686,
       "wall_time_over_limit": false,
       "watchdog_killed": false,
-      "error": false
+      "error": false,
+      "recorded_reference_cost": 114417,
+      "recorded_quality_ratio": 1.108515342999729
     },
     {
       "run_id": "15bf1175-258d-4924-96c1-ace6e488ea6a",
@@ -28781,12 +28921,14 @@
       "time_limit_seconds": 10,
       "hard_feasible": true,
       "cost": 116648,
-      "reference_cost": 114417,
-      "quality_ratio": 1.0194988506952638,
+      "reference_cost": 114410,
+      "quality_ratio": 1.0195612271654575,
       "actual_time_seconds": 11.396373605995905,
       "wall_time_over_limit": true,
       "watchdog_killed": false,
-      "error": false
+      "error": false,
+      "recorded_reference_cost": 114417,
+      "recorded_quality_ratio": 1.0194988506952638
     },
     {
       "run_id": "15bf1175-258d-4924-96c1-ace6e488ea6a",
@@ -28799,12 +28941,14 @@
       "time_limit_seconds": 10,
       "hard_feasible": true,
       "cost": 118688,
-      "reference_cost": 114417,
-      "quality_ratio": 1.0373283690360697,
+      "reference_cost": 114410,
+      "quality_ratio": 1.037391836377939,
       "actual_time_seconds": 10.063703526997415,
       "wall_time_over_limit": false,
       "watchdog_killed": false,
-      "error": false
+      "error": false,
+      "recorded_reference_cost": 114417,
+      "recorded_quality_ratio": 1.0373283690360697
     },
     {
       "run_id": "15bf1175-258d-4924-96c1-ace6e488ea6a",
@@ -28835,12 +28979,14 @@
       "time_limit_seconds": 10,
       "hard_feasible": true,
       "cost": 182351,
-      "reference_cost": 114417,
-      "quality_ratio": 1.5937404406687818,
+      "reference_cost": 114410,
+      "quality_ratio": 1.5938379512280396,
       "actual_time_seconds": 11.17693059299927,
       "wall_time_over_limit": true,
       "watchdog_killed": false,
-      "error": false
+      "error": false,
+      "recorded_reference_cost": 114417,
+      "recorded_quality_ratio": 1.5937404406687818
     },
     {
       "run_id": "15bf1175-258d-4924-96c1-ace6e488ea6a",
@@ -28853,12 +28999,14 @@
       "time_limit_seconds": 60,
       "hard_feasible": true,
       "cost": 1158882,
-      "reference_cost": 114417,
-      "quality_ratio": 10.128582291093107,
+      "reference_cost": 114410,
+      "quality_ratio": 10.129201992832794,
       "actual_time_seconds": 62.636200408996956,
       "wall_time_over_limit": false,
       "watchdog_killed": false,
-      "error": false
+      "error": false,
+      "recorded_reference_cost": 114417,
+      "recorded_quality_ratio": 10.128582291093107
     },
     {
       "run_id": "15bf1175-258d-4924-96c1-ace6e488ea6a",
@@ -28871,12 +29019,14 @@
       "time_limit_seconds": 60,
       "hard_feasible": true,
       "cost": 126781,
-      "reference_cost": 114417,
-      "quality_ratio": 1.108060865081238,
+      "reference_cost": 114410,
+      "quality_ratio": 1.1081286600821607,
       "actual_time_seconds": 60.196858752999105,
       "wall_time_over_limit": false,
       "watchdog_killed": false,
-      "error": false
+      "error": false,
+      "recorded_reference_cost": 114417,
+      "recorded_quality_ratio": 1.108060865081238
     },
     {
       "run_id": "15bf1175-258d-4924-96c1-ace6e488ea6a",
@@ -28889,12 +29039,14 @@
       "time_limit_seconds": 60,
       "hard_feasible": true,
       "cost": 115582,
-      "reference_cost": 114417,
-      "quality_ratio": 1.0101820533661956,
+      "reference_cost": 114410,
+      "quality_ratio": 1.0102438598024648,
       "actual_time_seconds": 61.40395168499526,
       "wall_time_over_limit": false,
       "watchdog_killed": false,
-      "error": false
+      "error": false,
+      "recorded_reference_cost": 114417,
+      "recorded_quality_ratio": 1.0101820533661956
     },
     {
       "run_id": "15bf1175-258d-4924-96c1-ace6e488ea6a",
@@ -28907,12 +29059,14 @@
       "time_limit_seconds": 60,
       "hard_feasible": true,
       "cost": 118666,
-      "reference_cost": 114417,
-      "quality_ratio": 1.0371360899167081,
+      "reference_cost": 114410,
+      "quality_ratio": 1.037199545494275,
       "actual_time_seconds": 60.06448348699632,
       "wall_time_over_limit": false,
       "watchdog_killed": false,
-      "error": false
+      "error": false,
+      "recorded_reference_cost": 114417,
+      "recorded_quality_ratio": 1.0371360899167081
     },
     {
       "run_id": "15bf1175-258d-4924-96c1-ace6e488ea6a",
@@ -28943,12 +29097,14 @@
       "time_limit_seconds": 60,
       "hard_feasible": true,
       "cost": 148752,
-      "reference_cost": 114417,
-      "quality_ratio": 1.3000865256037126,
+      "reference_cost": 114410,
+      "quality_ratio": 1.300166069399528,
       "actual_time_seconds": 61.181344140000874,
       "wall_time_over_limit": false,
       "watchdog_killed": false,
-      "error": false
+      "error": false,
+      "recorded_reference_cost": 114417,
+      "recorded_quality_ratio": 1.3000865256037126
     },
     {
       "run_id": "15bf1175-258d-4924-96c1-ace6e488ea6a",
@@ -28979,12 +29135,14 @@
       "time_limit_seconds": 1,
       "hard_feasible": true,
       "cost": 93885,
-      "reference_cost": 72386,
-      "quality_ratio": 1.2970049457077335,
+      "reference_cost": 72383,
+      "quality_ratio": 1.2970587016288355,
       "actual_time_seconds": 1.2282033419978688,
       "wall_time_over_limit": true,
       "watchdog_killed": false,
-      "error": false
+      "error": false,
+      "recorded_reference_cost": 72386,
+      "recorded_quality_ratio": 1.2970049457077335
     },
     {
       "run_id": "15bf1175-258d-4924-96c1-ace6e488ea6a",
@@ -28997,12 +29155,14 @@
       "time_limit_seconds": 1,
       "hard_feasible": true,
       "cost": 75949,
-      "reference_cost": 72386,
-      "quality_ratio": 1.0492222252921837,
+      "reference_cost": 72383,
+      "quality_ratio": 1.0492657115621071,
       "actual_time_seconds": 2.4552865069999825,
       "wall_time_over_limit": true,
       "watchdog_killed": false,
-      "error": false
+      "error": false,
+      "recorded_reference_cost": 72386,
+      "recorded_quality_ratio": 1.0492222252921837
     },
     {
       "run_id": "15bf1175-258d-4924-96c1-ace6e488ea6a",
@@ -29015,12 +29175,14 @@
       "time_limit_seconds": 1,
       "hard_feasible": true,
       "cost": 76146,
-      "reference_cost": 72386,
-      "quality_ratio": 1.0519437460282375,
+      "reference_cost": 72383,
+      "quality_ratio": 1.0519873450948427,
       "actual_time_seconds": 1.0725311959977262,
       "wall_time_over_limit": false,
       "watchdog_killed": false,
-      "error": false
+      "error": false,
+      "recorded_reference_cost": 72386,
+      "recorded_quality_ratio": 1.0519437460282375
     },
     {
       "run_id": "15bf1175-258d-4924-96c1-ace6e488ea6a",
@@ -29051,12 +29213,14 @@
       "time_limit_seconds": 1,
       "hard_feasible": false,
       "cost": 32358,
-      "reference_cost": 72386,
+      "reference_cost": 72383,
       "quality_ratio": null,
       "actual_time_seconds": 2.263008998001169,
       "wall_time_over_limit": true,
       "watchdog_killed": false,
-      "error": true
+      "error": true,
+      "recorded_reference_cost": 72386,
+      "recorded_quality_ratio": null
     },
     {
       "run_id": "15bf1175-258d-4924-96c1-ace6e488ea6a",
@@ -29087,12 +29251,14 @@
       "time_limit_seconds": 10,
       "hard_feasible": true,
       "cost": 79520,
-      "reference_cost": 72386,
-      "quality_ratio": 1.098554969192938,
+      "reference_cost": 72383,
+      "quality_ratio": 1.0986005001174308,
       "actual_time_seconds": 10.20208984400233,
       "wall_time_over_limit": false,
       "watchdog_killed": false,
-      "error": false
+      "error": false,
+      "recorded_reference_cost": 72386,
+      "recorded_quality_ratio": 1.098554969192938
     },
     {
       "run_id": "15bf1175-258d-4924-96c1-ace6e488ea6a",
@@ -29105,12 +29271,14 @@
       "time_limit_seconds": 10,
       "hard_feasible": true,
       "cost": 74294,
-      "reference_cost": 72386,
-      "quality_ratio": 1.0263586881441162,
+      "reference_cost": 72383,
+      "quality_ratio": 1.0264012268073994,
       "actual_time_seconds": 11.455388336995384,
       "wall_time_over_limit": true,
       "watchdog_killed": false,
-      "error": false
+      "error": false,
+      "recorded_reference_cost": 72386,
+      "recorded_quality_ratio": 1.0263586881441162
     },
     {
       "run_id": "15bf1175-258d-4924-96c1-ace6e488ea6a",
@@ -29123,12 +29291,14 @@
       "time_limit_seconds": 10,
       "hard_feasible": true,
       "cost": 75776,
-      "reference_cost": 72386,
-      "quality_ratio": 1.0468322603818419,
+      "reference_cost": 72383,
+      "quality_ratio": 1.0468756475968115,
       "actual_time_seconds": 10.066046560001269,
       "wall_time_over_limit": false,
       "watchdog_killed": false,
-      "error": false
+      "error": false,
+      "recorded_reference_cost": 72386,
+      "recorded_quality_ratio": 1.0468322603818419
     },
     {
       "run_id": "15bf1175-258d-4924-96c1-ace6e488ea6a",
@@ -29159,12 +29329,14 @@
       "time_limit_seconds": 10,
       "hard_feasible": true,
       "cost": 158726,
-      "reference_cost": 72386,
-      "quality_ratio": 2.192772082999475,
+      "reference_cost": 72383,
+      "quality_ratio": 2.192862965060857,
       "actual_time_seconds": 11.180634180003835,
       "wall_time_over_limit": true,
       "watchdog_killed": false,
-      "error": false
+      "error": false,
+      "recorded_reference_cost": 72386,
+      "recorded_quality_ratio": 2.192772082999475
     },
     {
       "run_id": "15bf1175-258d-4924-96c1-ace6e488ea6a",
@@ -29177,12 +29349,14 @@
       "time_limit_seconds": 60,
       "hard_feasible": true,
       "cost": 1021696,
-      "reference_cost": 72386,
-      "quality_ratio": 14.114552537783549,
+      "reference_cost": 72383,
+      "quality_ratio": 14.115137532293494,
       "actual_time_seconds": 66.48074388499663,
       "wall_time_over_limit": true,
       "watchdog_killed": false,
-      "error": false
+      "error": false,
+      "recorded_reference_cost": 72386,
+      "recorded_quality_ratio": 14.114552537783549
     },
     {
       "run_id": "15bf1175-258d-4924-96c1-ace6e488ea6a",
@@ -29195,12 +29369,14 @@
       "time_limit_seconds": 60,
       "hard_feasible": true,
       "cost": 79520,
-      "reference_cost": 72386,
-      "quality_ratio": 1.098554969192938,
+      "reference_cost": 72383,
+      "quality_ratio": 1.0986005001174308,
       "actual_time_seconds": 60.20771867999429,
       "wall_time_over_limit": false,
       "watchdog_killed": false,
-      "error": false
+      "error": false,
+      "recorded_reference_cost": 72386,
+      "recorded_quality_ratio": 1.098554969192938
     },
     {
       "run_id": "15bf1175-258d-4924-96c1-ace6e488ea6a",
@@ -29213,12 +29389,14 @@
       "time_limit_seconds": 60,
       "hard_feasible": true,
       "cost": 73147,
-      "reference_cost": 72386,
-      "quality_ratio": 1.0105130826402895,
+      "reference_cost": 72383,
+      "quality_ratio": 1.0105549645635026,
       "actual_time_seconds": 61.45251960799942,
       "wall_time_over_limit": false,
       "watchdog_killed": false,
-      "error": false
+      "error": false,
+      "recorded_reference_cost": 72386,
+      "recorded_quality_ratio": 1.0105130826402895
     },
     {
       "run_id": "15bf1175-258d-4924-96c1-ace6e488ea6a",
@@ -29231,12 +29409,14 @@
       "time_limit_seconds": 60,
       "hard_feasible": true,
       "cost": 75743,
-      "reference_cost": 72386,
-      "quality_ratio": 1.0463763711214875,
+      "reference_cost": 72383,
+      "quality_ratio": 1.0464197394415815,
       "actual_time_seconds": 60.06541358099639,
       "wall_time_over_limit": false,
       "watchdog_killed": false,
-      "error": false
+      "error": false,
+      "recorded_reference_cost": 72386,
+      "recorded_quality_ratio": 1.0463763711214875
     },
     {
       "run_id": "15bf1175-258d-4924-96c1-ace6e488ea6a",
@@ -29267,12 +29447,14 @@
       "time_limit_seconds": 60,
       "hard_feasible": true,
       "cost": 119644,
-      "reference_cost": 72386,
-      "quality_ratio": 1.6528610504793744,
+      "reference_cost": 72383,
+      "quality_ratio": 1.6529295552823178,
       "actual_time_seconds": 61.301085366001644,
       "wall_time_over_limit": false,
       "watchdog_killed": false,
-      "error": false
+      "error": false,
+      "recorded_reference_cost": 72386,
+      "recorded_quality_ratio": 1.6528610504793744
     },
     {
       "run_id": "15bf1175-258d-4924-96c1-ace6e488ea6a",
@@ -29627,12 +29809,14 @@
       "time_limit_seconds": 1,
       "hard_feasible": true,
       "cost": 167462,
-      "reference_cost": 158121,
-      "quality_ratio": 1.059075012174221,
+      "reference_cost": 158118,
+      "quality_ratio": 1.059095106186519,
       "actual_time_seconds": 1.2267473909960245,
       "wall_time_over_limit": true,
       "watchdog_killed": false,
-      "error": false
+      "error": false,
+      "recorded_reference_cost": 158121,
+      "recorded_quality_ratio": 1.059075012174221
     },
     {
       "run_id": "15bf1175-258d-4924-96c1-ace6e488ea6a",
@@ -29645,12 +29829,14 @@
       "time_limit_seconds": 1,
       "hard_feasible": true,
       "cost": 163640,
-      "reference_cost": 158121,
-      "quality_ratio": 1.0349036497365942,
+      "reference_cost": 158118,
+      "quality_ratio": 1.0349232851414767,
       "actual_time_seconds": 2.6269544570022845,
       "wall_time_over_limit": true,
       "watchdog_killed": false,
-      "error": false
+      "error": false,
+      "recorded_reference_cost": 158121,
+      "recorded_quality_ratio": 1.0349036497365942
     },
     {
       "run_id": "15bf1175-258d-4924-96c1-ace6e488ea6a",
@@ -29663,12 +29849,14 @@
       "time_limit_seconds": 1,
       "hard_feasible": true,
       "cost": 165911,
-      "reference_cost": 158121,
-      "quality_ratio": 1.049266068390663,
+      "reference_cost": 158118,
+      "quality_ratio": 1.049285976296184,
       "actual_time_seconds": 1.0819607879966497,
       "wall_time_over_limit": false,
       "watchdog_killed": false,
-      "error": false
+      "error": false,
+      "recorded_reference_cost": 158121,
+      "recorded_quality_ratio": 1.049266068390663
     },
     {
       "run_id": "15bf1175-258d-4924-96c1-ace6e488ea6a",
@@ -29699,12 +29887,14 @@
       "time_limit_seconds": 1,
       "hard_feasible": false,
       "cost": 64353,
-      "reference_cost": 158121,
+      "reference_cost": 158118,
       "quality_ratio": null,
       "actual_time_seconds": 2.1861827640022966,
       "wall_time_over_limit": true,
       "watchdog_killed": false,
-      "error": true
+      "error": true,
+      "recorded_reference_cost": 158121,
+      "recorded_quality_ratio": null
     },
     {
       "run_id": "15bf1175-258d-4924-96c1-ace6e488ea6a",
@@ -29735,12 +29925,14 @@
       "time_limit_seconds": 10,
       "hard_feasible": true,
       "cost": 165220,
-      "reference_cost": 158121,
-      "quality_ratio": 1.0448959973691034,
+      "reference_cost": 158118,
+      "quality_ratio": 1.0449158223605155,
       "actual_time_seconds": 10.239954108001257,
       "wall_time_over_limit": false,
       "watchdog_killed": false,
-      "error": false
+      "error": false,
+      "recorded_reference_cost": 158121,
+      "recorded_quality_ratio": 1.0448959973691034
     },
     {
       "run_id": "15bf1175-258d-4924-96c1-ace6e488ea6a",
@@ -29753,12 +29945,14 @@
       "time_limit_seconds": 10,
       "hard_feasible": true,
       "cost": 161669,
-      "reference_cost": 158121,
-      "quality_ratio": 1.0224385122785715,
+      "reference_cost": 158118,
+      "quality_ratio": 1.0224579111802579,
       "actual_time_seconds": 11.643756190998829,
       "wall_time_over_limit": true,
       "watchdog_killed": false,
-      "error": false
+      "error": false,
+      "recorded_reference_cost": 158121,
+      "recorded_quality_ratio": 1.0224385122785715
     },
     {
       "run_id": "15bf1175-258d-4924-96c1-ace6e488ea6a",
@@ -29771,12 +29965,14 @@
       "time_limit_seconds": 10,
       "hard_feasible": true,
       "cost": 163886,
-      "reference_cost": 158121,
-      "quality_ratio": 1.0364594203173518,
+      "reference_cost": 158118,
+      "quality_ratio": 1.036479085240137,
       "actual_time_seconds": 10.073118799999065,
       "wall_time_over_limit": false,
       "watchdog_killed": false,
-      "error": false
+      "error": false,
+      "recorded_reference_cost": 158121,
+      "recorded_quality_ratio": 1.0364594203173518
     },
     {
       "run_id": "15bf1175-258d-4924-96c1-ace6e488ea6a",
@@ -29807,12 +30003,14 @@
       "time_limit_seconds": 10,
       "hard_feasible": true,
       "cost": 261065,
-      "reference_cost": 158121,
-      "quality_ratio": 1.651045718152554,
+      "reference_cost": 158118,
+      "quality_ratio": 1.651077043726837,
       "actual_time_seconds": 11.142479096997704,
       "wall_time_over_limit": true,
       "watchdog_killed": false,
-      "error": false
+      "error": false,
+      "recorded_reference_cost": 158121,
+      "recorded_quality_ratio": 1.651045718152554
     },
     {
       "run_id": "15bf1175-258d-4924-96c1-ace6e488ea6a",
@@ -29825,12 +30023,14 @@
       "time_limit_seconds": 60,
       "hard_feasible": true,
       "cost": 698962,
-      "reference_cost": 158121,
-      "quality_ratio": 4.420424864502501,
+      "reference_cost": 158118,
+      "quality_ratio": 4.420508733983481,
       "actual_time_seconds": 69.81743462300074,
       "wall_time_over_limit": true,
       "watchdog_killed": false,
-      "error": false
+      "error": false,
+      "recorded_reference_cost": 158121,
+      "recorded_quality_ratio": 4.420424864502501
     },
     {
       "run_id": "15bf1175-258d-4924-96c1-ace6e488ea6a",
@@ -29843,12 +30043,14 @@
       "time_limit_seconds": 60,
       "hard_feasible": true,
       "cost": 165178,
-      "reference_cost": 158121,
-      "quality_ratio": 1.044630378001657,
+      "reference_cost": 158118,
+      "quality_ratio": 1.0446501979534273,
       "actual_time_seconds": 60.224953060998814,
       "wall_time_over_limit": false,
       "watchdog_killed": false,
-      "error": false
+      "error": false,
+      "recorded_reference_cost": 158121,
+      "recorded_quality_ratio": 1.044630378001657
     },
     {
       "run_id": "15bf1175-258d-4924-96c1-ace6e488ea6a",
@@ -29861,12 +30063,14 @@
       "time_limit_seconds": 60,
       "hard_feasible": true,
       "cost": 159282,
-      "reference_cost": 158121,
-      "quality_ratio": 1.0073424782286984,
+      "reference_cost": 158118,
+      "quality_ratio": 1.007361590710735,
       "actual_time_seconds": 61.533054502004234,
       "wall_time_over_limit": false,
       "watchdog_killed": false,
-      "error": false
+      "error": false,
+      "recorded_reference_cost": 158121,
+      "recorded_quality_ratio": 1.0073424782286984
     },
     {
       "run_id": "15bf1175-258d-4924-96c1-ace6e488ea6a",
@@ -29879,12 +30083,14 @@
       "time_limit_seconds": 60,
       "hard_feasible": true,
       "cost": 163613,
-      "reference_cost": 158121,
-      "quality_ratio": 1.03473289442895,
+      "reference_cost": 158118,
+      "quality_ratio": 1.0347525265940627,
       "actual_time_seconds": 60.07763336399512,
       "wall_time_over_limit": false,
       "watchdog_killed": false,
-      "error": false
+      "error": false,
+      "recorded_reference_cost": 158121,
+      "recorded_quality_ratio": 1.03473289442895
     },
     {
       "run_id": "15bf1175-258d-4924-96c1-ace6e488ea6a",
@@ -29915,12 +30121,14 @@
       "time_limit_seconds": 60,
       "hard_feasible": true,
       "cost": 184710,
-      "reference_cost": 158121,
-      "quality_ratio": 1.1681560324055629,
+      "reference_cost": 158118,
+      "quality_ratio": 1.1681781960308124,
       "actual_time_seconds": 61.154802421006025,
       "wall_time_over_limit": false,
       "watchdog_killed": false,
-      "error": false
+      "error": false,
+      "recorded_reference_cost": 158121,
+      "recorded_quality_ratio": 1.1681560324055629
     },
     {
       "run_id": "15bf1175-258d-4924-96c1-ace6e488ea6a",
@@ -29951,12 +30159,14 @@
       "time_limit_seconds": 1,
       "hard_feasible": true,
       "cost": 205883,
-      "reference_cost": 193737,
-      "quality_ratio": 1.06269323877215,
+      "reference_cost": 193721,
+      "quality_ratio": 1.0627810098027575,
       "actual_time_seconds": 1.2369655549991876,
       "wall_time_over_limit": true,
       "watchdog_killed": false,
-      "error": false
+      "error": false,
+      "recorded_reference_cost": 193737,
+      "recorded_quality_ratio": 1.06269323877215
     },
     {
       "run_id": "15bf1175-258d-4924-96c1-ace6e488ea6a",
@@ -29969,12 +30179,14 @@
       "time_limit_seconds": 1,
       "hard_feasible": true,
       "cost": 200044,
-      "reference_cost": 193737,
-      "quality_ratio": 1.0325544423625843,
+      "reference_cost": 193721,
+      "quality_ratio": 1.032639724139355,
       "actual_time_seconds": 2.6913710809967597,
       "wall_time_over_limit": true,
       "watchdog_killed": false,
-      "error": false
+      "error": false,
+      "recorded_reference_cost": 193737,
+      "recorded_quality_ratio": 1.0325544423625843
     },
     {
       "run_id": "15bf1175-258d-4924-96c1-ace6e488ea6a",
@@ -29987,12 +30199,14 @@
       "time_limit_seconds": 1,
       "hard_feasible": true,
       "cost": 200899,
-      "reference_cost": 193737,
-      "quality_ratio": 1.0369676416998301,
+      "reference_cost": 193721,
+      "quality_ratio": 1.0370532879760068,
       "actual_time_seconds": 1.0832594919993426,
       "wall_time_over_limit": false,
       "watchdog_killed": false,
-      "error": false
+      "error": false,
+      "recorded_reference_cost": 193737,
+      "recorded_quality_ratio": 1.0369676416998301
     },
     {
       "run_id": "15bf1175-258d-4924-96c1-ace6e488ea6a",
@@ -30023,12 +30237,14 @@
       "time_limit_seconds": 1,
       "hard_feasible": false,
       "cost": 55564,
-      "reference_cost": 193737,
+      "reference_cost": 193721,
       "quality_ratio": null,
       "actual_time_seconds": 2.182455239999399,
       "wall_time_over_limit": true,
       "watchdog_killed": false,
-      "error": true
+      "error": true,
+      "recorded_reference_cost": 193737,
+      "recorded_quality_ratio": null
     },
     {
       "run_id": "15bf1175-258d-4924-96c1-ace6e488ea6a",
@@ -30059,12 +30275,14 @@
       "time_limit_seconds": 10,
       "hard_feasible": true,
       "cost": 202008,
-      "reference_cost": 193737,
-      "quality_ratio": 1.0426918967466203,
+      "reference_cost": 193721,
+      "quality_ratio": 1.0427780158062367,
       "actual_time_seconds": 10.234950319005293,
       "wall_time_over_limit": false,
       "watchdog_killed": false,
-      "error": false
+      "error": false,
+      "recorded_reference_cost": 193737,
+      "recorded_quality_ratio": 1.0426918967466203
     },
     {
       "run_id": "15bf1175-258d-4924-96c1-ace6e488ea6a",
@@ -30077,12 +30295,14 @@
       "time_limit_seconds": 10,
       "hard_feasible": true,
       "cost": 197859,
-      "reference_cost": 193737,
-      "quality_ratio": 1.0212762662785115,
+      "reference_cost": 193721,
+      "quality_ratio": 1.0213606165568008,
       "actual_time_seconds": 11.763406612997642,
       "wall_time_over_limit": true,
       "watchdog_killed": false,
-      "error": false
+      "error": false,
+      "recorded_reference_cost": 193737,
+      "recorded_quality_ratio": 1.0212762662785115
     },
     {
       "run_id": "15bf1175-258d-4924-96c1-ace6e488ea6a",
@@ -30095,12 +30315,14 @@
       "time_limit_seconds": 10,
       "hard_feasible": true,
       "cost": 199879,
-      "reference_cost": 193737,
-      "quality_ratio": 1.0317027723150456,
+      "reference_cost": 193721,
+      "quality_ratio": 1.0317879837498258,
       "actual_time_seconds": 10.072494567997637,
       "wall_time_over_limit": false,
       "watchdog_killed": false,
-      "error": false
+      "error": false,
+      "recorded_reference_cost": 193737,
+      "recorded_quality_ratio": 1.0317027723150456
     },
     {
       "run_id": "15bf1175-258d-4924-96c1-ace6e488ea6a",
@@ -30131,12 +30353,14 @@
       "time_limit_seconds": 10,
       "hard_feasible": true,
       "cost": 311707,
-      "reference_cost": 193737,
-      "quality_ratio": 1.608918275806893,
+      "reference_cost": 193721,
+      "quality_ratio": 1.6090511612060643,
       "actual_time_seconds": 11.241790296997351,
       "wall_time_over_limit": true,
       "watchdog_killed": false,
-      "error": false
+      "error": false,
+      "recorded_reference_cost": 193737,
+      "recorded_quality_ratio": 1.608918275806893
     },
     {
       "run_id": "15bf1175-258d-4924-96c1-ace6e488ea6a",
@@ -30149,12 +30373,14 @@
       "time_limit_seconds": 60,
       "hard_feasible": true,
       "cost": 1068530,
-      "reference_cost": 193737,
-      "quality_ratio": 5.515363611493933,
+      "reference_cost": 193721,
+      "quality_ratio": 5.515819141961893,
       "actual_time_seconds": 64.38020795500779,
       "wall_time_over_limit": false,
       "watchdog_killed": false,
-      "error": false
+      "error": false,
+      "recorded_reference_cost": 193737,
+      "recorded_quality_ratio": 5.515363611493933
     },
     {
       "run_id": "15bf1175-258d-4924-96c1-ace6e488ea6a",
@@ -30167,12 +30393,14 @@
       "time_limit_seconds": 60,
       "hard_feasible": true,
       "cost": 202008,
-      "reference_cost": 193737,
-      "quality_ratio": 1.0426918967466203,
+      "reference_cost": 193721,
+      "quality_ratio": 1.0427780158062367,
       "actual_time_seconds": 60.24432959299884,
       "wall_time_over_limit": false,
       "watchdog_killed": false,
-      "error": false
+      "error": false,
+      "recorded_reference_cost": 193737,
+      "recorded_quality_ratio": 1.0426918967466203
     },
     {
       "run_id": "15bf1175-258d-4924-96c1-ace6e488ea6a",
@@ -30185,12 +30413,14 @@
       "time_limit_seconds": 60,
       "hard_feasible": true,
       "cost": 195121,
-      "reference_cost": 193737,
-      "quality_ratio": 1.0071437051260212,
+      "reference_cost": 193721,
+      "quality_ratio": 1.0072268881535817,
       "actual_time_seconds": 61.59040422399994,
       "wall_time_over_limit": false,
       "watchdog_killed": false,
-      "error": false
+      "error": false,
+      "recorded_reference_cost": 193737,
+      "recorded_quality_ratio": 1.0071437051260212
     },
     {
       "run_id": "15bf1175-258d-4924-96c1-ace6e488ea6a",
@@ -30203,12 +30433,14 @@
       "time_limit_seconds": 60,
       "hard_feasible": true,
       "cost": 199616,
-      "reference_cost": 193737,
-      "quality_ratio": 1.0303452618756355,
+      "reference_cost": 193721,
+      "quality_ratio": 1.0304303611895458,
       "actual_time_seconds": 60.08126683400769,
       "wall_time_over_limit": false,
       "watchdog_killed": false,
-      "error": false
+      "error": false,
+      "recorded_reference_cost": 193737,
+      "recorded_quality_ratio": 1.0303452618756355
     },
     {
       "run_id": "15bf1175-258d-4924-96c1-ace6e488ea6a",
@@ -30239,12 +30471,14 @@
       "time_limit_seconds": 60,
       "hard_feasible": true,
       "cost": 239292,
-      "reference_cost": 193737,
-      "quality_ratio": 1.2351383576704502,
+      "reference_cost": 193721,
+      "quality_ratio": 1.235240371462051,
       "actual_time_seconds": 61.195122821998666,
       "wall_time_over_limit": false,
       "watchdog_killed": false,
-      "error": false
+      "error": false,
+      "recorded_reference_cost": 193737,
+      "recorded_quality_ratio": 1.2351383576704502
     },
     {
       "run_id": "15bf1175-258d-4924-96c1-ace6e488ea6a",
@@ -30923,12 +31157,14 @@
       "time_limit_seconds": 1,
       "hard_feasible": true,
       "cost": 62468,
-      "reference_cost": 53860,
-      "quality_ratio": 1.1598217601188265,
+      "reference_cost": 53829,
+      "quality_ratio": 1.1604896988612086,
       "actual_time_seconds": 1.390309000009438,
       "wall_time_over_limit": true,
       "watchdog_killed": false,
-      "error": false
+      "error": false,
+      "recorded_reference_cost": 53860,
+      "recorded_quality_ratio": 1.1598217601188265
     },
     {
       "run_id": "15bf1175-258d-4924-96c1-ace6e488ea6a",
@@ -30941,12 +31177,14 @@
       "time_limit_seconds": 1,
       "hard_feasible": true,
       "cost": 56809,
-      "reference_cost": 53860,
-      "quality_ratio": 1.0547530634979576,
+      "reference_cost": 53829,
+      "quality_ratio": 1.0553604934143306,
       "actual_time_seconds": 2.85835669899825,
       "wall_time_over_limit": true,
       "watchdog_killed": false,
-      "error": false
+      "error": false,
+      "recorded_reference_cost": 53860,
+      "recorded_quality_ratio": 1.0547530634979576
     },
     {
       "run_id": "15bf1175-258d-4924-96c1-ace6e488ea6a",
@@ -30959,12 +31197,14 @@
       "time_limit_seconds": 1,
       "hard_feasible": true,
       "cost": 58711,
-      "reference_cost": 53860,
-      "quality_ratio": 1.09006683995544,
+      "reference_cost": 53829,
+      "quality_ratio": 1.0906946069962289,
       "actual_time_seconds": 1.0828678779944312,
       "wall_time_over_limit": false,
       "watchdog_killed": false,
-      "error": false
+      "error": false,
+      "recorded_reference_cost": 53860,
+      "recorded_quality_ratio": 1.09006683995544
     },
     {
       "run_id": "15bf1175-258d-4924-96c1-ace6e488ea6a",
@@ -30995,12 +31235,14 @@
       "time_limit_seconds": 1,
       "hard_feasible": false,
       "cost": 18032,
-      "reference_cost": 53860,
+      "reference_cost": 53829,
       "quality_ratio": null,
       "actual_time_seconds": 2.2644142060016748,
       "wall_time_over_limit": true,
       "watchdog_killed": false,
-      "error": true
+      "error": true,
+      "recorded_reference_cost": 53860,
+      "recorded_quality_ratio": null
     },
     {
       "run_id": "15bf1175-258d-4924-96c1-ace6e488ea6a",
@@ -31031,12 +31273,14 @@
       "time_limit_seconds": 10,
       "hard_feasible": true,
       "cost": 58851,
-      "reference_cost": 53860,
-      "quality_ratio": 1.0926661715558856,
+      "reference_cost": 53829,
+      "quality_ratio": 1.0932954355458953,
       "actual_time_seconds": 10.288760591007303,
       "wall_time_over_limit": false,
       "watchdog_killed": false,
-      "error": false
+      "error": false,
+      "recorded_reference_cost": 53860,
+      "recorded_quality_ratio": 1.0926661715558856
     },
     {
       "run_id": "15bf1175-258d-4924-96c1-ace6e488ea6a",
@@ -31049,12 +31293,14 @@
       "time_limit_seconds": 10,
       "hard_feasible": true,
       "cost": 55208,
-      "reference_cost": 53860,
-      "quality_ratio": 1.0250278499814334,
+      "reference_cost": 53829,
+      "quality_ratio": 1.0256181612142155,
       "actual_time_seconds": 11.901462260997505,
       "wall_time_over_limit": true,
       "watchdog_killed": false,
-      "error": false
+      "error": false,
+      "recorded_reference_cost": 53860,
+      "recorded_quality_ratio": 1.0250278499814334
     },
     {
       "run_id": "15bf1175-258d-4924-96c1-ace6e488ea6a",
@@ -31067,12 +31313,14 @@
       "time_limit_seconds": 10,
       "hard_feasible": true,
       "cost": 58241,
-      "reference_cost": 53860,
-      "quality_ratio": 1.0813405124396585,
+      "reference_cost": 53829,
+      "quality_ratio": 1.0819632540080626,
       "actual_time_seconds": 10.083132404994103,
       "wall_time_over_limit": false,
       "watchdog_killed": false,
-      "error": false
+      "error": false,
+      "recorded_reference_cost": 53860,
+      "recorded_quality_ratio": 1.0813405124396585
     },
     {
       "run_id": "15bf1175-258d-4924-96c1-ace6e488ea6a",
@@ -31103,12 +31351,14 @@
       "time_limit_seconds": 10,
       "hard_feasible": true,
       "cost": 150233,
-      "reference_cost": 53860,
-      "quality_ratio": 2.7893241737838843,
+      "reference_cost": 53829,
+      "quality_ratio": 2.790930539300377,
       "actual_time_seconds": 11.190768529006164,
       "wall_time_over_limit": true,
       "watchdog_killed": false,
-      "error": false
+      "error": false,
+      "recorded_reference_cost": 53860,
+      "recorded_quality_ratio": 2.7893241737838843
     },
     {
       "run_id": "15bf1175-258d-4924-96c1-ace6e488ea6a",
@@ -31121,12 +31371,14 @@
       "time_limit_seconds": 60,
       "hard_feasible": true,
       "cost": 962672,
-      "reference_cost": 53860,
-      "quality_ratio": 17.873598217601188,
+      "reference_cost": 53829,
+      "quality_ratio": 17.88389158260417,
       "actual_time_seconds": 64.49770135199651,
       "wall_time_over_limit": false,
       "watchdog_killed": false,
-      "error": false
+      "error": false,
+      "recorded_reference_cost": 53860,
+      "recorded_quality_ratio": 17.873598217601188
     },
     {
       "run_id": "15bf1175-258d-4924-96c1-ace6e488ea6a",
@@ -31139,12 +31391,14 @@
       "time_limit_seconds": 60,
       "hard_feasible": true,
       "cost": 58576,
-      "reference_cost": 53860,
-      "quality_ratio": 1.087560341626439,
+      "reference_cost": 53829,
+      "quality_ratio": 1.088186665180479,
       "actual_time_seconds": 60.26181505000568,
       "wall_time_over_limit": false,
       "watchdog_killed": false,
-      "error": false
+      "error": false,
+      "recorded_reference_cost": 53860,
+      "recorded_quality_ratio": 1.087560341626439
     },
     {
       "run_id": "15bf1175-258d-4924-96c1-ace6e488ea6a",
@@ -31157,12 +31411,14 @@
       "time_limit_seconds": 60,
       "hard_feasible": true,
       "cost": 54628,
-      "reference_cost": 53860,
-      "quality_ratio": 1.014259190493873,
+      "reference_cost": 53829,
+      "quality_ratio": 1.0148433000798827,
       "actual_time_seconds": 62.049813172998256,
       "wall_time_over_limit": false,
       "watchdog_killed": false,
-      "error": false
+      "error": false,
+      "recorded_reference_cost": 53860,
+      "recorded_quality_ratio": 1.014259190493873
     },
     {
       "run_id": "15bf1175-258d-4924-96c1-ace6e488ea6a",
@@ -31175,12 +31431,14 @@
       "time_limit_seconds": 60,
       "hard_feasible": true,
       "cost": 57831,
-      "reference_cost": 53860,
-      "quality_ratio": 1.0737281841812105,
+      "reference_cost": 53829,
+      "quality_ratio": 1.0743465418268963,
       "actual_time_seconds": 60.09106707200408,
       "wall_time_over_limit": false,
       "watchdog_killed": false,
-      "error": false
+      "error": false,
+      "recorded_reference_cost": 53860,
+      "recorded_quality_ratio": 1.0737281841812105
     },
     {
       "run_id": "15bf1175-258d-4924-96c1-ace6e488ea6a",
@@ -31211,12 +31469,14 @@
       "time_limit_seconds": 60,
       "hard_feasible": true,
       "cost": 111370,
-      "reference_cost": 53860,
-      "quality_ratio": 2.0677682881544746,
+      "reference_cost": 53829,
+      "quality_ratio": 2.06895911125973,
       "actual_time_seconds": 61.144594922996475,
       "wall_time_over_limit": false,
       "watchdog_killed": false,
-      "error": false
+      "error": false,
+      "recorded_reference_cost": 53860,
+      "recorded_quality_ratio": 2.0677682881544746
     },
     {
       "run_id": "15bf1175-258d-4924-96c1-ace6e488ea6a",
@@ -31247,12 +31507,14 @@
       "time_limit_seconds": 1,
       "hard_feasible": true,
       "cost": 348412,
-      "reference_cost": 329179,
-      "quality_ratio": 1.058427177918397,
+      "reference_cost": 329170,
+      "quality_ratio": 1.0584561169000821,
       "actual_time_seconds": 1.2839849599986337,
       "wall_time_over_limit": true,
       "watchdog_killed": false,
-      "error": false
+      "error": false,
+      "recorded_reference_cost": 329179,
+      "recorded_quality_ratio": 1.058427177918397
     },
     {
       "run_id": "15bf1175-258d-4924-96c1-ace6e488ea6a",
@@ -31265,12 +31527,14 @@
       "time_limit_seconds": 1,
       "hard_feasible": true,
       "cost": 339148,
-      "reference_cost": 329179,
-      "quality_ratio": 1.0302844349123121,
+      "reference_cost": 329170,
+      "quality_ratio": 1.0303126044293223,
       "actual_time_seconds": 2.903638770003454,
       "wall_time_over_limit": true,
       "watchdog_killed": false,
-      "error": false
+      "error": false,
+      "recorded_reference_cost": 329179,
+      "recorded_quality_ratio": 1.0302844349123121
     },
     {
       "run_id": "15bf1175-258d-4924-96c1-ace6e488ea6a",
@@ -31283,12 +31547,14 @@
       "time_limit_seconds": 1,
       "hard_feasible": true,
       "cost": 343552,
-      "reference_cost": 329179,
-      "quality_ratio": 1.043663174139298,
+      "reference_cost": 329170,
+      "quality_ratio": 1.0436917094510436,
       "actual_time_seconds": 1.085773483995581,
       "wall_time_over_limit": false,
       "watchdog_killed": false,
-      "error": false
+      "error": false,
+      "recorded_reference_cost": 329179,
+      "recorded_quality_ratio": 1.043663174139298
     },
     {
       "run_id": "15bf1175-258d-4924-96c1-ace6e488ea6a",
@@ -31319,12 +31585,14 @@
       "time_limit_seconds": 1,
       "hard_feasible": false,
       "cost": 71286,
-      "reference_cost": 329179,
+      "reference_cost": 329170,
       "quality_ratio": null,
       "actual_time_seconds": 2.3029473810020136,
       "wall_time_over_limit": true,
       "watchdog_killed": false,
-      "error": true
+      "error": true,
+      "recorded_reference_cost": 329179,
+      "recorded_quality_ratio": null
     },
     {
       "run_id": "15bf1175-258d-4924-96c1-ace6e488ea6a",
@@ -31355,12 +31623,14 @@
       "time_limit_seconds": 10,
       "hard_feasible": true,
       "cost": 343321,
-      "reference_cost": 329179,
-      "quality_ratio": 1.0429614282806619,
+      "reference_cost": 329170,
+      "quality_ratio": 1.0429899444056263,
       "actual_time_seconds": 10.27408156900492,
       "wall_time_over_limit": false,
       "watchdog_killed": false,
-      "error": false
+      "error": false,
+      "recorded_reference_cost": 329179,
+      "recorded_quality_ratio": 1.0429614282806619
     },
     {
       "run_id": "15bf1175-258d-4924-96c1-ace6e488ea6a",
@@ -31373,12 +31643,14 @@
       "time_limit_seconds": 10,
       "hard_feasible": true,
       "cost": 335554,
-      "reference_cost": 329179,
-      "quality_ratio": 1.0193663629818428,
+      "reference_cost": 329170,
+      "quality_ratio": 1.0193942339824407,
       "actual_time_seconds": 11.919441809004638,
       "wall_time_over_limit": true,
       "watchdog_killed": false,
-      "error": false
+      "error": false,
+      "recorded_reference_cost": 329179,
+      "recorded_quality_ratio": 1.0193663629818428
     },
     {
       "run_id": "15bf1175-258d-4924-96c1-ace6e488ea6a",
@@ -31391,12 +31663,14 @@
       "time_limit_seconds": 10,
       "hard_feasible": true,
       "cost": 341045,
-      "reference_cost": 329179,
-      "quality_ratio": 1.0360472569635366,
+      "reference_cost": 329170,
+      "quality_ratio": 1.0360755840447184,
       "actual_time_seconds": 10.08728666100069,
       "wall_time_over_limit": false,
       "watchdog_killed": false,
-      "error": false
+      "error": false,
+      "recorded_reference_cost": 329179,
+      "recorded_quality_ratio": 1.0360472569635366
     },
     {
       "run_id": "15bf1175-258d-4924-96c1-ace6e488ea6a",
@@ -31427,12 +31701,14 @@
       "time_limit_seconds": 10,
       "hard_feasible": true,
       "cost": 483054,
-      "reference_cost": 329179,
-      "quality_ratio": 1.4674508398166348,
+      "reference_cost": 329170,
+      "quality_ratio": 1.4674909621168393,
       "actual_time_seconds": 11.224581864997162,
       "wall_time_over_limit": true,
       "watchdog_killed": false,
-      "error": false
+      "error": false,
+      "recorded_reference_cost": 329179,
+      "recorded_quality_ratio": 1.4674508398166348
     },
     {
       "run_id": "15bf1175-258d-4924-96c1-ace6e488ea6a",
@@ -31463,12 +31739,14 @@
       "time_limit_seconds": 60,
       "hard_feasible": true,
       "cost": 343321,
-      "reference_cost": 329179,
-      "quality_ratio": 1.0429614282806619,
+      "reference_cost": 329170,
+      "quality_ratio": 1.0429899444056263,
       "actual_time_seconds": 60.27670487899741,
       "wall_time_over_limit": false,
       "watchdog_killed": false,
-      "error": false
+      "error": false,
+      "recorded_reference_cost": 329179,
+      "recorded_quality_ratio": 1.0429614282806619
     },
     {
       "run_id": "15bf1175-258d-4924-96c1-ace6e488ea6a",
@@ -31481,12 +31759,14 @@
       "time_limit_seconds": 60,
       "hard_feasible": true,
       "cost": 331130,
-      "reference_cost": 329179,
-      "quality_ratio": 1.0059268665376588,
+      "reference_cost": 329170,
+      "quality_ratio": 1.0059543700823284,
       "actual_time_seconds": 62.09354317099496,
       "wall_time_over_limit": false,
       "watchdog_killed": false,
-      "error": false
+      "error": false,
+      "recorded_reference_cost": 329179,
+      "recorded_quality_ratio": 1.0059268665376588
     },
     {
       "run_id": "15bf1175-258d-4924-96c1-ace6e488ea6a",
@@ -31499,12 +31779,14 @@
       "time_limit_seconds": 60,
       "hard_feasible": true,
       "cost": 340132,
-      "reference_cost": 329179,
-      "quality_ratio": 1.0332736899984507,
+      "reference_cost": 329170,
+      "quality_ratio": 1.0333019412461646,
       "actual_time_seconds": 60.089220972993644,
       "wall_time_over_limit": false,
       "watchdog_killed": false,
-      "error": false
+      "error": false,
+      "recorded_reference_cost": 329179,
+      "recorded_quality_ratio": 1.0332736899984507
     },
     {
       "run_id": "15bf1175-258d-4924-96c1-ace6e488ea6a",
@@ -31535,12 +31817,14 @@
       "time_limit_seconds": 60,
       "hard_feasible": true,
       "cost": 379680,
-      "reference_cost": 329179,
-      "quality_ratio": 1.1534150112856532,
+      "reference_cost": 329170,
+      "quality_ratio": 1.1534465473767355,
       "actual_time_seconds": 61.16610096300428,
       "wall_time_over_limit": false,
       "watchdog_killed": false,
-      "error": false
+      "error": false,
+      "recorded_reference_cost": 329179,
+      "recorded_quality_ratio": 1.1534150112856532
     },
     {
       "run_id": "15bf1175-258d-4924-96c1-ace6e488ea6a",
@@ -31895,12 +32179,14 @@
       "time_limit_seconds": 1,
       "hard_feasible": true,
       "cost": 91819,
-      "reference_cost": 85465,
-      "quality_ratio": 1.0743462236003043,
+      "reference_cost": 85460,
+      "quality_ratio": 1.074409080271472,
       "actual_time_seconds": 1.3012053599959472,
       "wall_time_over_limit": true,
       "watchdog_killed": false,
-      "error": false
+      "error": false,
+      "recorded_reference_cost": 85465,
+      "recorded_quality_ratio": 1.0743462236003043
     },
     {
       "run_id": "15bf1175-258d-4924-96c1-ace6e488ea6a",
@@ -31913,12 +32199,14 @@
       "time_limit_seconds": 1,
       "hard_feasible": true,
       "cost": 88413,
-      "reference_cost": 85465,
-      "quality_ratio": 1.034493652372316,
+      "reference_cost": 85460,
+      "quality_ratio": 1.0345541773929323,
       "actual_time_seconds": 3.1101046630064957,
       "wall_time_over_limit": true,
       "watchdog_killed": false,
-      "error": false
+      "error": false,
+      "recorded_reference_cost": 85465,
+      "recorded_quality_ratio": 1.034493652372316
     },
     {
       "run_id": "15bf1175-258d-4924-96c1-ace6e488ea6a",
@@ -31931,12 +32219,14 @@
       "time_limit_seconds": 1,
       "hard_feasible": true,
       "cost": 89203,
-      "reference_cost": 85465,
-      "quality_ratio": 1.0437372023635407,
+      "reference_cost": 85460,
+      "quality_ratio": 1.043798268195647,
       "actual_time_seconds": 1.0921480629913276,
       "wall_time_over_limit": false,
       "watchdog_killed": false,
-      "error": false
+      "error": false,
+      "recorded_reference_cost": 85465,
+      "recorded_quality_ratio": 1.0437372023635407
     },
     {
       "run_id": "15bf1175-258d-4924-96c1-ace6e488ea6a",
@@ -31967,12 +32257,14 @@
       "time_limit_seconds": 1,
       "hard_feasible": false,
       "cost": 36447,
-      "reference_cost": 85465,
+      "reference_cost": 85460,
       "quality_ratio": null,
       "actual_time_seconds": 2.250172158004716,
       "wall_time_over_limit": true,
       "watchdog_killed": false,
-      "error": true
+      "error": true,
+      "recorded_reference_cost": 85465,
+      "recorded_quality_ratio": null
     },
     {
       "run_id": "15bf1175-258d-4924-96c1-ace6e488ea6a",
@@ -32003,12 +32295,14 @@
       "time_limit_seconds": 10,
       "hard_feasible": true,
       "cost": 88904,
-      "reference_cost": 85465,
-      "quality_ratio": 1.040238694202305,
+      "reference_cost": 85460,
+      "quality_ratio": 1.040299555347531,
       "actual_time_seconds": 10.296448510009213,
       "wall_time_over_limit": false,
       "watchdog_killed": false,
-      "error": false
+      "error": false,
+      "recorded_reference_cost": 85465,
+      "recorded_quality_ratio": 1.040238694202305
     },
     {
       "run_id": "15bf1175-258d-4924-96c1-ace6e488ea6a",
@@ -32021,12 +32315,14 @@
       "time_limit_seconds": 10,
       "hard_feasible": true,
       "cost": 86584,
-      "reference_cost": 85465,
-      "quality_ratio": 1.0130930790382027,
+      "reference_cost": 85460,
+      "quality_ratio": 1.0131523519775334,
       "actual_time_seconds": 12.155444228992565,
       "wall_time_over_limit": true,
       "watchdog_killed": false,
-      "error": false
+      "error": false,
+      "recorded_reference_cost": 85465,
+      "recorded_quality_ratio": 1.0130930790382027
     },
     {
       "run_id": "15bf1175-258d-4924-96c1-ace6e488ea6a",
@@ -32039,12 +32335,14 @@
       "time_limit_seconds": 10,
       "hard_feasible": true,
       "cost": 88668,
-      "reference_cost": 85465,
-      "quality_ratio": 1.037477329901129,
+      "reference_cost": 85460,
+      "quality_ratio": 1.0375380294874794,
       "actual_time_seconds": 10.09357606600679,
       "wall_time_over_limit": false,
       "watchdog_killed": false,
-      "error": false
+      "error": false,
+      "recorded_reference_cost": 85465,
+      "recorded_quality_ratio": 1.037477329901129
     },
     {
       "run_id": "15bf1175-258d-4924-96c1-ace6e488ea6a",
@@ -32075,12 +32373,14 @@
       "time_limit_seconds": 10,
       "hard_feasible": true,
       "cost": 196820,
-      "reference_cost": 85465,
-      "quality_ratio": 2.3029310243959515,
+      "reference_cost": 85460,
+      "quality_ratio": 2.3030657617598878,
       "actual_time_seconds": 11.212290669005597,
       "wall_time_over_limit": true,
       "watchdog_killed": false,
-      "error": false
+      "error": false,
+      "recorded_reference_cost": 85465,
+      "recorded_quality_ratio": 2.3029310243959515
     },
     {
       "run_id": "15bf1175-258d-4924-96c1-ace6e488ea6a",
@@ -32111,12 +32411,14 @@
       "time_limit_seconds": 60,
       "hard_feasible": true,
       "cost": 88865,
-      "reference_cost": 85465,
-      "quality_ratio": 1.0397823670508395,
+      "reference_cost": 85460,
+      "quality_ratio": 1.0398432014977768,
       "actual_time_seconds": 60.297896297997795,
       "wall_time_over_limit": false,
       "watchdog_killed": false,
-      "error": false
+      "error": false,
+      "recorded_reference_cost": 85465,
+      "recorded_quality_ratio": 1.0397823670508395
     },
     {
       "run_id": "15bf1175-258d-4924-96c1-ace6e488ea6a",
@@ -32129,12 +32431,14 @@
       "time_limit_seconds": 60,
       "hard_feasible": true,
       "cost": 86181,
-      "reference_cost": 85465,
-      "quality_ratio": 1.0083776984730592,
+      "reference_cost": 85460,
+      "quality_ratio": 1.0084366955300725,
       "actual_time_seconds": 62.1773886459996,
       "wall_time_over_limit": false,
       "watchdog_killed": false,
-      "error": false
+      "error": false,
+      "recorded_reference_cost": 85465,
+      "recorded_quality_ratio": 1.0083776984730592
     },
     {
       "run_id": "15bf1175-258d-4924-96c1-ace6e488ea6a",
@@ -32147,12 +32451,14 @@
       "time_limit_seconds": 60,
       "hard_feasible": true,
       "cost": 88572,
-      "reference_cost": 85465,
-      "quality_ratio": 1.0363540630667525,
+      "reference_cost": 85460,
+      "quality_ratio": 1.0364146969342383,
       "actual_time_seconds": 60.097633928002324,
       "wall_time_over_limit": false,
       "watchdog_killed": false,
-      "error": false
+      "error": false,
+      "recorded_reference_cost": 85465,
+      "recorded_quality_ratio": 1.0363540630667525
     },
     {
       "run_id": "15bf1175-258d-4924-96c1-ace6e488ea6a",
@@ -32183,12 +32489,14 @@
       "time_limit_seconds": 60,
       "hard_feasible": true,
       "cost": 130841,
-      "reference_cost": 85465,
-      "quality_ratio": 1.5309307903820277,
+      "reference_cost": 85460,
+      "quality_ratio": 1.5310203604025274,
       "actual_time_seconds": 61.289039479001076,
       "wall_time_over_limit": false,
       "watchdog_killed": false,
-      "error": false
+      "error": false,
+      "recorded_reference_cost": 85465,
+      "recorded_quality_ratio": 1.5309307903820277
     },
     {
       "run_id": "15bf1175-258d-4924-96c1-ace6e488ea6a",
@@ -32219,12 +32527,14 @@
       "time_limit_seconds": 1,
       "hard_feasible": true,
       "cost": 142958,
-      "reference_cost": 118940,
-      "quality_ratio": 1.20193374810829,
+      "reference_cost": 118918,
+      "quality_ratio": 1.202156107569922,
       "actual_time_seconds": 1.3315482469915878,
       "wall_time_over_limit": true,
       "watchdog_killed": false,
-      "error": false
+      "error": false,
+      "recorded_reference_cost": 118940,
+      "recorded_quality_ratio": 1.20193374810829
     },
     {
       "run_id": "15bf1175-258d-4924-96c1-ace6e488ea6a",
@@ -32237,12 +32547,14 @@
       "time_limit_seconds": 1,
       "hard_feasible": true,
       "cost": 122845,
-      "reference_cost": 118940,
-      "quality_ratio": 1.0328316798385742,
+      "reference_cost": 118918,
+      "quality_ratio": 1.0330227551758355,
       "actual_time_seconds": 3.177658911998151,
       "wall_time_over_limit": true,
       "watchdog_killed": false,
-      "error": false
+      "error": false,
+      "recorded_reference_cost": 118940,
+      "recorded_quality_ratio": 1.0328316798385742
     },
     {
       "run_id": "15bf1175-258d-4924-96c1-ace6e488ea6a",
@@ -32255,12 +32567,14 @@
       "time_limit_seconds": 1,
       "hard_feasible": true,
       "cost": 122814,
-      "reference_cost": 118940,
-      "quality_ratio": 1.0325710442239784,
+      "reference_cost": 118918,
+      "quality_ratio": 1.0327620713432786,
       "actual_time_seconds": 1.0994767040101578,
       "wall_time_over_limit": false,
       "watchdog_killed": false,
-      "error": false
+      "error": false,
+      "recorded_reference_cost": 118940,
+      "recorded_quality_ratio": 1.0325710442239784
     },
     {
       "run_id": "15bf1175-258d-4924-96c1-ace6e488ea6a",
@@ -32291,12 +32605,14 @@
       "time_limit_seconds": 1,
       "hard_feasible": false,
       "cost": 26332,
-      "reference_cost": 118940,
+      "reference_cost": 118918,
       "quality_ratio": null,
       "actual_time_seconds": 2.264957058010623,
       "wall_time_over_limit": true,
       "watchdog_killed": false,
-      "error": true
+      "error": true,
+      "recorded_reference_cost": 118940,
+      "recorded_quality_ratio": null
     },
     {
       "run_id": "15bf1175-258d-4924-96c1-ace6e488ea6a",
@@ -32327,12 +32643,14 @@
       "time_limit_seconds": 10,
       "hard_feasible": true,
       "cost": 123971,
-      "reference_cost": 118940,
-      "quality_ratio": 1.0422986379687238,
+      "reference_cost": 118918,
+      "quality_ratio": 1.0424914647067727,
       "actual_time_seconds": 10.326696057003574,
       "wall_time_over_limit": false,
       "watchdog_killed": false,
-      "error": false
+      "error": false,
+      "recorded_reference_cost": 118940,
+      "recorded_quality_ratio": 1.0422986379687238
     },
     {
       "run_id": "15bf1175-258d-4924-96c1-ace6e488ea6a",
@@ -32345,12 +32663,14 @@
       "time_limit_seconds": 10,
       "hard_feasible": true,
       "cost": 121758,
-      "reference_cost": 118940,
-      "quality_ratio": 1.0236926181267867,
+      "reference_cost": 118918,
+      "quality_ratio": 1.0238820027245665,
       "actual_time_seconds": 12.222849847996258,
       "wall_time_over_limit": true,
       "watchdog_killed": false,
-      "error": false
+      "error": false,
+      "recorded_reference_cost": 118940,
+      "recorded_quality_ratio": 1.0236926181267867
     },
     {
       "run_id": "15bf1175-258d-4924-96c1-ace6e488ea6a",
@@ -32363,12 +32683,14 @@
       "time_limit_seconds": 10,
       "hard_feasible": true,
       "cost": 122427,
-      "reference_cost": 118940,
-      "quality_ratio": 1.029317302841769,
+      "reference_cost": 118918,
+      "quality_ratio": 1.029507728014262,
       "actual_time_seconds": 10.096662475989433,
       "wall_time_over_limit": false,
       "watchdog_killed": false,
-      "error": false
+      "error": false,
+      "recorded_reference_cost": 118940,
+      "recorded_quality_ratio": 1.029317302841769
     },
     {
       "run_id": "15bf1175-258d-4924-96c1-ace6e488ea6a",
@@ -32399,12 +32721,14 @@
       "time_limit_seconds": 10,
       "hard_feasible": true,
       "cost": 193142,
-      "reference_cost": 118940,
-      "quality_ratio": 1.6238607701362031,
+      "reference_cost": 118918,
+      "quality_ratio": 1.6241611867000791,
       "actual_time_seconds": 11.289137351996033,
       "wall_time_over_limit": true,
       "watchdog_killed": false,
-      "error": false
+      "error": false,
+      "recorded_reference_cost": 118940,
+      "recorded_quality_ratio": 1.6238607701362031
     },
     {
       "run_id": "15bf1175-258d-4924-96c1-ace6e488ea6a",
@@ -32435,12 +32759,14 @@
       "time_limit_seconds": 60,
       "hard_feasible": true,
       "cost": 123612,
-      "reference_cost": 118940,
-      "quality_ratio": 1.0392803093996974,
+      "reference_cost": 118918,
+      "quality_ratio": 1.0394725777426461,
       "actual_time_seconds": 60.34005659401009,
       "wall_time_over_limit": false,
       "watchdog_killed": false,
-      "error": false
+      "error": false,
+      "recorded_reference_cost": 118940,
+      "recorded_quality_ratio": 1.0392803093996974
     },
     {
       "run_id": "15bf1175-258d-4924-96c1-ace6e488ea6a",
@@ -32453,12 +32779,14 @@
       "time_limit_seconds": 60,
       "hard_feasible": true,
       "cost": 120562,
-      "reference_cost": 118940,
-      "quality_ratio": 1.013637127963679,
+      "reference_cost": 118918,
+      "quality_ratio": 1.013824652281404,
       "actual_time_seconds": 62.47652018599911,
       "wall_time_over_limit": false,
       "watchdog_killed": false,
-      "error": false
+      "error": false,
+      "recorded_reference_cost": 118940,
+      "recorded_quality_ratio": 1.013637127963679
     },
     {
       "run_id": "15bf1175-258d-4924-96c1-ace6e488ea6a",
@@ -32471,12 +32799,14 @@
       "time_limit_seconds": 60,
       "hard_feasible": true,
       "cost": 122363,
-      "reference_cost": 118940,
-      "quality_ratio": 1.028779216411636,
+      "reference_cost": 118918,
+      "quality_ratio": 1.0289695420373703,
       "actual_time_seconds": 60.09624909699778,
       "wall_time_over_limit": false,
       "watchdog_killed": false,
-      "error": false
+      "error": false,
+      "recorded_reference_cost": 118940,
+      "recorded_quality_ratio": 1.028779216411636
     },
     {
       "run_id": "15bf1175-258d-4924-96c1-ace6e488ea6a",
@@ -32507,12 +32837,14 @@
       "time_limit_seconds": 60,
       "hard_feasible": true,
       "cost": 165374,
-      "reference_cost": 118940,
-      "quality_ratio": 1.390398520262317,
+      "reference_cost": 118918,
+      "quality_ratio": 1.390655745976219,
       "actual_time_seconds": 61.190693860989995,
       "wall_time_over_limit": false,
       "watchdog_killed": false,
-      "error": false
+      "error": false,
+      "recorded_reference_cost": 118940,
+      "recorded_quality_ratio": 1.390398520262317
     },
     {
       "run_id": "387516ca-4d20-408d-baf8-51a6865aac39",
@@ -86497,10 +86829,10 @@
       "benchmark_name": "cvrp",
       "dataset": "CVRPLIB-X",
       "instance": "X-n1001-k43",
-      "reference_cost": 72346,
+      "reference_cost": 72332,
       "reference_kind": "best_known_upper_bound",
       "source_name": "CVRPLIB (Uchoa et al. 2017 Set X)",
-      "source_revision": "cvrplib-set-x-live-2026-10-01"
+      "source_revision": "cvrplib-set-x-live-2026-12-15"
     },
     {
       "benchmark_name": "cvrp",
@@ -86509,7 +86841,7 @@
       "reference_cost": 27591,
       "reference_kind": "known_optimum",
       "source_name": "CVRPLIB (Uchoa et al. 2017 Set X)",
-      "source_revision": "cvrplib-set-x-live-2026-10-01"
+      "source_revision": "cvrplib-set-x-live-2026-12-15"
     },
     {
       "benchmark_name": "cvrp",
@@ -86518,7 +86850,7 @@
       "reference_cost": 26362,
       "reference_kind": "known_optimum",
       "source_name": "CVRPLIB (Uchoa et al. 2017 Set X)",
-      "source_revision": "cvrplib-set-x-live-2026-10-01"
+      "source_revision": "cvrplib-set-x-live-2026-12-15"
     },
     {
       "benchmark_name": "cvrp",
@@ -86527,7 +86859,7 @@
       "reference_cost": 14971,
       "reference_kind": "known_optimum",
       "source_name": "CVRPLIB (Uchoa et al. 2017 Set X)",
-      "source_revision": "cvrplib-set-x-live-2026-10-01"
+      "source_revision": "cvrplib-set-x-live-2026-12-15"
     },
     {
       "benchmark_name": "cvrp",
@@ -86536,7 +86868,7 @@
       "reference_cost": 12747,
       "reference_kind": "known_optimum",
       "source_name": "CVRPLIB (Uchoa et al. 2017 Set X)",
-      "source_revision": "cvrplib-set-x-live-2026-10-01"
+      "source_revision": "cvrplib-set-x-live-2026-12-15"
     },
     {
       "benchmark_name": "cvrp",
@@ -86545,7 +86877,7 @@
       "reference_cost": 13332,
       "reference_kind": "known_optimum",
       "source_name": "CVRPLIB (Uchoa et al. 2017 Set X)",
-      "source_revision": "cvrplib-set-x-live-2026-10-01"
+      "source_revision": "cvrplib-set-x-live-2026-12-15"
     },
     {
       "benchmark_name": "cvrp",
@@ -86554,7 +86886,7 @@
       "reference_cost": 55539,
       "reference_kind": "known_optimum",
       "source_name": "CVRPLIB (Uchoa et al. 2017 Set X)",
-      "source_revision": "cvrplib-set-x-live-2026-10-01"
+      "source_revision": "cvrplib-set-x-live-2026-12-15"
     },
     {
       "benchmark_name": "cvrp",
@@ -86563,7 +86895,7 @@
       "reference_cost": 28940,
       "reference_kind": "known_optimum",
       "source_name": "CVRPLIB (Uchoa et al. 2017 Set X)",
-      "source_revision": "cvrplib-set-x-live-2026-10-01"
+      "source_revision": "cvrplib-set-x-live-2026-12-15"
     },
     {
       "benchmark_name": "cvrp",
@@ -86572,7 +86904,7 @@
       "reference_cost": 10916,
       "reference_kind": "known_optimum",
       "source_name": "CVRPLIB (Uchoa et al. 2017 Set X)",
-      "source_revision": "cvrplib-set-x-live-2026-10-01"
+      "source_revision": "cvrplib-set-x-live-2026-12-15"
     },
     {
       "benchmark_name": "cvrp",
@@ -86581,7 +86913,7 @@
       "reference_cost": 13590,
       "reference_kind": "known_optimum",
       "source_name": "CVRPLIB (Uchoa et al. 2017 Set X)",
-      "source_revision": "cvrplib-set-x-live-2026-10-01"
+      "source_revision": "cvrplib-set-x-live-2026-12-15"
     },
     {
       "benchmark_name": "cvrp",
@@ -86590,7 +86922,7 @@
       "reference_cost": 15700,
       "reference_kind": "known_optimum",
       "source_name": "CVRPLIB (Uchoa et al. 2017 Set X)",
-      "source_revision": "cvrplib-set-x-live-2026-10-01"
+      "source_revision": "cvrplib-set-x-live-2026-12-15"
     },
     {
       "benchmark_name": "cvrp",
@@ -86599,7 +86931,7 @@
       "reference_cost": 43448,
       "reference_kind": "known_optimum",
       "source_name": "CVRPLIB (Uchoa et al. 2017 Set X)",
-      "source_revision": "cvrplib-set-x-live-2026-10-01"
+      "source_revision": "cvrplib-set-x-live-2026-12-15"
     },
     {
       "benchmark_name": "cvrp",
@@ -86608,7 +86940,7 @@
       "reference_cost": 21220,
       "reference_kind": "known_optimum",
       "source_name": "CVRPLIB (Uchoa et al. 2017 Set X)",
-      "source_revision": "cvrplib-set-x-live-2026-10-01"
+      "source_revision": "cvrplib-set-x-live-2026-12-15"
     },
     {
       "benchmark_name": "cvrp",
@@ -86617,7 +86949,7 @@
       "reference_cost": 16876,
       "reference_kind": "known_optimum",
       "source_name": "CVRPLIB (Uchoa et al. 2017 Set X)",
-      "source_revision": "cvrplib-set-x-live-2026-10-01"
+      "source_revision": "cvrplib-set-x-live-2026-12-15"
     },
     {
       "benchmark_name": "cvrp",
@@ -86626,7 +86958,7 @@
       "reference_cost": 14138,
       "reference_kind": "known_optimum",
       "source_name": "CVRPLIB (Uchoa et al. 2017 Set X)",
-      "source_revision": "cvrplib-set-x-live-2026-10-01"
+      "source_revision": "cvrplib-set-x-live-2026-12-15"
     },
     {
       "benchmark_name": "cvrp",
@@ -86635,7 +86967,7 @@
       "reference_cost": 20557,
       "reference_kind": "known_optimum",
       "source_name": "CVRPLIB (Uchoa et al. 2017 Set X)",
-      "source_revision": "cvrplib-set-x-live-2026-10-01"
+      "source_revision": "cvrplib-set-x-live-2026-12-15"
     },
     {
       "benchmark_name": "cvrp",
@@ -86644,7 +86976,7 @@
       "reference_cost": 45607,
       "reference_kind": "known_optimum",
       "source_name": "CVRPLIB (Uchoa et al. 2017 Set X)",
-      "source_revision": "cvrplib-set-x-live-2026-10-01"
+      "source_revision": "cvrplib-set-x-live-2026-12-15"
     },
     {
       "benchmark_name": "cvrp",
@@ -86653,7 +86985,7 @@
       "reference_cost": 47812,
       "reference_kind": "known_optimum",
       "source_name": "CVRPLIB (Uchoa et al. 2017 Set X)",
-      "source_revision": "cvrplib-set-x-live-2026-10-01"
+      "source_revision": "cvrplib-set-x-live-2026-12-15"
     },
     {
       "benchmark_name": "cvrp",
@@ -86662,7 +86994,7 @@
       "reference_cost": 25569,
       "reference_kind": "known_optimum",
       "source_name": "CVRPLIB (Uchoa et al. 2017 Set X)",
-      "source_revision": "cvrplib-set-x-live-2026-10-01"
+      "source_revision": "cvrplib-set-x-live-2026-12-15"
     },
     {
       "benchmark_name": "cvrp",
@@ -86671,7 +87003,7 @@
       "reference_cost": 24145,
       "reference_kind": "known_optimum",
       "source_name": "CVRPLIB (Uchoa et al. 2017 Set X)",
-      "source_revision": "cvrplib-set-x-live-2026-10-01"
+      "source_revision": "cvrplib-set-x-live-2026-12-15"
     },
     {
       "benchmark_name": "cvrp",
@@ -86680,7 +87012,7 @@
       "reference_cost": 16980,
       "reference_kind": "known_optimum",
       "source_name": "CVRPLIB (Uchoa et al. 2017 Set X)",
-      "source_revision": "cvrplib-set-x-live-2026-10-01"
+      "source_revision": "cvrplib-set-x-live-2026-12-15"
     },
     {
       "benchmark_name": "cvrp",
@@ -86689,7 +87021,7 @@
       "reference_cost": 44225,
       "reference_kind": "known_optimum",
       "source_name": "CVRPLIB (Uchoa et al. 2017 Set X)",
-      "source_revision": "cvrplib-set-x-live-2026-10-01"
+      "source_revision": "cvrplib-set-x-live-2026-12-15"
     },
     {
       "benchmark_name": "cvrp",
@@ -86698,7 +87030,7 @@
       "reference_cost": 58578,
       "reference_kind": "known_optimum",
       "source_name": "CVRPLIB (Uchoa et al. 2017 Set X)",
-      "source_revision": "cvrplib-set-x-live-2026-10-01"
+      "source_revision": "cvrplib-set-x-live-2026-12-15"
     },
     {
       "benchmark_name": "cvrp",
@@ -86707,7 +87039,7 @@
       "reference_cost": 19565,
       "reference_kind": "known_optimum",
       "source_name": "CVRPLIB (Uchoa et al. 2017 Set X)",
-      "source_revision": "cvrplib-set-x-live-2026-10-01"
+      "source_revision": "cvrplib-set-x-live-2026-12-15"
     },
     {
       "benchmark_name": "cvrp",
@@ -86716,7 +87048,7 @@
       "reference_cost": 30656,
       "reference_kind": "known_optimum",
       "source_name": "CVRPLIB (Uchoa et al. 2017 Set X)",
-      "source_revision": "cvrplib-set-x-live-2026-10-01"
+      "source_revision": "cvrplib-set-x-live-2026-12-15"
     },
     {
       "benchmark_name": "cvrp",
@@ -86725,7 +87057,7 @@
       "reference_cost": 10856,
       "reference_kind": "known_optimum",
       "source_name": "CVRPLIB (Uchoa et al. 2017 Set X)",
-      "source_revision": "cvrplib-set-x-live-2026-10-01"
+      "source_revision": "cvrplib-set-x-live-2026-12-15"
     },
     {
       "benchmark_name": "cvrp",
@@ -86734,7 +87066,7 @@
       "reference_cost": 117595,
       "reference_kind": "known_optimum",
       "source_name": "CVRPLIB (Uchoa et al. 2017 Set X)",
-      "source_revision": "cvrplib-set-x-live-2026-10-01"
+      "source_revision": "cvrplib-set-x-live-2026-12-15"
     },
     {
       "benchmark_name": "cvrp",
@@ -86743,7 +87075,7 @@
       "reference_cost": 40437,
       "reference_kind": "known_optimum",
       "source_name": "CVRPLIB (Uchoa et al. 2017 Set X)",
-      "source_revision": "cvrplib-set-x-live-2026-10-01"
+      "source_revision": "cvrplib-set-x-live-2026-12-15"
     },
     {
       "benchmark_name": "cvrp",
@@ -86752,7 +87084,7 @@
       "reference_cost": 25742,
       "reference_kind": "known_optimum",
       "source_name": "CVRPLIB (Uchoa et al. 2017 Set X)",
-      "source_revision": "cvrplib-set-x-live-2026-10-01"
+      "source_revision": "cvrplib-set-x-live-2026-12-15"
     },
     {
       "benchmark_name": "cvrp",
@@ -86761,7 +87093,7 @@
       "reference_cost": 19230,
       "reference_kind": "known_optimum",
       "source_name": "CVRPLIB (Uchoa et al. 2017 Set X)",
-      "source_revision": "cvrplib-set-x-live-2026-10-01"
+      "source_revision": "cvrplib-set-x-live-2026-12-15"
     },
     {
       "benchmark_name": "cvrp",
@@ -86770,7 +87102,7 @@
       "reference_cost": 27042,
       "reference_kind": "known_optimum",
       "source_name": "CVRPLIB (Uchoa et al. 2017 Set X)",
-      "source_revision": "cvrplib-set-x-live-2026-10-01"
+      "source_revision": "cvrplib-set-x-live-2026-12-15"
     },
     {
       "benchmark_name": "cvrp",
@@ -86779,7 +87111,7 @@
       "reference_cost": 82751,
       "reference_kind": "known_optimum",
       "source_name": "CVRPLIB (Uchoa et al. 2017 Set X)",
-      "source_revision": "cvrplib-set-x-live-2026-10-01"
+      "source_revision": "cvrplib-set-x-live-2026-12-15"
     },
     {
       "benchmark_name": "cvrp",
@@ -86788,7 +87120,7 @@
       "reference_cost": 37274,
       "reference_kind": "known_optimum",
       "source_name": "CVRPLIB (Uchoa et al. 2017 Set X)",
-      "source_revision": "cvrplib-set-x-live-2026-10-01"
+      "source_revision": "cvrplib-set-x-live-2026-12-15"
     },
     {
       "benchmark_name": "cvrp",
@@ -86797,7 +87129,7 @@
       "reference_cost": 38684,
       "reference_kind": "known_optimum",
       "source_name": "CVRPLIB (Uchoa et al. 2017 Set X)",
-      "source_revision": "cvrplib-set-x-live-2026-10-01"
+      "source_revision": "cvrplib-set-x-live-2026-12-15"
     },
     {
       "benchmark_name": "cvrp",
@@ -86806,7 +87138,7 @@
       "reference_cost": 18839,
       "reference_kind": "known_optimum",
       "source_name": "CVRPLIB (Uchoa et al. 2017 Set X)",
-      "source_revision": "cvrplib-set-x-live-2026-10-01"
+      "source_revision": "cvrplib-set-x-live-2026-12-15"
     },
     {
       "benchmark_name": "cvrp",
@@ -86815,7 +87147,7 @@
       "reference_cost": 26558,
       "reference_kind": "known_optimum",
       "source_name": "CVRPLIB (Uchoa et al. 2017 Set X)",
-      "source_revision": "cvrplib-set-x-live-2026-10-01"
+      "source_revision": "cvrplib-set-x-live-2026-12-15"
     },
     {
       "benchmark_name": "cvrp",
@@ -86824,7 +87156,7 @@
       "reference_cost": 75478,
       "reference_kind": "known_optimum",
       "source_name": "CVRPLIB (Uchoa et al. 2017 Set X)",
-      "source_revision": "cvrplib-set-x-live-2026-10-01"
+      "source_revision": "cvrplib-set-x-live-2026-12-15"
     },
     {
       "benchmark_name": "cvrp",
@@ -86833,7 +87165,7 @@
       "reference_cost": 35291,
       "reference_kind": "known_optimum",
       "source_name": "CVRPLIB (Uchoa et al. 2017 Set X)",
-      "source_revision": "cvrplib-set-x-live-2026-10-01"
+      "source_revision": "cvrplib-set-x-live-2026-12-15"
     },
     {
       "benchmark_name": "cvrp",
@@ -86842,7 +87174,7 @@
       "reference_cost": 21245,
       "reference_kind": "known_optimum",
       "source_name": "CVRPLIB (Uchoa et al. 2017 Set X)",
-      "source_revision": "cvrplib-set-x-live-2026-10-01"
+      "source_revision": "cvrplib-set-x-live-2026-12-15"
     },
     {
       "benchmark_name": "cvrp",
@@ -86851,7 +87183,7 @@
       "reference_cost": 33503,
       "reference_kind": "best_known_upper_bound",
       "source_name": "CVRPLIB (Uchoa et al. 2017 Set X)",
-      "source_revision": "cvrplib-set-x-live-2026-10-01"
+      "source_revision": "cvrplib-set-x-live-2026-12-15"
     },
     {
       "benchmark_name": "cvrp",
@@ -86860,7 +87192,7 @@
       "reference_cost": 20215,
       "reference_kind": "known_optimum",
       "source_name": "CVRPLIB (Uchoa et al. 2017 Set X)",
-      "source_revision": "cvrplib-set-x-live-2026-10-01"
+      "source_revision": "cvrplib-set-x-live-2026-12-15"
     },
     {
       "benchmark_name": "cvrp",
@@ -86869,7 +87201,7 @@
       "reference_cost": 95151,
       "reference_kind": "known_optimum",
       "source_name": "CVRPLIB (Uchoa et al. 2017 Set X)",
-      "source_revision": "cvrplib-set-x-live-2026-10-01"
+      "source_revision": "cvrplib-set-x-live-2026-12-15"
     },
     {
       "benchmark_name": "cvrp",
@@ -86878,7 +87210,7 @@
       "reference_cost": 47161,
       "reference_kind": "known_optimum",
       "source_name": "CVRPLIB (Uchoa et al. 2017 Set X)",
-      "source_revision": "cvrplib-set-x-live-2026-10-01"
+      "source_revision": "cvrplib-set-x-live-2026-12-15"
     },
     {
       "benchmark_name": "cvrp",
@@ -86887,7 +87219,7 @@
       "reference_cost": 34231,
       "reference_kind": "known_optimum",
       "source_name": "CVRPLIB (Uchoa et al. 2017 Set X)",
-      "source_revision": "cvrplib-set-x-live-2026-10-01"
+      "source_revision": "cvrplib-set-x-live-2026-12-15"
     },
     {
       "benchmark_name": "cvrp",
@@ -86896,7 +87228,7 @@
       "reference_cost": 21736,
       "reference_kind": "best_known_upper_bound",
       "source_name": "CVRPLIB (Uchoa et al. 2017 Set X)",
-      "source_revision": "cvrplib-set-x-live-2026-10-01"
+      "source_revision": "cvrplib-set-x-live-2026-12-15"
     },
     {
       "benchmark_name": "cvrp",
@@ -86905,7 +87237,7 @@
       "reference_cost": 25859,
       "reference_kind": "best_known_upper_bound",
       "source_name": "CVRPLIB (Uchoa et al. 2017 Set X)",
-      "source_revision": "cvrplib-set-x-live-2026-10-01"
+      "source_revision": "cvrplib-set-x-live-2026-12-15"
     },
     {
       "benchmark_name": "cvrp",
@@ -86914,7 +87246,7 @@
       "reference_cost": 94043,
       "reference_kind": "known_optimum",
       "source_name": "CVRPLIB (Uchoa et al. 2017 Set X)",
-      "source_revision": "cvrplib-set-x-live-2026-10-01"
+      "source_revision": "cvrplib-set-x-live-2026-12-15"
     },
     {
       "benchmark_name": "cvrp",
@@ -86923,7 +87255,7 @@
       "reference_cost": 78355,
       "reference_kind": "known_optimum",
       "source_name": "CVRPLIB (Uchoa et al. 2017 Set X)",
-      "source_revision": "cvrplib-set-x-live-2026-10-01"
+      "source_revision": "cvrplib-set-x-live-2026-12-15"
     },
     {
       "benchmark_name": "cvrp",
@@ -86932,7 +87264,7 @@
       "reference_cost": 29834,
       "reference_kind": "known_optimum",
       "source_name": "CVRPLIB (Uchoa et al. 2017 Set X)",
-      "source_revision": "cvrplib-set-x-live-2026-10-01"
+      "source_revision": "cvrplib-set-x-live-2026-12-15"
     },
     {
       "benchmark_name": "cvrp",
@@ -86941,7 +87273,7 @@
       "reference_cost": 27532,
       "reference_kind": "best_known_upper_bound",
       "source_name": "CVRPLIB (Uchoa et al. 2017 Set X)",
-      "source_revision": "cvrplib-set-x-live-2026-10-01"
+      "source_revision": "cvrplib-set-x-live-2026-12-15"
     },
     {
       "benchmark_name": "cvrp",
@@ -86950,7 +87282,7 @@
       "reference_cost": 31102,
       "reference_kind": "known_optimum",
       "source_name": "CVRPLIB (Uchoa et al. 2017 Set X)",
-      "source_revision": "cvrplib-set-x-live-2026-10-01"
+      "source_revision": "cvrplib-set-x-live-2026-12-15"
     },
     {
       "benchmark_name": "cvrp",
@@ -86959,7 +87291,7 @@
       "reference_cost": 139111,
       "reference_kind": "best_known_upper_bound",
       "source_name": "CVRPLIB (Uchoa et al. 2017 Set X)",
-      "source_revision": "cvrplib-set-x-live-2026-10-01"
+      "source_revision": "cvrplib-set-x-live-2026-12-15"
     },
     {
       "benchmark_name": "cvrp",
@@ -86968,7 +87300,7 @@
       "reference_cost": 42050,
       "reference_kind": "known_optimum",
       "source_name": "CVRPLIB (Uchoa et al. 2017 Set X)",
-      "source_revision": "cvrplib-set-x-live-2026-10-01"
+      "source_revision": "cvrplib-set-x-live-2026-12-15"
     },
     {
       "benchmark_name": "cvrp",
@@ -86977,7 +87309,7 @@
       "reference_cost": 25896,
       "reference_kind": "known_optimum",
       "source_name": "CVRPLIB (Uchoa et al. 2017 Set X)",
-      "source_revision": "cvrplib-set-x-live-2026-10-01"
+      "source_revision": "cvrplib-set-x-live-2026-12-15"
     },
     {
       "benchmark_name": "cvrp",
@@ -86986,7 +87318,7 @@
       "reference_cost": 51505,
       "reference_kind": "known_optimum",
       "source_name": "CVRPLIB (Uchoa et al. 2017 Set X)",
-      "source_revision": "cvrplib-set-x-live-2026-10-01"
+      "source_revision": "cvrplib-set-x-live-2026-12-15"
     },
     {
       "benchmark_name": "cvrp",
@@ -86995,7 +87327,7 @@
       "reference_cost": 22814,
       "reference_kind": "known_optimum",
       "source_name": "CVRPLIB (Uchoa et al. 2017 Set X)",
-      "source_revision": "cvrplib-set-x-live-2026-10-01"
+      "source_revision": "cvrplib-set-x-live-2026-12-15"
     },
     {
       "benchmark_name": "cvrp",
@@ -87004,7 +87336,7 @@
       "reference_cost": 147713,
       "reference_kind": "known_optimum",
       "source_name": "CVRPLIB (Uchoa et al. 2017 Set X)",
-      "source_revision": "cvrplib-set-x-live-2026-10-01"
+      "source_revision": "cvrplib-set-x-live-2026-12-15"
     },
     {
       "benchmark_name": "cvrp",
@@ -87013,7 +87345,7 @@
       "reference_cost": 65928,
       "reference_kind": "known_optimum",
       "source_name": "CVRPLIB (Uchoa et al. 2017 Set X)",
-      "source_revision": "cvrplib-set-x-live-2026-10-01"
+      "source_revision": "cvrplib-set-x-live-2026-12-15"
     },
     {
       "benchmark_name": "cvrp",
@@ -87022,7 +87354,7 @@
       "reference_cost": 38260,
       "reference_kind": "known_optimum",
       "source_name": "CVRPLIB (Uchoa et al. 2017 Set X)",
-      "source_revision": "cvrplib-set-x-live-2026-10-01"
+      "source_revision": "cvrplib-set-x-live-2026-12-15"
     },
     {
       "benchmark_name": "cvrp",
@@ -87031,7 +87363,7 @@
       "reference_cost": 66154,
       "reference_kind": "best_known_upper_bound",
       "source_name": "CVRPLIB (Uchoa et al. 2017 Set X)",
-      "source_revision": "cvrplib-set-x-live-2026-10-01"
+      "source_revision": "cvrplib-set-x-live-2026-12-15"
     },
     {
       "benchmark_name": "cvrp",
@@ -87040,7 +87372,7 @@
       "reference_cost": 19712,
       "reference_kind": "best_known_upper_bound",
       "source_name": "CVRPLIB (Uchoa et al. 2017 Set X)",
-      "source_revision": "cvrplib-set-x-live-2026-10-01"
+      "source_revision": "cvrplib-set-x-live-2026-12-15"
     },
     {
       "benchmark_name": "cvrp",
@@ -87049,7 +87381,7 @@
       "reference_cost": 107798,
       "reference_kind": "known_optimum",
       "source_name": "CVRPLIB (Uchoa et al. 2017 Set X)",
-      "source_revision": "cvrplib-set-x-live-2026-10-01"
+      "source_revision": "cvrplib-set-x-live-2026-12-15"
     },
     {
       "benchmark_name": "cvrp",
@@ -87058,7 +87390,7 @@
       "reference_cost": 65449,
       "reference_kind": "best_known_upper_bound",
       "source_name": "CVRPLIB (Uchoa et al. 2017 Set X)",
-      "source_revision": "cvrplib-set-x-live-2026-10-01"
+      "source_revision": "cvrplib-set-x-live-2026-12-15"
     },
     {
       "benchmark_name": "cvrp",
@@ -87067,7 +87399,7 @@
       "reference_cost": 36391,
       "reference_kind": "known_optimum",
       "source_name": "CVRPLIB (Uchoa et al. 2017 Set X)",
-      "source_revision": "cvrplib-set-x-live-2026-10-01"
+      "source_revision": "cvrplib-set-x-live-2026-12-15"
     },
     {
       "benchmark_name": "cvrp",
@@ -87076,7 +87408,7 @@
       "reference_cost": 55233,
       "reference_kind": "best_known_upper_bound",
       "source_name": "CVRPLIB (Uchoa et al. 2017 Set X)",
-      "source_revision": "cvrplib-set-x-live-2026-10-01"
+      "source_revision": "cvrplib-set-x-live-2026-12-15"
     },
     {
       "benchmark_name": "cvrp",
@@ -87085,7 +87417,7 @@
       "reference_cost": 24139,
       "reference_kind": "best_known_upper_bound",
       "source_name": "CVRPLIB (Uchoa et al. 2017 Set X)",
-      "source_revision": "cvrplib-set-x-live-2026-10-01"
+      "source_revision": "cvrplib-set-x-live-2026-12-15"
     },
     {
       "benchmark_name": "cvrp",
@@ -87094,7 +87426,7 @@
       "reference_cost": 221824,
       "reference_kind": "known_optimum",
       "source_name": "CVRPLIB (Uchoa et al. 2017 Set X)",
-      "source_revision": "cvrplib-set-x-live-2026-10-01"
+      "source_revision": "cvrplib-set-x-live-2026-12-15"
     },
     {
       "benchmark_name": "cvrp",
@@ -87103,7 +87435,7 @@
       "reference_cost": 89449,
       "reference_kind": "best_known_upper_bound",
       "source_name": "CVRPLIB (Uchoa et al. 2017 Set X)",
-      "source_revision": "cvrplib-set-x-live-2026-10-01"
+      "source_revision": "cvrplib-set-x-live-2026-12-15"
     },
     {
       "benchmark_name": "cvrp",
@@ -87112,7 +87444,7 @@
       "reference_cost": 66483,
       "reference_kind": "best_known_upper_bound",
       "source_name": "CVRPLIB (Uchoa et al. 2017 Set X)",
-      "source_revision": "cvrplib-set-x-live-2026-10-01"
+      "source_revision": "cvrplib-set-x-live-2026-12-15"
     },
     {
       "benchmark_name": "cvrp",
@@ -87121,7 +87453,7 @@
       "reference_cost": 69226,
       "reference_kind": "best_known_upper_bound",
       "source_name": "CVRPLIB (Uchoa et al. 2017 Set X)",
-      "source_revision": "cvrplib-set-x-live-2026-10-01"
+      "source_revision": "cvrplib-set-x-live-2026-12-15"
     },
     {
       "benchmark_name": "cvrp",
@@ -87130,7 +87462,7 @@
       "reference_cost": 24201,
       "reference_kind": "best_known_upper_bound",
       "source_name": "CVRPLIB (Uchoa et al. 2017 Set X)",
-      "source_revision": "cvrplib-set-x-live-2026-10-01"
+      "source_revision": "cvrplib-set-x-live-2026-12-15"
     },
     {
       "benchmark_name": "cvrp",
@@ -87139,16 +87471,16 @@
       "reference_cost": 154593,
       "reference_kind": "known_optimum",
       "source_name": "CVRPLIB (Uchoa et al. 2017 Set X)",
-      "source_revision": "cvrplib-set-x-live-2026-10-01"
+      "source_revision": "cvrplib-set-x-live-2026-12-15"
     },
     {
       "benchmark_name": "cvrp",
       "dataset": "CVRPLIB-X",
       "instance": "X-n536-k96",
-      "reference_cost": 94840,
+      "reference_cost": 94832,
       "reference_kind": "best_known_upper_bound",
       "source_name": "CVRPLIB (Uchoa et al. 2017 Set X)",
-      "source_revision": "cvrplib-set-x-live-2026-10-01"
+      "source_revision": "cvrplib-set-x-live-2026-12-15"
     },
     {
       "benchmark_name": "cvrp",
@@ -87157,7 +87489,7 @@
       "reference_cost": 86700,
       "reference_kind": "known_optimum",
       "source_name": "CVRPLIB (Uchoa et al. 2017 Set X)",
-      "source_revision": "cvrplib-set-x-live-2026-10-01"
+      "source_revision": "cvrplib-set-x-live-2026-12-15"
     },
     {
       "benchmark_name": "cvrp",
@@ -87166,7 +87498,7 @@
       "reference_cost": 42717,
       "reference_kind": "best_known_upper_bound",
       "source_name": "CVRPLIB (Uchoa et al. 2017 Set X)",
-      "source_revision": "cvrplib-set-x-live-2026-10-01"
+      "source_revision": "cvrplib-set-x-live-2026-12-15"
     },
     {
       "benchmark_name": "cvrp",
@@ -87175,7 +87507,7 @@
       "reference_cost": 50673,
       "reference_kind": "best_known_upper_bound",
       "source_name": "CVRPLIB (Uchoa et al. 2017 Set X)",
-      "source_revision": "cvrplib-set-x-live-2026-10-01"
+      "source_revision": "cvrplib-set-x-live-2026-12-15"
     },
     {
       "benchmark_name": "cvrp",
@@ -87184,7 +87516,7 @@
       "reference_cost": 190316,
       "reference_kind": "best_known_upper_bound",
       "source_name": "CVRPLIB (Uchoa et al. 2017 Set X)",
-      "source_revision": "cvrplib-set-x-live-2026-10-01"
+      "source_revision": "cvrplib-set-x-live-2026-12-15"
     },
     {
       "benchmark_name": "cvrp",
@@ -87193,7 +87525,7 @@
       "reference_cost": 108451,
       "reference_kind": "best_known_upper_bound",
       "source_name": "CVRPLIB (Uchoa et al. 2017 Set X)",
-      "source_revision": "cvrplib-set-x-live-2026-10-01"
+      "source_revision": "cvrplib-set-x-live-2026-12-15"
     },
     {
       "benchmark_name": "cvrp",
@@ -87202,7 +87534,7 @@
       "reference_cost": 59535,
       "reference_kind": "best_known_upper_bound",
       "source_name": "CVRPLIB (Uchoa et al. 2017 Set X)",
-      "source_revision": "cvrplib-set-x-live-2026-10-01"
+      "source_revision": "cvrplib-set-x-live-2026-12-15"
     },
     {
       "benchmark_name": "cvrp",
@@ -87211,7 +87543,7 @@
       "reference_cost": 62164,
       "reference_kind": "best_known_upper_bound",
       "source_name": "CVRPLIB (Uchoa et al. 2017 Set X)",
-      "source_revision": "cvrplib-set-x-live-2026-10-01"
+      "source_revision": "cvrplib-set-x-live-2026-12-15"
     },
     {
       "benchmark_name": "cvrp",
@@ -87220,7 +87552,7 @@
       "reference_cost": 63682,
       "reference_kind": "best_known_upper_bound",
       "source_name": "CVRPLIB (Uchoa et al. 2017 Set X)",
-      "source_revision": "cvrplib-set-x-live-2026-10-01"
+      "source_revision": "cvrplib-set-x-live-2026-12-15"
     },
     {
       "benchmark_name": "cvrp",
@@ -87229,7 +87561,7 @@
       "reference_cost": 106780,
       "reference_kind": "known_optimum",
       "source_name": "CVRPLIB (Uchoa et al. 2017 Set X)",
-      "source_revision": "cvrplib-set-x-live-2026-10-01"
+      "source_revision": "cvrplib-set-x-live-2026-12-15"
     },
     {
       "benchmark_name": "cvrp",
@@ -87238,7 +87570,7 @@
       "reference_cost": 146332,
       "reference_kind": "known_optimum",
       "source_name": "CVRPLIB (Uchoa et al. 2017 Set X)",
-      "source_revision": "cvrplib-set-x-live-2026-10-01"
+      "source_revision": "cvrplib-set-x-live-2026-12-15"
     },
     {
       "benchmark_name": "cvrp",
@@ -87247,16 +87579,16 @@
       "reference_cost": 68205,
       "reference_kind": "best_known_upper_bound",
       "source_name": "CVRPLIB (Uchoa et al. 2017 Set X)",
-      "source_revision": "cvrplib-set-x-live-2026-10-01"
+      "source_revision": "cvrplib-set-x-live-2026-12-15"
     },
     {
       "benchmark_name": "cvrp",
       "dataset": "CVRPLIB-X",
       "instance": "X-n701-k44",
-      "reference_cost": 81923,
+      "reference_cost": 81899,
       "reference_kind": "best_known_upper_bound",
       "source_name": "CVRPLIB (Uchoa et al. 2017 Set X)",
-      "source_revision": "cvrplib-set-x-live-2026-10-01"
+      "source_revision": "cvrplib-set-x-live-2026-12-15"
     },
     {
       "benchmark_name": "cvrp",
@@ -87265,43 +87597,43 @@
       "reference_cost": 43350,
       "reference_kind": "best_known_upper_bound",
       "source_name": "CVRPLIB (Uchoa et al. 2017 Set X)",
-      "source_revision": "cvrplib-set-x-live-2026-10-01"
+      "source_revision": "cvrplib-set-x-live-2026-12-15"
     },
     {
       "benchmark_name": "cvrp",
       "dataset": "CVRPLIB-X",
       "instance": "X-n733-k159",
-      "reference_cost": 136187,
+      "reference_cost": 136186,
       "reference_kind": "best_known_upper_bound",
       "source_name": "CVRPLIB (Uchoa et al. 2017 Set X)",
-      "source_revision": "cvrplib-set-x-live-2026-10-01"
+      "source_revision": "cvrplib-set-x-live-2026-12-15"
     },
     {
       "benchmark_name": "cvrp",
       "dataset": "CVRPLIB-X",
       "instance": "X-n749-k98",
-      "reference_cost": 77269,
+      "reference_cost": 77237,
       "reference_kind": "best_known_upper_bound",
       "source_name": "CVRPLIB (Uchoa et al. 2017 Set X)",
-      "source_revision": "cvrplib-set-x-live-2026-10-01"
+      "source_revision": "cvrplib-set-x-live-2026-12-15"
     },
     {
       "benchmark_name": "cvrp",
       "dataset": "CVRPLIB-X",
       "instance": "X-n766-k71",
-      "reference_cost": 114417,
+      "reference_cost": 114410,
       "reference_kind": "best_known_upper_bound",
       "source_name": "CVRPLIB (Uchoa et al. 2017 Set X)",
-      "source_revision": "cvrplib-set-x-live-2026-10-01"
+      "source_revision": "cvrplib-set-x-live-2026-12-15"
     },
     {
       "benchmark_name": "cvrp",
       "dataset": "CVRPLIB-X",
       "instance": "X-n783-k48",
-      "reference_cost": 72386,
+      "reference_cost": 72383,
       "reference_kind": "best_known_upper_bound",
       "source_name": "CVRPLIB (Uchoa et al. 2017 Set X)",
-      "source_revision": "cvrplib-set-x-live-2026-10-01"
+      "source_revision": "cvrplib-set-x-live-2026-12-15"
     },
     {
       "benchmark_name": "cvrp",
@@ -87310,25 +87642,25 @@
       "reference_cost": 73305,
       "reference_kind": "best_known_upper_bound",
       "source_name": "CVRPLIB (Uchoa et al. 2017 Set X)",
-      "source_revision": "cvrplib-set-x-live-2026-10-01"
+      "source_revision": "cvrplib-set-x-live-2026-12-15"
     },
     {
       "benchmark_name": "cvrp",
       "dataset": "CVRPLIB-X",
       "instance": "X-n819-k171",
-      "reference_cost": 158121,
+      "reference_cost": 158118,
       "reference_kind": "best_known_upper_bound",
       "source_name": "CVRPLIB (Uchoa et al. 2017 Set X)",
-      "source_revision": "cvrplib-set-x-live-2026-10-01"
+      "source_revision": "cvrplib-set-x-live-2026-12-15"
     },
     {
       "benchmark_name": "cvrp",
       "dataset": "CVRPLIB-X",
       "instance": "X-n837-k142",
-      "reference_cost": 193737,
+      "reference_cost": 193721,
       "reference_kind": "best_known_upper_bound",
       "source_name": "CVRPLIB (Uchoa et al. 2017 Set X)",
-      "source_revision": "cvrplib-set-x-live-2026-10-01"
+      "source_revision": "cvrplib-set-x-live-2026-12-15"
     },
     {
       "benchmark_name": "cvrp",
@@ -87337,7 +87669,7 @@
       "reference_cost": 88965,
       "reference_kind": "known_optimum",
       "source_name": "CVRPLIB (Uchoa et al. 2017 Set X)",
-      "source_revision": "cvrplib-set-x-live-2026-10-01"
+      "source_revision": "cvrplib-set-x-live-2026-12-15"
     },
     {
       "benchmark_name": "cvrp",
@@ -87346,25 +87678,25 @@
       "reference_cost": 99299,
       "reference_kind": "best_known_upper_bound",
       "source_name": "CVRPLIB (Uchoa et al. 2017 Set X)",
-      "source_revision": "cvrplib-set-x-live-2026-10-01"
+      "source_revision": "cvrplib-set-x-live-2026-12-15"
     },
     {
       "benchmark_name": "cvrp",
       "dataset": "CVRPLIB-X",
       "instance": "X-n895-k37",
-      "reference_cost": 53860,
+      "reference_cost": 53829,
       "reference_kind": "best_known_upper_bound",
       "source_name": "CVRPLIB (Uchoa et al. 2017 Set X)",
-      "source_revision": "cvrplib-set-x-live-2026-10-01"
+      "source_revision": "cvrplib-set-x-live-2026-12-15"
     },
     {
       "benchmark_name": "cvrp",
       "dataset": "CVRPLIB-X",
       "instance": "X-n916-k207",
-      "reference_cost": 329179,
+      "reference_cost": 329170,
       "reference_kind": "best_known_upper_bound",
       "source_name": "CVRPLIB (Uchoa et al. 2017 Set X)",
-      "source_revision": "cvrplib-set-x-live-2026-10-01"
+      "source_revision": "cvrplib-set-x-live-2026-12-15"
     },
     {
       "benchmark_name": "cvrp",
@@ -87373,25 +87705,25 @@
       "reference_cost": 132715,
       "reference_kind": "best_known_upper_bound",
       "source_name": "CVRPLIB (Uchoa et al. 2017 Set X)",
-      "source_revision": "cvrplib-set-x-live-2026-10-01"
+      "source_revision": "cvrplib-set-x-live-2026-12-15"
     },
     {
       "benchmark_name": "cvrp",
       "dataset": "CVRPLIB-X",
       "instance": "X-n957-k87",
-      "reference_cost": 85465,
+      "reference_cost": 85460,
       "reference_kind": "best_known_upper_bound",
       "source_name": "CVRPLIB (Uchoa et al. 2017 Set X)",
-      "source_revision": "cvrplib-set-x-live-2026-10-01"
+      "source_revision": "cvrplib-set-x-live-2026-12-15"
     },
     {
       "benchmark_name": "cvrp",
       "dataset": "CVRPLIB-X",
       "instance": "X-n979-k58",
-      "reference_cost": 118940,
+      "reference_cost": 118918,
       "reference_kind": "best_known_upper_bound",
       "source_name": "CVRPLIB (Uchoa et al. 2017 Set X)",
-      "source_revision": "cvrplib-set-x-live-2026-10-01"
+      "source_revision": "cvrplib-set-x-live-2026-12-15"
     },
     {
       "benchmark_name": "employee-scheduling",

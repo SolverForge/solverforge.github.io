@@ -242,6 +242,35 @@ class BenchmarkSnapshotTest
     end
   end
 
+  def test_published_gaps_use_the_downloaded_catalog
+    costs = @snapshot.fetch("references").to_h do |entry|
+      [entry.values_at("benchmark_name", "dataset", "instance"), entry.fetch("reference_cost")]
+    end
+    @snapshot.fetch("results").each do |row|
+      next unless row.fetch("reference_cost")
+
+      cost = costs.fetch(row.values_at("benchmark_name", "dataset", "instance"))
+      assert_equal(cost, row.fetch("reference_cost"))
+      equivalent(row.fetch("cost").fdiv(cost), row.fetch("quality_ratio")) if row.fetch("quality_ratio")
+    end
+  end
+
+  def test_catalog_refresh_preserves_original_grade_and_missing_ratios
+    row = copy(@snapshot.fetch("results").find { |r| r["quality_ratio"] && !r.key?("recorded_reference_cost") && r["reference_cost"] > 2 })
+    entry = row.slice("benchmark_name", "dataset", "instance", "reference_cost")
+    original = row.dup
+    missing = row.merge("quality_ratio" => nil)
+    data = { "references" => [entry], "results" => [row, missing] }
+    2.times do
+      entry["reference_cost"] -= 1
+      BenchmarkImport.apply_catalog!(data)
+      assert_equal(original["reference_cost"], row["recorded_reference_cost"])
+      assert_equal(original["quality_ratio"], row["recorded_quality_ratio"])
+      assert_equal(original["cost"].fdiv(entry["reference_cost"]), row["quality_ratio"])
+      assert_equal(nil, missing["quality_ratio"])
+    end
+  end
+
   def test_versions_are_present
     @snapshot.fetch("results").each do |row|
       assert(!row.fetch("solver_version").to_s.empty?)

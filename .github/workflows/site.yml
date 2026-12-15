@@ -51,7 +51,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: SolverForge/solverforge-bench
-          ref: 712a30205590f8aad81ce42bf360a281cd152f0f
+          ref: 8dac3179e05e294f03150e0abb9703613e930e01
           path: .ci/solverforge-bench
 
       - name: Install Rust 1.95

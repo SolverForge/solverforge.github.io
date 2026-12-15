@@ -158,6 +158,13 @@ version. Missing full runs are shown as unavailable, not replaced by smaller
 runs. Publication timestamps and versions describe the recorded runs, not current
 package releases. Normal builds and CI need no warehouse connection.
 
+For a catalog-only refresh, keep the selected runs and results intact. Replace
+`references` in a working copy of the download with the reviewed catalog rows,
+then run `ruby scripts/import-benchmarks.rb --snapshot PATH` on that copy.
+The importer recalculates existing ratios against the updated bounds and keeps
+the original values in `recorded_reference_cost` and `recorded_quality_ratio`.
+Missing ratios stay missing. Verify the run IDs and measured fields before publishing.
+
 Normal builds and CI use the site's existing Ruby toolchain; the benchmark
 importer and verifier require no extra gems. To recompute only the summary from
 committed evidence without contacting PostgreSQL:
