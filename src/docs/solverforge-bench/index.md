@@ -314,10 +314,10 @@ Read tested gates in ascending order: 1s, 10s, 60s. The first feasible gate coun
 each instance at the earliest tested budget that returned a valid solution.
 Within each gate, feasibility ranks first, then feasibility coverage at earlier
 gates in ascending order, then solution quality (reference gap,
-or validated mean cost without references). Runtime is diagnostic, never a
-ranking criterion. Separate budget runs are not a continuous search trajectory,
-and first-incumbent timestamps were not recorded. Late returns remain visible
-and are flagged; requested budgets are not strict deadline guarantees.
+or validated mean cost without references). Elapsed time decides eligibility. Among
+eligible plans it does not break ties. Separate budget runs are independent;
+first-incumbent timestamps were not recorded. Late results remain visible
+as forfeits and contribute no score or feasible coverage.
 
 Regenerate a catalog from its source, or check that a committed one still
 matches the source it claims:

@@ -1,5 +1,5 @@
 <section class="benchmark-charts" aria-label="<%= @problem.fetch('title') %> summary charts">
-  <p class="benchmark-charts__ranking">Earliest feasible gate first; compare feasibility and quality within each gate. Runtime does not rank solutions.</p>
+  <p class="benchmark-charts__ranking">Only on-time results count. Compare feasible coverage at this gate, then earlier gates, then quality.</p>
   <div class="benchmark-charts__legend">
     <% budgets.each do |budget| %>
       <span class="benchmark-charts__legend-item">
@@ -62,7 +62,7 @@
         <h3>First feasible gate</h3>
         <p>Instances first observed feasible at this tested budget, out of <%= total_instances %>.
           Each instance counts once: earlier is better. Independent budget runs, not
-          first-solution timestamps; late returns are retained. Never feasible:
+          first-solution timestamps; late results forfeit. Never feasible within the cutoff:
           <% solvers(budgets.first).each_with_index do |solver, index| %><%= '; ' if index > 0 %><%= solver %> <%= @problem.fetch('first_feasible_gates').fetch(solver).fetch('never') %><% end %>.
         </p>
       </figcaption>
