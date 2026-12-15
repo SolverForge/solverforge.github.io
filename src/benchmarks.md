@@ -12,7 +12,8 @@ Quick and partial runs are excluded; these are not measurements of newer release
 instances reach a valid solution at the earliest tested gate. Then compare quality
 at that same gate; later gates show improvement. A short process runtime is not a win.
 
-Each gate ranks **feasibility → earlier-gate feasibility → solution quality**,
+Only results received within the budget plus **0.05 seconds** count.
+Late results and watchdog kills forfeit. Each gate ranks **feasibility → earlier-gate feasibility → solution quality**,
 never process duration. Among solvers with equal current coverage, more valid
 solutions at 1s wins first, then at 10s where applicable; quality breaks the
 remaining tie.
@@ -35,6 +36,10 @@ score, fewer hard-constraint violations first, then lower soft cost.
     <%= problem.fetch('result_count') %> recorded results ·
     Completed <time datetime="<%= problem.fetch('completed_at') %>"><%= problem.fetch('completed_at')[0, 10] %></time>
   </p>
+  <% if problem.fetch('legacy_timing') %>
+    <p><strong>Legacy timing.</strong> These runs measured whole process duration and retained late plans.
+    The tables apply the cutoff retrospectively to those durations. They are not cold-start reruns.</p>
+  <% end %>
   <p class="benchmark-solvers">
     Solvers:
     <% problem.fetch('solvers').each_with_index do |solver, index| %><%= ', ' if index > 0 %><% entry = site.data.benchmark_solvers.fetch(solver) %><a href="<%= entry.fetch('url') %>" data-solver="<%= solver %>"><%= entry.fetch('name') %></a> (<code><%= solver %></code>)<% end %>
@@ -74,9 +79,11 @@ score, fewer hard-constraint violations first, then lower soft cost.
   <%= render Benchmark::Charts.new(problem: problem) %>
   <% problem.fetch('time_limits_seconds').sort.each_with_index do |budget, index| %>
     <% if index > 0 %><details><summary><%= budget %>-second budget</summary><% else %><h3><%= budget %>-second budget</h3><% end %>
+    <p>Cutoff: <%= format('%.2f', budget + 0.05) %> s.
+    <% unless problem.fetch('summaries').any? { |row| row['budget'] == budget && row['feasible'].positive? } %>No eligible winner.<% end %></p>
     <div class="benchmark-table" data-budget="<%= budget %>" role="region" aria-label="<%= problem.fetch('title') %>, <%= budget %>-second results" tabindex="0">
       <table>
-        <thead><tr><th scope="col">Solver / tested version</th><th scope="col">Feasible</th><th scope="col">Mean gap</th><th scope="col">Mean cost</th><th scope="col">Runtime (feasible)</th><th scope="col">Mean runtime</th><th scope="col">Over budget</th></tr></thead>
+        <thead><tr><th scope="col">Solver / tested version</th><th scope="col">Feasible</th><th scope="col">Mean gap</th><th scope="col">Mean cost</th><th scope="col">Runtime (feasible)</th><th scope="col">Mean runtime</th><th scope="col">Forfeits</th><th scope="col">Over nominal</th><th scope="col">Tolerance flags</th></tr></thead>
         <tbody>
           <% solver_rank = problem.fetch('solver_orders').fetch(budget.to_s).each_with_index.to_h %>
           <% problem.fetch('summaries').select { |row| row.fetch('budget') == budget }.sort_by { |row| solver_rank.fetch(row.fetch('solver'), 999) }.each do |row| %>
@@ -87,6 +94,8 @@ score, fewer hard-constraint violations first, then lower soft cost.
               <td><%= row['mean_cost'].nil? ? '—' : format('%.2f', row.fetch('mean_cost')) %> <small>(<%= row.fetch('cost_samples') %> samples)</small></td>
               <td><%= row['mean_feasible_seconds'].nil? ? '—' : format('%.2f s', row.fetch('mean_feasible_seconds')) %></td>
               <td><%= row['mean_seconds'].nil? ? '—' : format('%.2f s', row.fetch('mean_seconds')) %></td>
+              <td><%= row.fetch('forfeits') %></td>
+              <td><%= row.fetch('overshoots') %></td>
               <td><%= row.fetch('over_budget') %> / <%= row.fetch('total') %></td>
             </tr>
           <% end %>
@@ -118,9 +127,9 @@ search. First feasible gate means the earliest tested budget that returned a
 hard-feasible result for that instance; it is not the instant feasibility was
 discovered. No first-incumbent timestamps were recorded.
 
-Runtime is measured wall-clock duration, shown only as a diagnostic. “Over budget”
-counts results flagged by the harness's wall-time tolerance; late returned
-solutions are retained, so these gates are not strict deadline guarantees.
+Mean runtime includes every measured attempt. Over nominal counts any positive
+overshoot. Tolerance flags show the separate harness diagnostic (historically
+1.1× the nominal budget). Neither diagnostic determines eligibility.
 The tables start at 1s; expand the later gates to inspect improvement.
 
 [Download the recorded results and run metadata (JSON)](<%= relative_url '/benchmarks/results.json' %>) ·

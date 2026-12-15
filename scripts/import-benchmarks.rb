@@ -38,6 +38,9 @@ module BenchmarkImport
             f.solver, f.solver_version, f.time_limit_seconds, f.hard_feasible,
             f.cost, f.reference_cost, f.quality_ratio, f.actual_time_seconds,
             f.wall_time_over_limit, f.watchdog_killed,
+            f.native_fields ->> 'budget_policy' AS budget_policy,
+            (f.native_fields ->> 'budget_cutoff_seconds')::double precision AS budget_cutoff_seconds,
+            f.native_fields ->> 'termination_status' AS termination_status,
             (NULLIF(f.run_error, '') IS NOT NULL OR NULLIF(f.validation_error, '') IS NOT NULL) AS error
           FROM publishable_benchmark_result_facts f JOIN selected s ON s.id = f.run_id
         ) public_result),
@@ -97,6 +100,16 @@ module BenchmarkImport
 
   # Score is hard-first: fewer hard-constraint violations wins, and soft cost
   # decides only between equal hard scores. A row without a score ranks last.
+  def forfeit?(row)
+    cutoff = row.fetch("time_limit_seconds") + 0.05
+    if row["budget_policy"] && (row["budget_policy"] != "wall-receipt-v1" || row["budget_cutoff_seconds"] != cutoff)
+      raise ArgumentError, "Unknown or inconsistent benchmark deadline"
+    end
+    elapsed = row.fetch("actual_time_seconds")
+    row["watchdog_killed"] || row["termination_status"] == "budget_exceeded" ||
+      !elapsed.is_a?(Numeric) || !elapsed.between?(0, cutoff)
+  end
+
   def score_key(row)
     [row["hard_violations"] || Float::INFINITY, row["soft_cost"] || Float::INFINITY, row.fetch("solver")]
   end
@@ -116,15 +129,19 @@ module BenchmarkImport
       entries = group.map do |row|
         outcome = outcomes.find { |candidate| key.call(candidate) == key.call(row) }
         native = outcome.fetch("native")
-        match = SCORE.match(outcome["score"].to_s)
+        late = forfeit?(row) || native["termination_status"] == "budget_exceeded"
+        score = late ? nil : outcome["score"]
+        match = SCORE.match(score.to_s)
         entry = {
           "solver" => row.fetch("solver"), "version" => row.fetch("solver_version"),
-          "score" => outcome["score"], "feasible" => row.fetch("hard_feasible") == true,
+          "score" => score, "forfeit" => late, "feasible" => !late && row.fetch("hard_feasible") == true,
           "hard_violations" => match && -Integer(match[1]), "soft_cost" => match && -Integer(match[2]),
           "seconds" => row.fetch("actual_time_seconds")
         }
         # A returned roster has every shift assigned: the wrappers reject any
         # roster with an unassigned shift and record the count instead.
+        next entry if late
+
         if native["termination_status"] == "solution_returned" && native.key?("shifts")
           entry["assigned"] = native.fetch("shifts")
         elsif native.key?("unassigned_shifts")
@@ -191,7 +208,8 @@ module BenchmarkImport
       end
       groups = rows.group_by { |row| [row.fetch("time_limit_seconds"), row.fetch("solver"), row.fetch("solver_version")] }
       summaries = groups.sort.map do |(budget, solver, version), group|
-        feasible = group.select { |row| row.fetch("hard_feasible") == true }
+        eligible = group.reject { |row| forfeit?(row) }
+        feasible = eligible.select { |row| row.fetch("hard_feasible") == true }
         ratios = feasible.map { |row| row.fetch("quality_ratio") }.compact
         costs = feasible.map { |row| row.fetch("cost") }.compact
         times = group.map { |row| row.fetch("actual_time_seconds") }.compact
@@ -206,6 +224,8 @@ module BenchmarkImport
           "mean_seconds" => times.empty? ? nil : times.sum / times.length.to_f,
           "mean_feasible_seconds" => feasible_times.empty? ? nil : feasible_times.sum / feasible_times.length.to_f,
           "errors" => group.count { |row| row.fetch("error") == true },
+          "forfeits" => group.length - eligible.length,
+          "overshoots" => group.count { |row| row["actual_time_seconds"] && row["actual_time_seconds"] > budget },
           "over_budget" => group.count { |row| row.fetch("wall_time_over_limit") == true }
         }
       end
@@ -219,7 +239,7 @@ module BenchmarkImport
       first_feasible_gates = run.fetch("solvers").to_h do |solver|
         earliest = {}
         rows.each do |row|
-          next unless row.fetch("solver") == solver && row.fetch("hard_feasible") == true
+          next unless row.fetch("solver") == solver && row.fetch("hard_feasible") == true && !forfeit?(row)
 
           instance = row.fetch("instance")
           earliest[instance] = [earliest.fetch(instance, Float::INFINITY), row.fetch("time_limit_seconds")].min
@@ -234,6 +254,7 @@ module BenchmarkImport
         "instances" => run_instances.length,
         "datasets" => rows.map { |row| row.fetch("dataset") }.uniq.sort,
         "dataset_sets" => rows.map { |row| row.fetch("dataset_set") }.uniq.sort,
+        "legacy_timing" => rows.any? { |row| !row["budget_policy"] },
         "summaries" => summaries,
         "solvers" => rank_solvers(summaries, run.fetch("solvers")),
         "solver_orders" => run.fetch("time_limits_seconds").to_h { |budget| [budget.to_s, rank_solvers(summaries, run.fetch("solvers"), budget)] },

@@ -112,6 +112,47 @@ class BenchmarkSnapshotTest
   # Recomputed from the raw score strings, not through the importer's parser.
   # A solver that returned no plan has no score and ranks after every scored
   # solver; a feasible plan's score is its validator cost.
+  def timely?(row)
+    seconds = row.fetch("actual_time_seconds")
+    seconds && seconds >= 0 && seconds <= row.fetch("time_limit_seconds") + 0.05 &&
+      !row["watchdog_killed"] && row["termination_status"] != "budget_exceeded"
+  end
+
+  def test_late_plan_has_no_quality_or_early_gate_credit
+    snapshot = copy(@snapshot)
+    run = snapshot.fetch("runs").find { |item| item["benchmark_name"] == "cvrp" }
+    rows = snapshot.fetch("results").select { |row| row["run_id"] == run["id"] }
+    rows.each { |row| row.merge!("actual_time_seconds" => row.fetch("time_limit_seconds") + 0.06,
+      "hard_feasible" => true, "cost" => 1, "quality_ratio" => 1, "wall_time_over_limit" => false, "watchdog_killed" => false) }
+    control = rows.find { |row| row["time_limit_seconds"] == 1 }
+    control.merge!("actual_time_seconds" => 1.05, "cost" => 200, "quality_ratio" => 2)
+    problem = BenchmarkImport.summarize(snapshot).fetch("problems").find { |item| item["id"] == run["id"] }
+    assert_equal(control["solver"], problem.dig("solver_orders", "1").first)
+    assert_equal(1, problem.fetch("summaries").sum { |row| row.fetch("feasible") })
+    assert_equal(1, problem.fetch("first_feasible_gates").values.sum { |gates| gates.fetch("counts").values.sum })
+    assert_equal([200], problem.fetch("summaries").filter_map { |row| row["mean_cost"] })
+    assert_equal(rows.length - 1, problem.fetch("summaries").sum { |row| row.fetch("forfeits") })
+  end
+
+  def test_scale_forfeits_remove_scores_and_assignment_counts
+    snapshot = copy(@snapshot)
+    results = snapshot.fetch("results").select { |row| row["benchmark_name"] == "hospital-scale" }
+    results.each { |row| row["actual_time_seconds"] = 373.9188860459981 }
+    summarize = lambda do
+      problem = BenchmarkImport.summarize(snapshot).fetch("problems").find { |item| item["benchmark_name"] == "hospital-scale" }
+      problem.dig("scale", "instances").first.fetch("rows")
+    end
+    assert_equal(true, summarize.call.all? { |row| row["forfeit"] && !row["assigned"] && !row["score"] })
+    control = results.last
+    control.merge!("actual_time_seconds" => 300.05, "watchdog_killed" => false, "termination_status" => "solution_returned")
+    snapshot.fetch("scale_outcomes").select { |row| row["run_id"] == control["run_id"] }.each do |row|
+      row["score"] = row["solver"] == control["solver"] ? "0hard/-200soft" : "0hard/-1soft"
+      row["native"]["termination_status"] = "solution_returned"
+    end
+    assert_equal(control["solver"], summarize.call.first.fetch("solver"))
+    assert_equal([200], summarize.call.filter_map { |row| row["soft_cost"] })
+  end
+
   def test_large_scale_problems_rank_by_score
     scale = @summary.fetch("problems").select { |problem| problem.key?("scale") }
     huge = @snapshot.fetch("runs").select { |run| run["benchmark_category"] == "huge_scale" }
@@ -120,6 +161,16 @@ class BenchmarkSnapshotTest
       outcomes = @snapshot.fetch("scale_outcomes").select { |row| row.fetch("run_id") == problem.fetch("id") }
       assert_equal(problem.fetch("result_count"), outcomes.length)
       parse = ->(score) { score && score.split("/").map { |part| -part.to_i } }
+      outcomes = outcomes.map do |outcome|
+        result = @snapshot.fetch("results").find do |row|
+          %w[run_id instance solver time_limit_seconds].all? { |key| row.fetch(key) == outcome.fetch(key) }
+        end
+        if timely?(result) && outcome.dig("native", "termination_status") != "budget_exceeded"
+          outcome
+        else
+          outcome.merge("native" => {}, "score" => nil, "forfeit" => true)
+        end
+      end
       totals = outcomes.group_by { |row| row.fetch("solver") }.transform_values do |rows|
         parts = rows.map { |row| parse.call(row["score"]) }
         parts.all? ? [parts.sum(&:first), parts.sum(&:last)] : [Float::INFINITY, Float::INFINITY]
@@ -129,7 +180,7 @@ class BenchmarkSnapshotTest
         result = @snapshot.fetch("results").find do |row|
           row.fetch("run_id") == outcome.fetch("run_id") && row.fetch("instance") == outcome.fetch("instance") && row.fetch("solver") == outcome.fetch("solver")
         end
-        next unless result.fetch("hard_feasible") == true
+        next unless result.fetch("hard_feasible") == true && !outcome["forfeit"]
 
         assert_equal([0, result.fetch("cost").to_i], parse.call(outcome.fetch("score")))
       end
@@ -161,9 +212,9 @@ class BenchmarkSnapshotTest
     assert_raises(ArgumentError) { BenchmarkImport.summarize(changed) }
   end
 
-  def test_process_duration_does_not_change_rank
+  def test_duration_within_the_same_eligibility_class_does_not_change_rank
     changed = copy(@snapshot)
-    changed.fetch("results").each { |row| row["actual_time_seconds"] = row["solver"] == "vroom" ? 0.001 : 999 }
+    changed.fetch("results").each { |row| row["actual_time_seconds"] = timely?(row) ? 0.001 : 999 }
     BenchmarkImport.summarize(changed).fetch("problems").zip(@summary.fetch("problems")).each do |updated, original|
       assert_equal(original.fetch("solver_orders"), updated.fetch("solver_orders"))
     end
@@ -175,7 +226,7 @@ class BenchmarkSnapshotTest
       problem.fetch("solvers").each do |solver|
         earliest = {}
         raw.each do |row|
-          next unless row["solver"] == solver && row["hard_feasible"] == true
+          next unless row["solver"] == solver && row["hard_feasible"] == true && timely?(row)
           instance = row.fetch("instance")
           earliest[instance] = [earliest.fetch(instance, Float::INFINITY), row.fetch("time_limit_seconds")].min
         end

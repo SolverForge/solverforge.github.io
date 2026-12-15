@@ -3,7 +3,8 @@
   <p class="benchmark-scale__instance">
     <code><%= instance.fetch('instance') %></code> · <%= shape_text(instance.fetch('shape')) %> · <%= instance.fetch('budget') %>-second budget
   </p>
-  <p class="benchmark-scale__ranking">Ranked by score: fewer hard-constraint violations first, then lower soft cost. Runtime does not rank solutions.</p>
+  <p class="benchmark-scale__ranking">Cutoff: <%= format('%.2f', instance.fetch('budget') + 0.05) %> s.
+    <% if instance.fetch('rows').any? { |row| row['score'] } %>Eligible scores rank by hard violations, then soft cost.<% else %>No eligible winner.<% end %></p>
 
   <div class="benchmark-scale__metrics">
     <% instance.fetch('metrics').each do |metric| %>
@@ -24,7 +25,7 @@
                 <% end %>
               </span>
               <span class="benchmark-scale__value"><%= value_text(metric, value) %></span>
-              <span class="benchmark-scale__context"><%= context_text(metric, instance.fetch('rows'), value) %></span>
+              <span class="benchmark-scale__context"><%= row['forfeit'] ? 'Forfeit' : context_text(metric, instance.fetch('rows'), value) %></span>
             </li>
           <% end %>
         </ol>
@@ -48,9 +49,9 @@
       <tbody>
         <% instance.fetch('rows').each_with_index do |row, index| %>
           <tr class="<%= solverforge?(row.fetch('solver')) ? 'benchmark-solverforge' : '' %>">
-            <td><%= index + 1 %></td>
+            <td><%= row['score'] ? index + 1 : '—' %></td>
             <th scope="row"><%= row.fetch('solver') %> <small><%= row.fetch('version') %></small></th>
-            <td><code><%= row['score'] || '—' %></code></td>
+            <td><code><%= row['forfeit'] ? 'Forfeit' : row['score'] || '—' %></code></td>
             <td><%= row['hard_violations'].nil? ? '—' : delimit(row['hard_violations']) %></td>
             <% if assigned?(instance) %><td><%= row['assigned'].nil? ? '—' : "#{delimit(row['assigned'])} / #{delimit(instance.fetch('shape').fetch('shifts'))}" %></td><% end %>
             <td><%= row['soft_cost'].nil? ? '—' : delimit(row['soft_cost']) %></td>

@@ -173,10 +173,11 @@ add `--dataset-set` and `--datasets`.
 
 ## Timing Contract
 
-The requested time limit is passed to the solver and measured with wall-clock
-timing around the solver call. The watchdog is separate: it exists to contain
-runaway invocations, not to discard every solution that returns slightly after
-the nominal budget.
+The parent starts a monotonic wall clock before launching a fresh interpreter.
+Startup, input construction, solver work and transfer count. The complete plan
+must reach the parent by the nominal budget plus 0.05 seconds, inclusive.
+The worker uses the remaining budget where possible. Process teardown after
+receipt and validation do not consume the budget.
 
 The harness records:
 
@@ -186,8 +187,9 @@ overshoot_ratio = overshoot_seconds / time_limit_seconds
 wall_time_over_limit = actual_time_seconds > time_limit_seconds * 1.1
 ```
 
-Only watchdog-killed invocations lose the returned solution, because the child
-process was forcibly terminated.
+Late plans forfeit before validation. Only the watchdog kills runaway
+processes. The 1.1× flag is diagnostic. Legacy snapshots measured the whole
+process; the results page labels retrospective filtering of those durations.
 
 ## TOML Configuration
 
@@ -346,7 +348,7 @@ Generated CSV rows use one global snake_case schema. Core columns include:
 run_id, benchmark_name, benchmark_category, dataset, dataset_set, instance,
 instance_size, solver, solver_version, time_limit_seconds,
 actual_time_seconds, overshoot_seconds, overshoot_ratio,
-wall_time_over_limit, watchdog_limit_seconds, watchdog_killed, run_error,
+budget_policy, budget_cutoff_seconds, wall_time_over_limit, watchdog_limit_seconds, watchdog_killed, run_error,
 solver_stdout_path, solver_stderr_path, hard_feasible, cost, reported_cost,
 fresh_cost, reference_cost, quality_ratio, validation_error,
 solution_artifact

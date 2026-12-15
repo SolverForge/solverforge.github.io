@@ -98,52 +98,22 @@ the final authority.
 
 ## Time Budgets Are Inputs, Not Kill Switches
 
-The requested time limit is passed to the solver and measured around the solver
-call. The benchmark records the actual wall-clock duration, computes overshoot,
-and preserves late returned solutions.
+The current harness starts a monotonic timer before launching a fresh worker.
+It counts startup, model preparation, search and output. A complete plan must
+reach the parent within the requested budget plus 50 ms for result transfer.
+A late plan forfeits. The row still records elapsed time, overshoot and the
+separate tolerance flag. Only the watchdog kills a runaway worker.
 
-That distinction is important. A solver that returns a valid solution slightly
-after a nominal budget still produced evidence. Throwing that solution away
-would hide useful behavior. Instead, the row records:
-
-- requested time limit
-- actual time
-- overshoot in seconds
-- overshoot ratio
-- whether the run exceeded the configured wall-time tolerance
-
-The watchdog is separate. It exists to contain runaway child processes. Only a
-watchdog kill loses the returned solution, because the process was forcibly
-terminated.
-
-This gives us a more honest picture than treating the nominal budget as a hard
-process kill. We can see both solution quality and time discipline.
+Earlier runs measured whole process duration and retained late plans. The
+results page labels those runs and applies the cutoff to recorded durations.
 
 ## Ranking Must Match the Problem
 
-Ranking rules are part of the benchmark, not an afterthought.
-
-Results are ranked in three steps, and each step only orders the solvers that
-cleared the one before it:
-
-1. **Feasibility.** Hard feasibility comes first. For employee scheduling, a
-   lower soft cost does not beat a schedule with invalid coverage, invalid shift
-   assignment, or a broken hard constraint. For routing, a short route that
-   violates capacity or drops required visits is not a better route.
-2. **Time to a viable solution.** Among solvers that deliver a usable answer,
-   the one that delivers sooner is the better tool. This is measured wall-clock
-   time over the invocations that returned a hard-feasible solution — not the
-   mean over every invocation, which mostly records how a failure ran to the
-   watchdog.
-3. **Solution quality.** Only then does the objective value separate them: the
-   validator cost for rostering, the recomputed route cost for routing, the
-   makespan for job-shop, and the gap to the official reference where one
-   exists.
-
-Once two results are hard-feasible, feasibility stops discriminating and the
-next step takes over. That is the point of the order: a fast bad answer does not
-beat a slow good one, and a good answer that arrives too late to be useful may
-still beat one that never arrived.
+Only timely results earn credit. At each ordinary budget we compare how many
+instances each solver solved feasibly, then coverage at earlier budgets, then
+solution quality. A faster return within the same budget earns no extra credit.
+For large synthetic instances, eligible scores rank by hard violations and
+then soft cost. If every solver forfeits, there is no winner.
 
 This is why SolverForge benchmark tables should not collapse every result into
 one universal "quality ratio" without context. Some categories need

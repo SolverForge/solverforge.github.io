@@ -997,11 +997,23 @@ async function checkUseCasePages(origin) {
 // Every expectation is recomputed from the raw evidence score strings, never
 // from the summary the page renders. A solver that returned no plan has no
 // score: it ranks last and its rows are empty slots, not bars.
+function onTime(row) {
+  return !row.watchdog_killed && row.termination_status !== "budget_exceeded" &&
+    Number.isFinite(row.actual_time_seconds) && row.actual_time_seconds >= 0 &&
+    row.actual_time_seconds <= row.time_limit_seconds + 0.05;
+}
+
 function checkScaleProblem(problem, section) {
   const failures = [];
   const fail = (issue, extra = {}) => failures.push({ path: "/benchmarks/", issue: `${problem.benchmark_name} ${issue}`, ...extra });
   const evidence = JSON.parse(readFileSync("src/benchmarks/results.json", "utf8"));
-  const outcomes = (evidence.scale_outcomes || []).filter((row) => row.run_id === problem.id);
+  const outcomes = (evidence.scale_outcomes || []).filter((row) => row.run_id === problem.id).map((outcome) => {
+    const result = evidence.results.find((row) => row.run_id === outcome.run_id && row.instance === outcome.instance &&
+      row.solver === outcome.solver && row.time_limit_seconds === outcome.time_limit_seconds);
+    if (!result) throw new Error("Missing timing evidence");
+    return onTime(result) && outcome.native.termination_status !== "budget_exceeded"
+      ? outcome : { ...outcome, score: null, native: {}, forfeit: true };
+  });
   const parse = (score) => (score ? score.split("/").map((part) => 0 - parseInt(part, 10)) : [Infinity, Infinity]);
   const number = (value) => value.toLocaleString("en-US");
   const instances = [...new Set(outcomes.map((row) => row.instance))].sort();
@@ -1066,7 +1078,7 @@ function checkScaleProblem(problem, section) {
     block.table.forEach((tr, index) => {
       const row = rows.find((candidate) => candidate.solver === tr.solver);
       const hardCell = Number.isFinite(row?.hard) ? number(row.hard) : "—";
-      if (!row || tr.cells[0] !== String(index + 1) || tr.cells[2] !== hardCell) {
+      if (!row || tr.cells[0] !== (Number.isFinite(row.hard) ? String(index + 1) : "—") || tr.cells[2] !== hardCell) {
         fail(`${instance} score table shows the wrong rank or hard violations for ${tr.solver}`, { found: tr.cells });
       }
     });
@@ -1257,7 +1269,9 @@ async function checkBenchmarksPage(origin) {
         "Mean cost",
         "Runtime (feasible)",
         "Mean runtime",
-        "Over budget",
+        "Forfeits",
+        "Over nominal",
+        "Tolerance flags",
       ];
       for (const table of problem.scale ? [] : section.tables) {
         if (table.headers.join("|") !== expectedHeaders.join("|")) {
@@ -1457,7 +1471,7 @@ async function checkBenchmarksPage(origin) {
       const evidence = JSON.parse(readFileSync("src/benchmarks/results.json", "utf8"));
       const earliest = new Map();
       for (const row of evidence.results) {
-        if (row.benchmark_name !== problem.benchmark_name || row.hard_feasible !== true) continue;
+        if (row.benchmark_name !== problem.benchmark_name || row.hard_feasible !== true || !onTime(row)) continue;
         const key = `${row.solver}|${row.instance}`;
         earliest.set(key, Math.min(earliest.get(key) ?? Infinity, row.time_limit_seconds));
       }
