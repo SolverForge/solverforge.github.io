@@ -6,6 +6,7 @@ require "json"
 require "open3"
 require "optparse"
 require "fileutils"
+require_relative "lib/benchmark_timing"
 
 module BenchmarkImport
   ROOT = File.expand_path("..", __dir__)
@@ -76,7 +77,7 @@ module BenchmarkImport
   SCALE_METRICS = {
     "hospital-scale" => [
       { "id" => "assigned", "title" => "Shifts assigned", "better" => "higher", "max" => "shifts",
-        "note" => "Required shifts assigned within the budget. Every unassigned shift is a hard-constraint violation, so more is better." }
+        "note" => "Required shifts assigned in the recorded roster. Every unassigned shift is a hard-constraint violation, so more is better." }
     ],
     "delivery-scale" => [
       { "id" => "hard_violations", "title" => "Hard-constraint violations", "better" => "lower",
@@ -95,9 +96,15 @@ module BenchmarkImport
 
   module_function
 
+  def credited?(row)
+    row.fetch("hard_feasible") == true && BenchmarkTiming.eligible?(row)
+  end
+
   # Score is hard-first: fewer hard-constraint violations wins, and soft cost
   # decides only between equal hard scores. A row without a score ranks last.
   def score_key(row)
+    return [Float::INFINITY, Float::INFINITY, row.fetch("solver")] if row["excluded"]
+
     [row["hard_violations"] || Float::INFINITY, row["soft_cost"] || Float::INFINITY, row.fetch("solver")]
   end
 
@@ -119,6 +126,7 @@ module BenchmarkImport
         match = SCORE.match(outcome["score"].to_s)
         entry = {
           "solver" => row.fetch("solver"), "version" => row.fetch("solver_version"),
+          "excluded" => !BenchmarkTiming.eligible?(row),
           "score" => outcome["score"], "feasible" => row.fetch("hard_feasible") == true,
           "hard_violations" => match && -Integer(match[1]), "soft_cost" => match && -Integer(match[2]),
           "seconds" => row.fetch("actual_time_seconds")
@@ -142,7 +150,7 @@ module BenchmarkImport
     # Every instance shares the solver set; totals across instances rank the problem.
     order = run.fetch("solvers").sort_by do |solver|
       picked = instances.map { |instance| instance.fetch("rows").find { |entry| entry.fetch("solver") == solver } }
-      sum = ->(field) { picked.all? { |entry| entry[field] } ? picked.sum { |entry| entry[field] } : nil }
+      sum = ->(field) { picked.all? { |entry| !entry["excluded"] && entry[field] } ? picked.sum { |entry| entry[field] } : nil }
       score_key("solver" => solver, "hard_violations" => sum.call("hard_violations"), "soft_cost" => sum.call("soft_cost"))
     end
     {
@@ -191,7 +199,7 @@ module BenchmarkImport
       end
       groups = rows.group_by { |row| [row.fetch("time_limit_seconds"), row.fetch("solver"), row.fetch("solver_version")] }
       summaries = groups.sort.map do |(budget, solver, version), group|
-        feasible = group.select { |row| row.fetch("hard_feasible") == true }
+        feasible = group.select { |row| credited?(row) }
         ratios = feasible.map { |row| row.fetch("quality_ratio") }.compact
         costs = feasible.map { |row| row.fetch("cost") }.compact
         times = group.map { |row| row.fetch("actual_time_seconds") }.compact
@@ -206,7 +214,7 @@ module BenchmarkImport
           "mean_seconds" => times.empty? ? nil : times.sum / times.length.to_f,
           "mean_feasible_seconds" => feasible_times.empty? ? nil : feasible_times.sum / feasible_times.length.to_f,
           "errors" => group.count { |row| row.fetch("error") == true },
-          "over_budget" => group.count { |row| row.fetch("wall_time_over_limit") == true }
+          "over_budget" => group.count { |row| !BenchmarkTiming.within_tolerance?(row) }
         }
       end
       name = run.fetch("benchmark_name")
@@ -219,7 +227,7 @@ module BenchmarkImport
       first_feasible_gates = run.fetch("solvers").to_h do |solver|
         earliest = {}
         rows.each do |row|
-          next unless row.fetch("solver") == solver && row.fetch("hard_feasible") == true
+          next unless row.fetch("solver") == solver && credited?(row)
 
           instance = row.fetch("instance")
           earliest[instance] = [earliest.fetch(instance, Float::INFINITY), row.fetch("time_limit_seconds")].min
@@ -252,6 +260,7 @@ module BenchmarkImport
     problems = problems.sort_by { |problem| [LABELS.keys.index(problem.fetch("benchmark_name")) || LABELS.length, problem.fetch("benchmark_name")] }
     names = problems.map { |problem| problem.fetch("benchmark_name") }
     {
+      "ranking_policy" => BenchmarkTiming::POLICY,
       "source" => snapshot.fetch("source"), "selection" => snapshot.fetch("selection"), "problems" => problems,
       "unavailable" => LABELS.filter_map { |name, details| { "id" => name, "title" => details[0] } unless names.include?(name) }
     }

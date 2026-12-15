@@ -262,13 +262,15 @@ a run.
 ## Published Results
 
 The [results page](/benchmarks/) contains the latest publishable full canonical
-run for each problem, with the complete [downloadable evidence](/benchmarks/results.json).
+run for each problem. The [download](/benchmarks/results.json) includes every
+attempt for the displayed solvers. CVRP omits one retired adapter from the
+original 2,100 attempts.
 The catalog cohort is the nightly that completed on December 14, 2026 (UTC),
 from benchmark commit `2642ff486339f1d523219b1568110b9a23325264`:
 
-| Problem | Instances | Recorded results | Run |
+| Problem | Instances | Published results | Run |
 | --- | --- | --- | --- |
-| CVRP | 100 | 2,100 | `15bf1175-258d-4924-96c1-ace6e488ea6a` |
+| CVRP | 100 | 1,800 | `15bf1175-258d-4924-96c1-ace6e488ea6a` |
 | Employee scheduling | 37 | 555 | `43eed714-c61c-407c-9816-77a74b5b454d` |
 | Job-shop scheduling | 162 | 2,430 | `5b53e349-cbea-40c8-b951-7dfe4c41cc9f` |
 
@@ -281,7 +283,7 @@ The large-scale runs completed on December 13, 2026 (UTC), in the same nightly
 and from the same commit, and tested native SolverForge **0.32.2** in a field of three solvers on hospital rostering and
 four on delivery routing, each at a 300-second budget:
 
-| Problem | Instances | Recorded results | Run |
+| Problem | Instances | Published results | Run |
 | --- | --- | --- | --- |
 | Hospital rostering at scale | 1 | 3 | `ba140da7-6ca1-41f6-9396-d098d09c8c4b` |
 | Delivery routing at scale | 1 | 4 | `387516ca-4d20-408d-baf8-51a6865aac39` |
@@ -308,14 +310,19 @@ be above the true optimum.
 | Job-shop scheduling | 162 of 162 | ScheduleOpt best-known catalogue |
 | Employee scheduling | 37 of 37 (9 bundled reference solutions plus 28 validated finalist scores) | INRC-II official test dataset and validated competition results; best known bounds, not optima |
 
-Read tested gates in ascending order: 1s, 10s, 60s. The first feasible gate counts
-each instance at the earliest tested budget that returned a valid solution.
-Within each gate, feasibility ranks first, then feasibility coverage at earlier
-gates in ascending order, then solution quality (reference gap,
-or validated mean cost without references). Runtime is diagnostic, never a
-ranking criterion. Separate budget runs are not a continuous search trajectory,
-and first-incumbent timestamps were not recorded. Late returns remain visible
-and are flagged; requested budgets are not strict deadline guarantees.
+The public ranking policy (`wall-110-v1`) credits a result only when the worker
+finishes within 110% of the requested budget, including the boundary. This applies
+to the recorded wall times of every solver. Slower returns remain in the evidence
+and attempt counts. The separate watchdog stops workers after the budget plus
+the greater of 25% of that budget or 5 seconds. Killed workers earn no credit.
+
+At each gate, count hard-feasible results within tolerance. Break ties by the
+same counts at earlier gates, shortest first, then by lower mean gap and lower
+validated mean cost over qualifying solutions. Solver ID resolves exact ties.
+First feasible gate counts each instance once at its earliest qualifying budget.
+Budget tests are independent; we do not record first-incumbent timestamps.
+Large-scale problems rank eligible scores by hard violations, then soft cost.
+Elapsed time never breaks a tie.
 
 Regenerate a catalog from its source, or check that a committed one still
 matches the source it claims:

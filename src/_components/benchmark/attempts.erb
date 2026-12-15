@@ -1,0 +1,31 @@
+<details class="benchmark-attempts">
+  <summary>Inspect all <%= @rows.length %> attempts, including excluded results</summary>
+  <p>Filters change this list only. Wall time includes worker startup. Overshoot is time above the requested budget. Timing eligibility uses unrounded values.</p>
+  <div class="benchmark-attempts__filters">
+    <label>Solver <select name="solver"><option value="">All solvers</option><% @problem.fetch('solvers').each do |solver| %><option><%= solver %></option><% end %></select></label>
+    <label>Budget <select name="budget"><option value="">All budgets</option><% @problem.fetch('time_limits_seconds').sort.each do |budget| %><option value="<%= budget %>"><%= budget %> s</option><% end %></select></label>
+    <label>Timing <select name="timing"><option value="">All attempts</option><option value="excluded">Excluded from ranking</option><option value="within">Within tolerance</option></select></label>
+    <label>Instance <input type="search" name="instance" placeholder="Find instance" /></label>
+    <output><%= @rows.length %> attempts</output>
+  </div>
+  <div class="benchmark-attempts__scroll" role="region" tabindex="0" aria-label="<%= @problem.fetch('title') %> recorded attempts">
+    <table>
+      <thead><tr><th>Instance</th><th>Solver</th><th>Budget</th><th>Timing</th><th>Hard feasible</th><th>Cost</th><th>Gap</th><th>Wall time</th><th>Overshoot</th></tr></thead>
+      <tbody>
+        <% @rows.each do |row| %>
+          <% seconds = row['actual_time_seconds'] %>
+          <% budget = row.fetch('time_limit_seconds') %>
+          <% timing = status(row) %>
+          <tr data-timing="<%= timing == 'Within tolerance' ? 'within' : 'excluded' %>">
+            <th scope="row"><%= row.fetch('instance') %></th>
+            <td><%= row.fetch('solver') %></td><td><%= budget %> s</td><td><%= timing %></td>
+            <td><%= row['hard_feasible'] ? 'Yes' : 'No' %></td><td><%= row['cost'] || '—' %></td>
+            <td><%= row['quality_ratio'] ? format('%.2f%%', (row['quality_ratio'] - 1) * 100) : '—' %></td>
+            <td><%= seconds ? format('%.4f s', seconds) : '—' %></td>
+            <td><%= seconds ? format('%.4f s', [seconds - budget, 0].max) : '—' %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+</details>

@@ -116,8 +116,11 @@ The watchdog is separate. It exists to contain runaway child processes. Only a
 watchdog kill loses the returned solution, because the process was forcibly
 terminated.
 
-This gives us a more honest picture than treating the nominal budget as a hard
-process kill. We can see both solution quality and time discipline.
+The public ranking uses `wall-110-v1`. A result counts through 110% of the
+requested budget. Slower returns remain inspectable and count as attempts,
+but earn no competitive credit. This applies to every solver, including SolverForge.
+The watchdog stops a worker after the requested budget plus the greater of 25%
+of that budget or five seconds.
 
 ## Ranking Must Match the Problem
 
@@ -130,20 +133,16 @@ cleared the one before it:
    lower soft cost does not beat a schedule with invalid coverage, invalid shift
    assignment, or a broken hard constraint. For routing, a short route that
    violates capacity or drops required visits is not a better route.
-2. **Time to a viable solution.** Among solvers that deliver a usable answer,
-   the one that delivers sooner is the better tool. This is measured wall-clock
-   time over the invocations that returned a hard-feasible solution — not the
-   mean over every invocation, which mostly records how a failure ran to the
-   watchdog.
+2. **Earlier coverage.** If the same number of instances qualify at this gate,
+   compare qualifying counts at shorter budgets, shortest first. Each budget is
+   an independent test. Elapsed time never breaks a tie.
 3. **Solution quality.** Only then does the objective value separate them: the
    validator cost for rostering, the recomputed route cost for routing, the
    makespan for job-shop, and the gap to the official reference where one
    exists.
 
-Once two results are hard-feasible, feasibility stops discriminating and the
-next step takes over. That is the point of the order: a fast bad answer does not
-beat a slow good one, and a good answer that arrives too late to be useful may
-still beat one that never arrived.
+Large-scale problems rank scores returned within tolerance by fewer hard
+violations, then lower soft cost. A late score stays in the evidence without a rank.
 
 This is why SolverForge benchmark tables should not collapse every result into
 one universal "quality ratio" without context. Some categories need

@@ -1002,6 +1002,11 @@ function checkScaleProblem(problem, section) {
   const fail = (issue, extra = {}) => failures.push({ path: "/benchmarks/", issue: `${problem.benchmark_name} ${issue}`, ...extra });
   const evidence = JSON.parse(readFileSync("src/benchmarks/results.json", "utf8"));
   const outcomes = (evidence.scale_outcomes || []).filter((row) => row.run_id === problem.id);
+  const excluded = (row) => {
+    const result = evidence.results.find((item) => item.run_id === row.run_id && item.solver === row.solver &&
+      item.instance === row.instance && item.time_limit_seconds === row.time_limit_seconds);
+    return result.watchdog_killed || result.actual_time_seconds == null || result.actual_time_seconds > result.time_limit_seconds * 1.1;
+  };
   const parse = (score) => (score ? score.split("/").map((part) => 0 - parseInt(part, 10)) : [Infinity, Infinity]);
   const number = (value) => value.toLocaleString("en-US");
   const instances = [...new Set(outcomes.map((row) => row.instance))].sort();
@@ -1012,7 +1017,7 @@ function checkScaleProblem(problem, section) {
   if (!/no published reference/i.test(section.referencesText)) fail("does not say it has no published reference values");
   const totals = new Map();
   for (const row of outcomes) {
-    const [hard, soft] = parse(row.score);
+    const [hard, soft] = parse(excluded(row) ? null : row.score);
     const total = totals.get(row.solver) || [0, 0];
     totals.set(row.solver, [total[0] + hard, total[1] + soft]);
   }
@@ -1031,8 +1036,12 @@ function checkScaleProblem(problem, section) {
       const values = row.score ? { hard_violations: hard, soft_cost: soft } : {};
       if (row.native.termination_status === "solution_returned" && "shifts" in row.native) values.assigned = row.native.shifts;
       else if ("unassigned_shifts" in row.native) values.assigned = row.native.shifts - row.native.unassigned_shifts;
-      return { solver: row.solver, hard, soft, values };
-    }).sort((a, b) => a.hard - b.hard || a.soft - b.soft || a.solver.localeCompare(b.solver));
+      return { solver: row.solver, hard, soft, values, excluded: excluded(row) };
+    }).sort((a, b) => {
+      const hard = (r) => r.excluded ? Infinity : r.hard;
+      const soft = (r) => r.excluded ? Infinity : r.soft;
+      return hard(a) - hard(b) || soft(a) - soft(b) || a.solver.localeCompare(b.solver);
+    });
     const order = rows.map((row) => row.solver).join("|");
     if (block.metrics.length === 0) fail(`${instance} draws no metric chart`);
     for (const metric of block.metrics) {
@@ -1066,7 +1075,8 @@ function checkScaleProblem(problem, section) {
     block.table.forEach((tr, index) => {
       const row = rows.find((candidate) => candidate.solver === tr.solver);
       const hardCell = Number.isFinite(row?.hard) ? number(row.hard) : "—";
-      if (!row || tr.cells[0] !== String(index + 1) || tr.cells[2] !== hardCell) {
+      const expectedRank = row && !row.excluded && Number.isFinite(row.hard) ? String(index + 1) : "—";
+      if (!row || tr.cells[0] !== expectedRank || tr.cells[2] !== hardCell) {
         fail(`${instance} score table shows the wrong rank or hard violations for ${tr.solver}`, { found: tr.cells });
       }
     });
@@ -1087,6 +1097,27 @@ async function checkBenchmarksPage(origin) {
 
   try {
     await page.goto(`${origin}/benchmarks/`, { waitUntil: "load" });
+    const raw = JSON.parse(readFileSync("src/benchmarks/results.json", "utf8"));
+    if (data.ranking_policy !== "wall-110-v1" || !(await page.locator("main").innerText()).includes(data.ranking_policy)) {
+      failures.push({ path: "/benchmarks/", issue: "Missing official wall-time policy" });
+    }
+    for (const problem of data.problems) {
+      const attempts = page.locator(`#${problem.benchmark_name} .benchmark-attempts`);
+      await attempts.locator("summary").click();
+      const results = raw.results.filter((row) => row.run_id === problem.id);
+      const late = results.filter((row) => row.watchdog_killed || row.actual_time_seconds == null ||
+        row.actual_time_seconds > 1.1 * row.time_limit_seconds);
+      const rows = attempts.locator("tbody tr:not([hidden])");
+      const count = await rows.count();
+      await attempts.locator('[name="timing"]').selectOption("excluded");
+      const found = await rows.evaluateAll((items) => items.map((tr) => [...tr.cells].slice(0, 3).map((cell) => cell.textContent).join("|")));
+      const expected = late.map((row) => `${row.instance}|${row.solver}|${row.time_limit_seconds} s`);
+      if (count !== results.length || JSON.stringify(found.sort()) !== JSON.stringify(expected.sort())) {
+        failures.push({ path: "/benchmarks/", issue: `${problem.benchmark_name} missing recorded or excluded attempts` });
+      }
+      await attempts.locator('[name="timing"]').selectOption("");
+      await attempts.locator("summary").click();
+    }
     // Every budget readout must remain readable without ellipsis or clipping.
     for (const width of [1440, 1024, 390]) {
       await page.setViewportSize({ width, height: 1100 });
@@ -1257,7 +1288,7 @@ async function checkBenchmarksPage(origin) {
         "Mean cost",
         "Runtime (feasible)",
         "Mean runtime",
-        "Over budget",
+        "Above 110%",
       ];
       for (const table of problem.scale ? [] : section.tables) {
         if (table.headers.join("|") !== expectedHeaders.join("|")) {
@@ -1457,7 +1488,8 @@ async function checkBenchmarksPage(origin) {
       const evidence = JSON.parse(readFileSync("src/benchmarks/results.json", "utf8"));
       const earliest = new Map();
       for (const row of evidence.results) {
-        if (row.benchmark_name !== problem.benchmark_name || row.hard_feasible !== true) continue;
+        if (row.benchmark_name !== problem.benchmark_name || row.hard_feasible !== true || row.watchdog_killed ||
+            row.actual_time_seconds == null || row.actual_time_seconds > 1.1 * row.time_limit_seconds) continue;
         const key = `${row.solver}|${row.instance}`;
         earliest.set(key, Math.min(earliest.get(key) ?? Infinity, row.time_limit_seconds));
       }

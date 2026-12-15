@@ -121,7 +121,12 @@ class BenchmarkSnapshotTest
       assert_equal(problem.fetch("result_count"), outcomes.length)
       parse = ->(score) { score && score.split("/").map { |part| -part.to_i } }
       totals = outcomes.group_by { |row| row.fetch("solver") }.transform_values do |rows|
-        parts = rows.map { |row| parse.call(row["score"]) }
+        parts = rows.map do |row|
+          result = @snapshot.fetch("results").find do |item|
+            %w[run_id instance solver time_limit_seconds].all? { |key| item.fetch(key) == row.fetch(key) }
+          end
+          parse.call(row["score"]) if !result["watchdog_killed"] && result["actual_time_seconds"] <= result["time_limit_seconds"] * 1.1
+        end
         parts.all? ? [parts.sum(&:first), parts.sum(&:last)] : [Float::INFINITY, Float::INFINITY]
       end
       expected = totals.sort_by { |solver, (hard, soft)| [hard, soft, solver] }.map(&:first)
@@ -161,9 +166,56 @@ class BenchmarkSnapshotTest
     assert_raises(ArgumentError) { BenchmarkImport.summarize(changed) }
   end
 
-  def test_process_duration_does_not_change_rank
+  def test_wall_cutoff_includes_boundary_and_rejects_next_float
+    [1, 10, 60, 300].zip([1.1, 11.0, 66.0, 330.0]).each do |budget, cutoff|
+      row = { "actual_time_seconds" => cutoff, "time_limit_seconds" => budget, "hard_feasible" => true, "watchdog_killed" => false }
+      assert(BenchmarkImport.credited?(row))
+      assert(!BenchmarkImport.credited?(row.merge("actual_time_seconds" => cutoff.next_float)))
+      assert(!BenchmarkImport.credited?(row.merge("watchdog_killed" => true)))
+      assert(!BenchmarkImport.credited?(row.merge("actual_time_seconds" => nil)))
+    end
+  end
+
+  def test_excluded_scale_scores_are_preserved_but_unranked
     changed = copy(@snapshot)
-    changed.fetch("results").each { |row| row["actual_time_seconds"] = row["solver"] == "vroom" ? 0.001 : 999 }
+    problem = @summary.fetch("problems").find { |item| item["benchmark_name"] == "delivery-scale" }
+    winner = problem.fetch("solvers").first
+    results = changed.fetch("results").select { |row| row["run_id"] == problem["id"] }
+    results.find { |row| row["solver"] == winner }["actual_time_seconds"] = 331
+    updated = BenchmarkImport.summarize(changed).fetch("problems").find { |item| item["id"] == problem["id"] }
+    assert(updated.fetch("solvers").first != winner)
+    last = updated.dig("scale", "instances", 0, "rows").last
+    assert_equal(winner, last.fetch("solver"))
+    assert(last.fetch("excluded") && last.fetch("score"))
+  end
+
+  def test_coverage_and_quality_use_only_eligible_results
+    assert_equal("wall-110-v1", @summary.fetch("ranking_policy"))
+    groups = @snapshot.fetch("results").group_by { |row| row.values_at("run_id", "solver", "time_limit_seconds") }
+    @summary.fetch("problems").each do |problem|
+      problem.fetch("summaries").each do |summary|
+        rows = groups.fetch([problem["id"], summary["solver"], summary["budget"]])
+        valid = rows.select do |row|
+          row["hard_feasible"] && !row["watchdog_killed"] && row["actual_time_seconds"] <= row["time_limit_seconds"] * 1.1
+        end
+        assert_equal(rows.length, summary.fetch("total"))
+        assert_equal(valid.length, summary.fetch("feasible"))
+        { "cost" => "mean_cost", "quality_ratio" => "gap_percent", "actual_time_seconds" => "mean_feasible_seconds" }.each do |field, key|
+          values = valid.filter_map { |row| row[field] }
+          expected = values.empty? ? nil : values.sum.fdiv(values.length)
+          expected = (expected - 1) * 100 if expected && key == "gap_percent"
+          equivalent(expected, summary.fetch(key))
+        end
+      end
+    end
+  end
+
+  def test_duration_inside_same_eligibility_band_does_not_change_rank
+    changed = copy(@snapshot)
+    changed.fetch("results").each do |row|
+      budget = row.fetch("time_limit_seconds")
+      row["actual_time_seconds"] = row["actual_time_seconds"] > 1.1 * budget ? 1.2 * budget : budget / 2.0
+    end
     BenchmarkImport.summarize(changed).fetch("problems").zip(@summary.fetch("problems")).each do |updated, original|
       assert_equal(original.fetch("solver_orders"), updated.fetch("solver_orders"))
     end
@@ -176,6 +228,7 @@ class BenchmarkSnapshotTest
         earliest = {}
         raw.each do |row|
           next unless row["solver"] == solver && row["hard_feasible"] == true
+          next if row["watchdog_killed"] || row["actual_time_seconds"] > 1.1 * row["time_limit_seconds"]
           instance = row.fetch("instance")
           earliest[instance] = [earliest.fetch(instance, Float::INFINITY), row.fetch("time_limit_seconds")].min
         end

@@ -18,9 +18,6 @@ highs:
 pyvrp:
   name: PyVRP
   url: https://github.com/PyVRP/PyVRP
-pyhygese:
-  name: HGS-CVRP (PyHygese)
-  url: https://github.com/chkwon/PyHygese
 optimaru:
   name: optimaru
   url: https://github.com/optimaru/optimaru

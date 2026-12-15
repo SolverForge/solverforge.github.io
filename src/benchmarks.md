@@ -8,12 +8,13 @@ description: Latest full benchmark results from solverforge-bench, grouped by pr
 Latest completed **full canonical runs**, with the versions actually tested.
 Quick and partial runs are excluded; these are not measurements of newer releases.
 
-**Read the gates from left to right: 1s → 10s → 60s.** First, compare how many
-instances reach a valid solution at the earliest tested gate. Then compare quality
-at that same gate; later gates show improvement. A short process runtime is not a win.
+**Official scoring · wall-110-v1.** Every solver, including SolverForge, gets the same
+wall-time cutoff: **110% of the requested budget**, inclusive. This snapshot was
+rescored from the recorded times. Later returns stay in the per-instance tables, download and
+attempt count, but earn no credit for coverage, quality or score.
 
-Each gate ranks **feasibility → earlier-gate feasibility → solution quality**,
-never process duration. Among solvers with equal current coverage, more valid
+Each gate ranks **feasibility → earlier-gate feasibility → solution quality**.
+Only hard-feasible results within tolerance count. Among solvers with equal current coverage, more valid
 solutions at 1s wins first, then at 10s where applicable; quality breaks the
 remaining tie.
 **0% gap matches the reference.** Without references, lower validated mean cost
@@ -76,7 +77,7 @@ score, fewer hard-constraint violations first, then lower soft cost.
     <% if index > 0 %><details><summary><%= budget %>-second budget</summary><% else %><h3><%= budget %>-second budget</h3><% end %>
     <div class="benchmark-table" data-budget="<%= budget %>" role="region" aria-label="<%= problem.fetch('title') %>, <%= budget %>-second results" tabindex="0">
       <table>
-        <thead><tr><th scope="col">Solver / tested version</th><th scope="col">Feasible</th><th scope="col">Mean gap</th><th scope="col">Mean cost</th><th scope="col">Runtime (feasible)</th><th scope="col">Mean runtime</th><th scope="col">Over budget</th></tr></thead>
+        <thead><tr><th scope="col">Solver / tested version</th><th scope="col">Feasible</th><th scope="col">Mean gap</th><th scope="col">Mean cost</th><th scope="col">Runtime (feasible)</th><th scope="col">Mean runtime</th><th scope="col">Above 110%</th></tr></thead>
         <tbody>
           <% solver_rank = problem.fetch('solver_orders').fetch(budget.to_s).each_with_index.to_h %>
           <% problem.fetch('summaries').select { |row| row.fetch('budget') == budget }.sort_by { |row| solver_rank.fetch(row.fetch('solver'), 999) }.each do |row| %>
@@ -96,8 +97,12 @@ score, fewer hard-constraint violations first, then lower soft cost.
     <% if index > 0 %></details><% end %>
   <% end %>
   <% end %>
+  <%= render Benchmark::Attempts.new(problem: problem) %>
   <details>
     <summary>Run provenance</summary>
+    <% if problem['source_result_count'] %>
+      <p>Showing <%= problem.fetch('result_count') %> of <%= problem.fetch('source_result_count') %> recorded attempts. The published comparison and download omit a retired solver.</p>
+    <% end %>
     <p>Full canonical <%= problem['nightly'] == false ? 'candidate run' : 'nightly candidate' %> · completed <%= problem.fetch('completed_at') %> (UTC). The warehouse's publication checks passed; the benchmark repository was clean.</p>
     <p>Run <code><%= problem.fetch('id') %></code><br />Harness commit <a href="https://github.com/SolverForge/solverforge-bench/commit/<%= problem.fetch('git_commit') %>"><code><%= problem.fetch('git_commit')[0, 12] %></code></a>.</p>
   </details>
@@ -115,13 +120,16 @@ score, fewer hard-constraint violations first, then lower soft cost.
 
 Gates are independent runs with requested budgets, not samples of one continuous
 search. First feasible gate means the earliest tested budget that returned a
-hard-feasible result for that instance; it is not the instant feasibility was
+hard-feasible result within tolerance for that instance; it is not the instant feasibility was
 discovered. No first-incumbent timestamps were recorded.
 
-Runtime is measured wall-clock duration, shown only as a diagnostic. “Over budget”
-counts results flagged by the harness's wall-time tolerance; late returned
-solutions are retained, so these gates are not strict deadline guarantees.
-The tables start at 1s; expand the later gates to inspect improvement.
+Wall time covers the worker from launch through completion. “Above 110%” counts
+all attempts past the cutoff. The feasible runtime and quality columns use only
+qualifying results. Mean runtime includes all attempts. Elapsed time never breaks a tie.
+
+The watchdog stops workers after the requested budget plus **25% or 5 seconds,
+whichever is greater**. For a 1-second request, results count through 1.1 seconds;
+the watchdog stops a worker still running at 6 seconds. A killed worker earns no credit.
 
 [Download the recorded results and run metadata (JSON)](<%= relative_url '/benchmarks/results.json' %>) ·
 [How we benchmark SolverForge](<%= relative_url '/blog/technical/2026/05/14/how-we-benchmark-solverforge/' %>) ·

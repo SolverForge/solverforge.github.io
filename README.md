@@ -172,7 +172,10 @@ This gate runs in `make test` and `make ci-local`.
 
 Each problem renders gate-based charts from that same data: feasibility per
 solver and budget, first observed feasible gate per instance, and mean reference
-gap. Runtime is diagnostic only, never a ranking criterion. A problem whose run holds no
+gap. `wall-110-v1` credits results through 110% of the requested wall time,
+including the boundary. Later returns stay in the evidence and denominator but
+cannot contribute coverage, quality or a scale score. The worker watchdog is
+separate. Time never breaks a tie. A problem whose run holds no
 reference cost states that in prose instead of drawing an empty panel, since no
 comparison exists to draw. `scripts/check-public-pages.mjs` reads
 `src/_data/benchmarks.json` and checks the rendered sections, budgets, rows, bar

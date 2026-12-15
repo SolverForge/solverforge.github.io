@@ -47,7 +47,7 @@ class Benchmark::Scale < Bridgetown::Component
   end
 
   def best_value(metric, rows)
-    values = rows.map { |row| row[metric.fetch("id")] }.compact
+    values = rows.reject { |row| row["excluded"] }.map { |row| row[metric.fetch("id")] }.compact
     metric["better"] == "higher" ? values.max : values.min
   end
 
