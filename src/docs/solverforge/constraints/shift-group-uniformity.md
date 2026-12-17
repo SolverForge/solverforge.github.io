@@ -368,4 +368,4 @@ The joined tri/quad/penta grouped builder exposes `penalize` and `reward`, not
 
 - [Constraint Streams](/docs/solverforge/constraints/constraint-streams/) — fluent operations and boundaries
 - [Collectors](/docs/solverforge/constraints/collectors/) — collector input and result shapes
-- [Tagged joined-group implementation](https://github.com/SolverForge/solverforge/blob/v0.32.1/crates/solverforge-scoring/src/stream/group_by_tri.rs)
+- [Tagged joined-group implementation](https://github.com/SolverForge/solverforge/blob/v0.32.2/crates/solverforge-scoring/src/stream/group_by_tri.rs)

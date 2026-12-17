@@ -153,7 +153,7 @@ Growth is still possible when a key exceeds the current table length; this is
 not an allocation-free update guarantee. For other key types, a hash table
 owns each key once. Row contributions and the touched list refer to the key
 by slot. See the
-[tagged count-state implementation](https://github.com/SolverForge/solverforge/blob/v0.32.1/crates/solverforge-scoring/src/stream/relational/count_state.rs).
+[tagged count-state implementation](https://github.com/SolverForge/solverforge/blob/v0.32.2/crates/solverforge-scoring/src/stream/relational/count_state.rs).
 
 These are internal representation and allocation changes, not a change to
 membership: semi/anti joins still publish left rows according to whether any
