@@ -1981,7 +1981,7 @@ async function checkStudioDocs(origin) {
     }
     const article = "/blog/technical/2026/12/17/the-101st-crate/";
     await page.goto(`${origin}${article}`);
-    for (const view of ["models", "loads", "preview", "roster", "compare", "milan", "timeline"]) {
+    for (const view of ["chat", "code", "models", "loads", "preview", "roster", "compare", "milan", "timeline"]) {
       const image = page.locator(`article figure img[src="/images/use-cases/studio-${view}.webp"]`);
       if (await image.count() !== 1 || !(await image.evaluate(async (img) => {
         await img.decode().catch(() => {});
