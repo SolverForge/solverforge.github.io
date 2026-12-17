@@ -3,7 +3,7 @@ import "$styles/syntax-highlighting.css"
 import components from "$components/**/*.{js,jsx,js.rb,css}"
 import { initializeBenchmarkAttempts } from "./benchmark-attempts"
 import { initializeSearch } from "./search"
-import { initializeWorkbenchRules, initializeWorkbenchSearch } from "./workbench"
+import { initializeCrateCase, initializeStudioRules, initializeStudioSearch } from "./studio"
 import { initializeDemosceneCues, initializeUseCaseCarousel, initializeUseCaseLightbox } from "./use-cases"
 
 const initializeDocsSidebar = () => {
@@ -110,6 +110,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initializeDemosceneCues()
   initializeSearch()
   initializeBenchmarkAttempts()
-  initializeWorkbenchRules()
-  initializeWorkbenchSearch()
+  initializeStudioRules()
+  initializeStudioSearch()
+  initializeCrateCase()
 })

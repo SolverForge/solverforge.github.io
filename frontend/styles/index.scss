@@ -2644,44 +2644,74 @@ body.use-case-lightbox-open {
   font-size: 0.88rem;
 }
 
-// SolverForge Workbench docs: model tables, constraint cards and searches.
-.wb-table-wrap {
+.crate-case {
+  fieldset {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    border: 0;
+    padding: 0;
+    margin: 0;
+  }
+
+  legend { font-weight: 700; margin-bottom: .75rem; }
+  select { padding: .5rem; font: inherit; margin-left: .35rem; }
+  output { display: block; margin-top: 1rem; font-variant-numeric: tabular-nums; }
+}
+
+.prose .crate-case + table {
+  width: 100%;
+  font-variant-numeric: tabular-nums;
+
+  @media (max-width: 600px) {
+    th, td { padding: .5rem .3rem; font-size: .875rem; }
+  }
+}
+
+.prose .crate-selected td {
+  background: #d1fae5;
+  color: #064e3b;
+  font-weight: 700;
+}
+
+// SolverForge Studio docs: model tables, constraint cards and searches.
+.studio-table-wrap {
   overflow-x: auto;
   margin-bottom: 1.25rem;
 }
 
-.prose .wb-table {
+.prose .studio-table {
   display: table;
   width: 100%;
   border-collapse: collapse;
   font-size: 0.92rem;
 }
 
-.prose .wb-data h2 {
+.prose .studio-data h2 {
   margin-top: 2rem;
   font-size: 1.45rem;
 }
 
-.prose .wb-data h2 code {
+.prose .studio-data h2 code {
   font-size: 0.8em;
   font-weight: 500;
   vertical-align: 0.1em;
 }
 
-.prose .wb-table th,
-.prose .wb-table td {
+.prose .studio-table th,
+.prose .studio-table td {
   padding: 0.45rem 0.6rem;
   border-bottom: 1px solid var(--sf-border);
   text-align: left;
   vertical-align: top;
 }
 
-.wb-count {
+.studio-count {
   font-weight: 700;
 }
 
-.wb-level,
-.wb-flag {
+.studio-level,
+.studio-flag {
   flex: none;
   font-family: "JetBrains Mono", monospace;
   font-size: 0.7rem;
@@ -2694,29 +2724,29 @@ body.use-case-lightbox-open {
   border-radius: var(--sf-radius-sm);
 }
 
-.wb-level--hard {
+.studio-level--hard {
   border-color: #d9534f;
   color: #c0392b;
 }
 
-.wb-level--medium {
+.studio-level--medium {
   border-color: #c98b3a;
   color: #a8691d;
 }
 
-.wb-level--soft {
+.studio-level--soft {
   border-color: var(--sf-accent);
   color: var(--sf-accent);
 }
 
-.wb-flag {
+.studio-flag {
   color: var(--sf-text-soft);
   text-transform: none;
   letter-spacing: 0;
 }
 
-// The heading as written; workbench.js turns it and its explanation into a card.
-.prose h3.wb-rule {
+// The heading as written; studio.js turns it and its explanation into a card.
+.prose h3.studio-rule {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -2728,7 +2758,7 @@ body.use-case-lightbox-open {
   font-size: 1.45rem;
 }
 
-.prose .wb-card {
+.prose .studio-card {
   margin: 0 0 0.5rem;
   border: 1px solid var(--sf-border);
   border-radius: var(--sf-radius-sm);
@@ -2736,11 +2766,11 @@ body.use-case-lightbox-open {
   scroll-margin-top: 6rem;
 }
 
-.prose .wb-card[open] {
+.prose .studio-card[open] {
   border-color: var(--sf-accent);
 }
 
-.wb-card__summary {
+.studio-card__summary {
   display: flex;
   align-items: center;
   gap: 0.6rem;
@@ -2749,11 +2779,11 @@ body.use-case-lightbox-open {
   list-style: none;
 }
 
-.wb-card__summary::-webkit-details-marker {
+.studio-card__summary::-webkit-details-marker {
   display: none;
 }
 
-.wb-card__summary::before {
+.studio-card__summary::before {
   content: "";
   flex: none;
   width: 0.45rem;
@@ -2765,17 +2795,17 @@ body.use-case-lightbox-open {
   opacity: 0.6;
 }
 
-.wb-card[open] > .wb-card__summary::before {
+.studio-card[open] > .studio-card__summary::before {
   transform: rotate(45deg);
 }
 
-.wb-card__name {
+.studio-card__name {
   flex: 1 1 auto;
   font-weight: 650;
 }
 
-.wb-card__name mark,
-.wb-hit mark {
+.studio-card__name mark,
+.studio-hit mark {
   background: none;
   color: inherit;
   text-decoration: underline;
@@ -2783,7 +2813,7 @@ body.use-case-lightbox-open {
   text-decoration-thickness: 2px;
 }
 
-.wb-card__link {
+.studio-card__link {
   flex: none;
   padding: 0 0.25rem;
   color: var(--sf-text-soft);
@@ -2791,46 +2821,46 @@ body.use-case-lightbox-open {
   opacity: 0.6;
 }
 
-.wb-card__link:hover {
+.studio-card__link:hover {
   opacity: 1;
 }
 
-.wb-card__body {
+.studio-card__body {
   padding: 0 1rem 0.4rem 2.05rem;
   border-top: 1px solid var(--sf-border);
 }
 
-.wb-card__body > :first-child {
+.studio-card__body > :first-child {
   margin-top: 0.85rem;
 }
 
-.wb-toolbar,
-.wb-search {
+.studio-toolbar,
+.studio-search {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   gap: 0.5rem 0.75rem;
   margin: 1.25rem 0 1rem;
 }
 
-.wb-search {
+.studio-search {
   grid-template-columns: minmax(0, 1fr);
 }
 
-.wb-toolbar__search,
-.wb-toolbar__filter {
+.studio-toolbar__search,
+.studio-toolbar__filter {
   display: flex;
   flex-direction: column;
   gap: 0.25rem;
 }
 
-.wb-toolbar__label {
+.studio-toolbar__label {
   font-size: 0.8rem;
   color: var(--sf-text-soft);
 }
 
-.wb-toolbar input,
-.wb-toolbar select,
-.wb-search input {
+.studio-toolbar input,
+.studio-toolbar select,
+.studio-search input {
   font: inherit;
   padding: 0.55rem 0.7rem;
   color: inherit;
@@ -2840,25 +2870,25 @@ body.use-case-lightbox-open {
   min-width: 0;
 }
 
-.prose .wb-toolbar__status {
+.prose .studio-toolbar__status {
   grid-column: 1 / -1;
   margin: 0;
   font-size: 0.9rem;
   color: var(--sf-text-soft);
 }
 
-.wb-search__model h3 {
+.studio-search__model h3 {
   margin: 1rem 0 0.4rem;
   font-size: 1.05rem;
 }
 
-.prose .wb-search__list {
+.prose .studio-search__list {
   list-style: none;
   padding: 0;
   margin: 0;
 }
 
-.prose .wb-hit {
+.prose .studio-hit {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -2868,37 +2898,37 @@ body.use-case-lightbox-open {
   border-bottom: 1px solid var(--sf-border);
 }
 
-.wb-hit a {
+.studio-hit a {
   font-weight: 600;
 }
 
-.wb-hit__where {
+.studio-hit__where {
   font-size: 0.85rem;
   color: var(--sf-text-soft);
 }
 
-.wb-search__more {
+.studio-search__more {
   display: inline-block;
   margin-top: 0.4rem;
   font-size: 0.9rem;
 }
 
-.prose .wb-groups__list {
+.prose .studio-groups__list {
   columns: 2 16rem;
   padding-left: 1.1rem;
 }
 
-.wb-groups__count {
+.studio-groups__count {
   font-size: 0.85rem;
   color: var(--sf-text-soft);
 }
 
 @media (max-width: 640px) {
-  .wb-toolbar {
+  .studio-toolbar {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .wb-card__body {
+  .studio-card__body {
     padding-left: 0.9rem;
   }
 }
@@ -3051,7 +3081,7 @@ body.use-case-lightbox-open {
 }
 
 @media (max-width: 760px) {
-  .wb-explorer__controls {
+  .studio-explorer__controls {
     grid-template-columns: 1fr;
   }
 

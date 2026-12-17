@@ -9,9 +9,11 @@ layout: default
         <p class="use-case-eyebrow"><%= use_case.fetch("eyebrow") %></p>
         <h1><%= use_case.fetch("title") %></h1>
         <p class="use-case-detail__intro"><%= use_case.fetch("intro") %></p>
-        <% if use_case["notice"] %><%= render Ui::Callout.new(variant: "warning") do %><%= use_case["notice"] %><% end %><% end %>
       </div>
       <ul class="use-case-detail__links">
+        <% if use_case["article_url"] %>
+          <li><a class="use-case-doc-link" href="<%= relative_url(use_case.fetch("article_url")) %>">The 101st crate <i class="fa-solid fa-book-open"></i></a></li>
+        <% end %>
         <% if use_case["docs_url"] %>
           <li>
             <a class="use-case-doc-link" href="<%= relative_url(use_case.fetch("docs_url")) %>">

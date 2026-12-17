@@ -1,0 +1,10 @@
+<div class="studio-search" data-studio-search>
+  <label class="studio-toolbar__search">
+    <span class="studio-toolbar__label">Search all <%= total %> constraints</span>
+    <input type="search" data-studio-query autocomplete="off" spellcheck="false"
+           placeholder="rst btwn, overtime, parts, travel time">
+  </label>
+  <p class="studio-toolbar__status" data-studio-status aria-live="polite" hidden></p>
+  <div class="studio-search__results" data-studio-results></div>
+  <script type="application/json" data-studio-index><%= index.to_json.gsub("</", "<\\/").html_safe %></script>
+</div>

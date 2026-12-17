@@ -1,0 +1,17 @@
+<div class="studio-toolbar" data-studio-rules="<%= model["id"] %>">
+  <label class="studio-toolbar__search">
+    <span class="studio-toolbar__label">Search <%= model["constraints"].size %> constraints</span>
+    <input type="search" data-studio-query autocomplete="off" spellcheck="false"
+           placeholder="Name, group or anything the explanation says">
+  </label>
+  <label class="studio-toolbar__filter">
+    <span class="studio-toolbar__label">Level</span>
+    <select data-studio-level>
+      <option value="">Every level</option>
+      <% levels.each do |level| %>
+        <option value="<%= level %>"><%= level.capitalize %> (<%= counts[level] %>)</option>
+      <% end %>
+    </select>
+  </label>
+  <p class="studio-toolbar__status" data-studio-status aria-live="polite" hidden></p>
+</div>

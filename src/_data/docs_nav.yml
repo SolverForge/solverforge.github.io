@@ -186,37 +186,37 @@ docs:
             href: /docs/solverforge/solver/termination/
           - title: SolverManager
             href: /docs/solverforge/solver/solver-manager/
-  - title: SolverForge Workbench
-    href: /docs/solverforge-workbench/
+  - title: SolverForge Studio
+    href: /docs/solverforge-studio/
     children:
       - title: Employee Scheduling
-        href: /docs/solverforge-workbench/employee-scheduling/
+        href: /docs/solverforge-studio/employee-scheduling/
         children:
           - title: Constraints
-            href: /docs/solverforge-workbench/employee-scheduling/constraints/
+            href: /docs/solverforge-studio/employee-scheduling/constraints/
           - title: Data
-            href: /docs/solverforge-workbench/employee-scheduling/data/
+            href: /docs/solverforge-studio/employee-scheduling/data/
       - title: Task Scheduling
-        href: /docs/solverforge-workbench/task-scheduling/
+        href: /docs/solverforge-studio/task-scheduling/
         children:
           - title: Constraints
-            href: /docs/solverforge-workbench/task-scheduling/constraints/
+            href: /docs/solverforge-studio/task-scheduling/constraints/
           - title: Data
-            href: /docs/solverforge-workbench/task-scheduling/data/
+            href: /docs/solverforge-studio/task-scheduling/data/
       - title: Pick-up and Delivery Routing
-        href: /docs/solverforge-workbench/pickup-delivery-routing/
+        href: /docs/solverforge-studio/pickup-delivery-routing/
         children:
           - title: Constraints
-            href: /docs/solverforge-workbench/pickup-delivery-routing/constraints/
+            href: /docs/solverforge-studio/pickup-delivery-routing/constraints/
           - title: Data
-            href: /docs/solverforge-workbench/pickup-delivery-routing/data/
+            href: /docs/solverforge-studio/pickup-delivery-routing/data/
       - title: Field Service Routing
-        href: /docs/solverforge-workbench/field-service-routing/
+        href: /docs/solverforge-studio/field-service-routing/
         children:
           - title: Constraints
-            href: /docs/solverforge-workbench/field-service-routing/constraints/
+            href: /docs/solverforge-studio/field-service-routing/constraints/
           - title: Data
-            href: /docs/solverforge-workbench/field-service-routing/data/
+            href: /docs/solverforge-studio/field-service-routing/data/
   - title: solverforge-maps
     href: /docs/solverforge-maps/
     children:

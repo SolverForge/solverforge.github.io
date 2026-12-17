@@ -95,7 +95,6 @@
             <h2 class="use-case-carousel__title"><%= use_case.fetch("title") %></h2>
           </div>
           <p class="use-case-carousel__intro"><%= use_case.fetch("intro") %></p>
-          <% if use_case["notice"] %><%= render Ui::Callout.new(variant: "warning") do %><%= use_case["notice"] %><% end %><% end %>
         </header>
 
         <% if product?(use_case) %>

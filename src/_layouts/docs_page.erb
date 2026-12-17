@@ -12,9 +12,6 @@ layout: default
     end
 
   nav_title = resource.relative_url.start_with?("/reference/") ? "Reference" : "Documentation"
-  retired = site.data.use_cases.find do |use_case|
-    use_case["notice"] && use_case["docs_url"] && resource.relative_url.start_with?(use_case["docs_url"])
-  end
 %>
 <section class="docs-shell">
   <aside class="docs-shell__sidebar">
@@ -33,7 +30,6 @@ layout: default
     </header>
 
     <div class="prose">
-      <% if retired %><%= render Ui::Callout.new(variant: "warning") do %><%= retired["notice"] %><% end %><% end %>
       <%= page_content %>
     </div>
   </article>
