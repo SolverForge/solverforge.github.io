@@ -10,8 +10,8 @@ description: >
 ---
 
 <%= render Ui::Callout.new(title: "Historical release note", variant: "warning") do %>
-This post records an older CLI line. The current CLI is `solverforge-cli 4.3.0`,
-which scaffolds `solverforge 0.32.1` with the same project layout; see the
+This post records an older CLI line. The current CLI is `solverforge-cli 4.3.1`,
+which scaffolds `solverforge 0.32.2` with the same project layout; see the
 [4.3.x CLI release note](/blog/releases/2026/12/09/solverforge-cli-4-3-x/).
 <% end %>
 

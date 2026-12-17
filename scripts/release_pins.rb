@@ -13,7 +13,7 @@ require "uri"
 module ReleasePins
   CURRENT = {
     "solverforge" => "0.32.2",
-    "solverforge-cli" => "4.3.0",
+    "solverforge-cli" => "4.3.1",
     "solverforge-ui" => "0.9.1",
     "solverforge-maps" => "2.5.0"
   }.freeze
@@ -26,7 +26,7 @@ module ReleasePins
   # The runtime the published CLI scaffolds, read from its
   # src/scaffold_target.rs (RUNTIME_CRATE_VERSION). It moves with the CLI pin,
   # independently of RUNTIME, because the CLI and the core publish separately.
-  CLI_SCAFFOLD_RUNTIME = "0.32.1"
+  CLI_SCAFFOLD_RUNTIME = "0.32.2"
 
   # The maps crate the published CLI's web scaffolds declare, read from its
   # src/scaffold_target.rs (MAPS_TARGET_LABEL). Like the runtime, it moves with

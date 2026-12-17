@@ -109,7 +109,7 @@ workflow change.
 | Retired number | `solverforge-py v0.8.0` | Tagged, never published to PyPI |
 | Previous Python package | `solverforge 0.7.2` | Core `0.23.0`; 30/60-second cap on solves without a time limit |
 | Rust core | `solverforge 0.32.2` | The binding compiles exactly this release. See the [core release note](/blog/releases/2026/12/02/solverforge-0-32-x/) |
-| CLI | `solverforge-cli 4.3.0` | Fresh scaffolds target core `0.32.1`; see the [CLI release note](/blog/releases/2026/12/09/solverforge-cli-4-3-x/) |
+| CLI | `solverforge-cli 4.3.1` | Fresh scaffolds target core `0.32.2`; see the [CLI release note](/blog/releases/2026/12/09/solverforge-cli-4-3-x/) |
 | Rust use-case bundle | December 10 app releases | All nine target core `0.32.2` and UI `0.9.1`; see the [use-case 3.0 release note](/blog/releases/2026/11/03/solverforge-usecases-3-0/#december-10-releases-solverforge-0322) |
 
 The `v0.8.2` source tag points to

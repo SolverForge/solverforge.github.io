@@ -12,8 +12,8 @@ require_relative "release_pins"
 # Provenance of the audited solverforge-cli artifact. A newer publish moves
 # ReleasePins::CLI, and then these two values must be re-audited before the
 # gate passes again.
-EXPECTED_SOURCE_SHA = "125317e6362176210777d7dc7c838450a629f681"
-EXPECTED_ARTIFACT_SHA256 = "71de0aa907cb5c6bc0ad4ca092456be3e67e7971c1901da93fa5b6bea884c07e"
+EXPECTED_SOURCE_SHA = "7d6acd5b00feb29a5b5b8ca2cb6283abe373db06"
+EXPECTED_ARTIFACT_SHA256 = "1c642d53f7f1f7b34e5140b42bee3a8779218b603e93da875b70b102082464b6"
 
 EXPECTED_CLI_VERSION = ReleasePins::CLI
 EXPECTED_RUNTIME_VERSION = ReleasePins::CLI_SCAFFOLD_RUNTIME

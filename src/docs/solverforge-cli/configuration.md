@@ -132,11 +132,11 @@ Fresh projects also start with an app spec like this:
 name = "my-scheduler"
 starter = "neutral-shell"
 shell = "web"
-cli_version = "4.3.0"
+cli_version = "4.3.1"
 
 [runtime]
-target = "solverforge 0.32.1"
-runtime_source = "crates.io: solverforge 0.32.1"
+target = "solverforge 0.32.2"
+runtime_source = "crates.io: solverforge 0.32.2"
 ui_source = "crates.io: solverforge-ui 0.9.1"
 
 [demo]
@@ -148,10 +148,10 @@ name = "Plan"
 score = "HardSoftScore"
 ```
 
-This example reflects the `solverforge-cli 4.3.0` web scaffold target. Fresh
-web generated apps target `solverforge 0.32.1`, take the CLI's
-`solverforge-ui 0.9.1` scaffold target, and omit `ui_source` entirely for the
-`api`, `cli`, and `mcp` shells.
+This example shows the published `solverforge-cli 4.3.1` web scaffold.
+The CLI writes `target = "solverforge 0.32.2"` and
+`runtime_source = "crates.io: solverforge 0.32.2"` in all four shells.
+Only the web shell includes `ui_source` for `solverforge-ui 0.9.1`.
 
 Record any later app-owned target changes explicitly in that app's dependency
 manifest and `solverforge.app.toml`.

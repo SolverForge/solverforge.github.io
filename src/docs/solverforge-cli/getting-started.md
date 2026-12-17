@@ -49,17 +49,21 @@ solverforge --version
 output names the CLI and every crate a new project depends on:
 
 ```text
-solverforge solverforge-cli 4.3.0
-CLI version: 4.3.0
-Scaffold runtime target: SolverForge crate target 0.32.1
+solverforge solverforge-cli 4.3.1
+CLI version: 4.3.1
+Scaffold runtime target: SolverForge crate target 0.32.2
 Scaffold UI target: solverforge-ui 0.9.1
 Scaffold maps target: solverforge-maps 2.3.3
 Scaffold MCP target: rmcp 3.9.0
-Runtime source: crates.io: solverforge 0.32.1
+Runtime source: crates.io: solverforge 0.32.2
 UI source: crates.io: solverforge-ui 0.9.1
 Maps source: crates.io: solverforge-maps 2.3.3
 MCP source: crates.io: rmcp 3.9.0
 ```
+
+Check the
+[resolved runtime](/docs/solverforge-cli/#check-the-runtime-an-app-uses)
+inside each project before upgrading it.
 
 To update an existing install, add `--force` to the same `cargo install`
 command.

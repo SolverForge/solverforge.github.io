@@ -22,11 +22,12 @@ compiles against that release. The workspace declares Rust `1.95`.
 
 For end-to-end app scaffolding, prefer the standalone
 [`solverforge-cli`](https://github.com/solverforge/solverforge-cli) workflow.
-`solverforge-cli 4.3.0` scaffolds `solverforge 0.32.1`; an app
-scaffolded by it or by an earlier CLI pins an older core, so read the
-`solverforge` version in its `Cargo.toml` and see the
+`solverforge-cli 4.3.1` scaffolds `solverforge 0.32.2`; an app
+created with an older CLI may still have an earlier patch in `Cargo.lock`.
+Check the
+[resolved version](/docs/solverforge-cli/#check-the-runtime-an-app-uses) and see the
 [0.32.x upgrade checklist](/blog/releases/2026/12/02/solverforge-0-32-x/#upgrade-checklist)
-before moving it to 0.32.1.
+before moving it to 0.32.2.
 
 ```bash
 cargo install solverforge-cli
@@ -169,7 +170,7 @@ score Some(HardSoftScore(0, 0))
 
 ## API Reference
 
-Consult the [`v0.32.1` implementation](https://github.com/SolverForge/solverforge/tree/v0.32.1)
+Consult the [`v0.32.2` implementation](https://github.com/SolverForge/solverforge/tree/v0.32.2)
 and the repository `crates/*/WIREFRAME.md` API maps for this source line.
 [docs.rs/solverforge](https://docs.rs/solverforge/) serves published crate APIs;
 select the version matching your dependency.

@@ -11,10 +11,12 @@ description: >
 <h1>solverforge-cli</h1>
 
 <%= render Ui::Callout.new do %>
-This manual documents the `solverforge-cli 4.3.0` interface. Fresh projects use
+This manual documents the `solverforge-cli 4.3.1` interface. Fresh projects use
 the scaffold targets baked into the binary you have installed; run
 `solverforge --version` to confirm the exact runtime, UI, maps, and MCP targets.
-Fresh scaffolds target `solverforge 0.32.1`. The default
+Fresh scaffolds target `solverforge 0.32.2` in all four shells.
+
+The default
 `move_thread_count = "auto"` evaluates local search on up to four evaluators
 when its measurements say parallel windows are faster; `"none"` keeps it
 sequential.
@@ -32,6 +34,15 @@ then uses:
 - `solverforge-ui` for the shipped frontend in web-shell projects
 - `solverforge-maps` for map and routing integration in web-shell projects
 - `rmcp` for the Model Context Protocol server in MCP-shell projects
+
+## Check the runtime an app uses
+
+`solverforge --version` reports the dependency requirement written by the CLI.
+Run `cargo tree -p solverforge --depth 0` inside the app to see the version
+Cargo resolved. If `Cargo.lock` still selects `0.32.1`, run
+`cargo update -p solverforge --precise 0.32.2` and rerun the tests. The
+`0.32.2` fix prevents grouped scalar construction from repeatedly displacing
+rows that are required while unassigned.
 
 ## Mental Model
 
