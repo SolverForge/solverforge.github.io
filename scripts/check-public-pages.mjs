@@ -1,3 +1,4 @@
+import { checkComparison } from "./check-benchmark-comparison.mjs";
 import { createServer } from "node:http";
 import {
   existsSync,
@@ -1106,10 +1107,18 @@ async function checkBenchmarksPage(origin) {
     if (data.ranking_policy !== "wall-110-v1" || !(await page.locator("main").innerText()).includes(data.ranking_policy)) {
       failures.push({ path: "/benchmarks/", issue: "Missing official wall-time policy" });
     }
+    await checkComparison(page, data, raw);
     for (const problem of data.problems) {
+      await page.locator(`.benchmark-picker [aria-controls="${problem.benchmark_name}"]`).click();
       const attempts = page.locator(`#${problem.benchmark_name} .benchmark-attempts`);
       await attempts.locator("summary").click();
+      await attempts.locator('[name="budget"]').selectOption("");
       const results = raw.results.filter((row) => row.run_id === problem.id);
+      await attempts.locator('[name="outcome"]').selectOption("flag");
+      if (await attempts.locator("tbody tr:not([hidden])").count() !== results.filter(row => row.wall_time_over_limit).length) {
+        failures.push({ path: "/benchmarks/", issue: `${problem.benchmark_name} diagnostic filter differs from evidence` });
+      }
+      await attempts.locator('[name="outcome"]').selectOption("");
       const late = results.filter((row) => row.watchdog_killed || row.actual_time_seconds == null ||
         row.actual_time_seconds > 1.1 * row.time_limit_seconds);
       const rows = attempts.locator("tbody tr:not([hidden])");
@@ -1122,6 +1131,12 @@ async function checkBenchmarksPage(origin) {
       }
       await attempts.locator('[name="timing"]').selectOption("");
       await attempts.locator("summary").click();
+    }
+    // With scripts disabled every problem and budget must still be readable.
+    await page.route("**/*", route => route.request().resourceType() === "script" ? route.abort() : route.continue());
+    await page.reload({ waitUntil: "load" });
+    for (const problem of data.problems) {
+      await page.locator(`#${problem.benchmark_name} .benchmark-breakdown > summary`).click();
     }
     // Every budget readout must remain readable without ellipsis or clipping.
     for (const width of [1440, 1024, 390]) {
@@ -1194,7 +1209,7 @@ async function checkBenchmarksPage(origin) {
             cells: [...tr.querySelectorAll("td")].map((td) => td.textContent.trim()),
           })),
         })),
-        provenance: section.querySelector("details") ? true : false,
+        provenance: Boolean(section.querySelector(".benchmark-provenance a[href*='commit']")),
         named: [...section.querySelectorAll(".benchmark-solvers a[data-solver]")].map((link) => ({
           solver: link.dataset.solver,
           name: link.textContent.trim(),
@@ -1278,7 +1293,7 @@ async function checkBenchmarksPage(origin) {
           expected: problem.title,
         });
       }
-      if (!problem.scale && section.tables.length !== problem.time_limits_seconds.length) {
+      if (section.tables.length !== problem.time_limits_seconds.length) {
         failures.push({
           path: "/benchmarks/",
           issue: `${problem.benchmark_name} shows ${problem.time_limits_seconds.length} budgets`,
@@ -1294,8 +1309,10 @@ async function checkBenchmarksPage(origin) {
         "Runtime (feasible)",
         "Mean runtime",
         "Above 110%",
+        "Errors",
+        "Watchdog kills",
       ];
-      for (const table of problem.scale ? [] : section.tables) {
+      for (const table of section.tables) {
         if (table.headers.join("|") !== expectedHeaders.join("|")) {
           failures.push({
             path: "/benchmarks/",
@@ -1308,7 +1325,7 @@ async function checkBenchmarksPage(origin) {
       }
       // Every tested budget must contribute its own rows, derived from the run's
       // own summaries so adding a budget cannot pass by rendering an empty table.
-      const expectedRows = problem.scale ? 0 : problem.summaries.length;
+      const expectedRows = problem.summaries.length;
       if (section.rows !== expectedRows) {
         failures.push({
           path: "/benchmarks/",

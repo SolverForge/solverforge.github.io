@@ -145,7 +145,14 @@ and the portable tutorial verifiers.
 
 ## Benchmark snapshot
 
-`/benchmarks/` renders a checked-in warehouse snapshot, grouped by problem. Refresh
+`/benchmarks/` renders a checked-in warehouse snapshot, grouped by problem.
+The comparison uses published solver orders. Switching budgets selects a ranking;
+filters hide rows without recalculating it. The instance explorer has independent
+filters for timing eligibility and diagnostic flags. Without JavaScript all
+problems and budgets remain available. Add a label and SVG path in
+`src/_data/benchmark_navigation.yml` for each new problem.
+
+Refresh
 it with `ruby scripts/import-benchmarks.rb` (requires `psql`; defaults to the
 local `solverforge_bench` database, or uses `BENCH_DATABASE_URL`). The importer uses
 one read-only transaction and **never runs benchmarks**. It selects the latest

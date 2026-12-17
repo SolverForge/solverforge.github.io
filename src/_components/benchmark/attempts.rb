@@ -4,10 +4,14 @@ require "json"
 require_relative "../../../scripts/lib/benchmark_timing"
 
 class Benchmark::Attempts < Bridgetown::Component
-  def initialize(problem:)
-    @problem = problem
+  def self.by_run
     snapshot = JSON.parse(File.read(File.expand_path("../../benchmarks/results.json", __dir__)))
-    @rows = snapshot.fetch("results").select { |row| row.fetch("run_id") == problem.fetch("id") }
+    snapshot.fetch("results").group_by { |row| row.fetch("run_id") }
+  end
+
+  def initialize(problem:, rows:)
+    @problem = problem
+    @rows = rows
   end
 
   def status(row)

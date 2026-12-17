@@ -414,6 +414,15 @@ class BenchmarkSnapshotTest
     end
   end
 
+  def test_problem_navigation
+    navigation = YAML.safe_load_file(File.join(ROOT, "src/_data/benchmark_navigation.yml"))
+    @summary.fetch("problems").each do |problem|
+      item = navigation.fetch(problem.fetch("benchmark_name"))
+      assert(!item.fetch("label").strip.empty?)
+      assert(item.fetch("icon").match?(/\AM[0-9]/))
+    end
+  end
+
   def test_site_has_no_python_tooling
     assert(Dir.glob(File.join(ROOT, "scripts/**/*.py")).empty?, "Python scripts remain")
     assert(!File.read(File.join(ROOT, "Makefile")).include?("python3"), "Makefile still requires Python")

@@ -1,0 +1,92 @@
+<div class="benchmark-ui">
+  <div class="row lead">
+    <div>
+      <div class="eyebrow"><%= @problem['datasets'].join(', ') %> · <%= @problem['instances'] %> <%= @scale ? 'instance' : 'instances' %> · <time datetime="<%= @problem['completed_at'] %>"><%= @problem['completed_at'][0, 10] %> UTC</time></div>
+      <h2><%= @problem['title'] %></h2>
+      <p class="subtitle"><%= @problem['description'] %></p>
+    </div>
+    <div class="switch" role="group" aria-label="Requested budget" hidden>
+      <% @budgets.each do |budget| %>
+        <button data-seconds="<%= budget %>"><%= budget %> s</button>
+      <% end %>
+    </div>
+  </div>
+  <div class="controls" hidden>
+    <details class="choose">
+      <summary>Solvers</summary>
+      <div class="choices">
+        <% order(@budgets.first).each do |id| %>
+          <label><input type="checkbox" value="<%= id %>" checked> <%= name(id) %></label>
+        <% end %>
+      </div>
+    </details>
+    <select aria-label="Solver results">
+      <option value="all">All outcomes</option>
+      <option value="full">Full feasibility</option>
+      <option value="miss">Missed instances</option>
+      <option value="flag">With flags</option>
+      <option value="clean">No flags</option>
+      <option value="kill">Watchdog kills</option>
+      <option value="late">Timing exclusions</option>
+    </select>
+    <button class="clear" disabled>Reset filters</button>
+    <output class="scope"></output>
+  </div>
+  <% @budgets.each do |budget| %>
+    <% early = @budgets.select { |t| t < budget } %>
+    <% cutoff = (budget * 1.1).round(3) %>
+    <div data-comparison="<%= budget %>">
+      <div class="rules">
+        <% if @scale %>
+          <span>1 · Hard violations</span> → 2 · Soft cost
+        <% else %>
+          <span>1 · Feasible at <%= budget %> s</span> → <%= early.empty? ? '2' : '2 · Earlier coverage → 3' %> · Quality
+        <% end %>
+        · Wall limit: <%= cutoff %> s (110% of <%= budget %> s)
+      </div>
+      <div class="panel <%= 'first' if early.empty? && !@scale %>">
+        <div class="reason"><b>Why first?</b> <%= reason(budget) %></div>
+        <div class="filtered reason" hidden></div>
+        <div class="matrix head">
+          <div>Solver<small>Tested version</small></div>
+          <% if @scale %>
+            <div>Hard violations ↓<small>First criterion</small></div><div>Soft cost ↓<small>Tiebreak only</small></div>
+            <div>Plan status<small>Hard feasibility</small></div><div>Wall time<small>Measured</small></div><div>Overrun<small>Above request</small></div>
+          <% else %>
+            <div>Qualified ↑<small>Requested: <%= budget %> s</small></div><div>Earlier coverage<small>Shortest first</small></div>
+            <div>Mean gap ↓<small>Mean cost · samples</small></div><div>Mean wall time<small>Qualified only</small></div><div>Excluded<small>Timing · all attempts</small></div>
+          <% end %>
+        </div>
+        <% order(budget).each_with_index do |id, i| %>
+          <% row = @summaries.fetch([id, budget]) %>
+          <% score = @scale && @scale['rows'][i] %>
+          <% attempts = @attempts.fetch([id, budget]) %>
+          <% late = attempts.count { |r| !BenchmarkTiming.eligible?(r) } %>
+          <% flags = attempts.count { |r| r['wall_time_over_limit'] } %>
+          <% kills = attempts.count { |r| r['watchdog_killed'] } %>
+          <div class="matrix <%= 'sf' if id == 'solverforge' %>" data-id="<%= id %>" data-full="<%= row['feasible'] == row['total'] %>" data-flags="<%= flags %>" data-kills="<%= kills %>" data-late="<%= late %>">
+            <div><div class="solver">
+              <em><%= score && (score['excluded'] || !score['score']) ? '—' : i + 1 %></em>
+              <div><a href="<%= @links.fetch(id)['url'] %>"><%= name(id) %></a><small><%= row['version'] %></small></div>
+            </div></div>
+            <% if score %>
+              <% over = score['seconds'] && [score['seconds'] - budget, 0].max %>
+              <div><span class="slot">Hard violations</span><strong><%= number(score['hard_violations']) %></strong></div>
+              <div><span class="slot">Soft cost</span><b><%= number(score['soft_cost']) %></b></div>
+              <div><span class="slot">Plan status</span><%= score['score'] ? (score['feasible'] ? 'Feasible' : 'Infeasible') : 'No plan' %><small><%= 'Excluded' if score['excluded'] %></small></div>
+              <div><span class="slot">Wall time</span><b><%= number(score['seconds'], 3, ' s') %></b></div>
+              <div><span class="slot">Overrun</span><b><%= number(over, 3, ' s') %></b><small><%= number(over && over * 100.0 / budget, 2, '%') %></small></div>
+            <% else %>
+              <div><span class="slot">Qualified</span><strong><%= row['feasible'] %> / <%= row['total'] %></strong><div class="bar"><i style="width:<%= 100.0 * row['feasible'] / row['total'] %>%"></i></div></div>
+              <div><span class="slot">Earlier coverage</span><% early.each do |t| %><span class="thin"><%= t %>s · <%= @summaries.fetch([id,t])['feasible'] %>/<%= row['total'] %></span><% end %></div>
+              <div><span class="slot">Mean gap · cost</span><b><%= number(row['gap_percent'], 2, '%') %></b><small>n=<%= row['quality_samples'] %></small><small><%= number(row['mean_cost'], 2) %> · n=<%= row['cost_samples'] %></small></div>
+              <div><span class="slot">Mean wall · qualified</span><b><%= number(row['mean_feasible_seconds'], 3, ' s') %></b><small><%= row['feasible_time_samples'] %> qualified</small></div>
+              <div><span class="slot">Timing exclusions</span><b class="<%= 'warn' if late.positive? %>"><%= late %> / <%= row['total'] %></b><div class="bar"><% if late.positive? %><i class="flag" style="width:<%= 100.0 * late / row['total'] %>%"></i><% end %></div><small><%= flags %> flagged · <%= kills %> killed</small></div>
+            <% end %>
+          </div>
+        <% end %>
+      </div>
+      <p class="note">Requested: <%= budget %> s · Watchdog: <%= [budget + 5, budget * 1.25].max %> s. Only results within tolerance count. Flags are harness diagnostics. <%= 'Quality averages may cover different instances.' unless @scale %></p>
+    </div>
+  <% end %>
+</div>

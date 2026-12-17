@@ -1,0 +1,15 @@
+cvrp:
+  label: Vehicle routing
+  icon: "M6 6h14a4 4 0 0 1 0 8H8a4 4 0 0 0 0 8h14 M4 4h4v4H4z M22 20h4v4h-4z"
+employee-scheduling:
+  label: Employee scheduling
+  icon: "M5 6h20v19H5z M10 3v6m10-6v6M5 12h20m-14 6 3 3 6-6"
+job-shop-scheduling:
+  label: Job shop
+  icon: "M4 5v21h22 M8 8h9v3H8z M13 15h12v3H13z M8 22h5"
+hospital-scale:
+  label: Hospital · scale
+  icon: "M4 25V9h6V4h10v5h6v16H4 M12 13h6m-3-3v6m-3 9v-5h6v5"
+delivery-scale:
+  label: Delivery · scale
+  icon: "M3 21V7h14v14h-6m6-10h6l4 6v4h-3M5 21h-2m14 0h1 M11 22a3 3 0 1 1-6 0 3 3 0 0 1 6 0m13 0a3 3 0 1 1-6 0 3 3 0 0 1 6 0"

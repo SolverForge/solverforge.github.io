@@ -1,7 +1,8 @@
 import "$styles/index.scss"
+import "$styles/benchmark-comparison.scss"
 import "$styles/syntax-highlighting.css"
 import components from "$components/**/*.{js,jsx,js.rb,css}"
-import { initializeBenchmarkAttempts } from "./benchmark-attempts"
+import { initializeBenchmarks } from "./benchmark-attempts"
 import { initializeSearch } from "./search"
 import { initializeCrateCase, initializeStudioRules, initializeStudioSearch } from "./studio"
 import { initializeDemosceneCues, initializeUseCaseCarousel, initializeUseCaseLightbox } from "./use-cases"
@@ -109,7 +110,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initializeUseCaseLightbox()
   initializeDemosceneCues()
   initializeSearch()
-  initializeBenchmarkAttempts()
+  initializeBenchmarks()
   initializeStudioRules()
   initializeStudioSearch()
   initializeCrateCase()
