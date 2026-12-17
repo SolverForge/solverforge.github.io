@@ -45,8 +45,8 @@ upgrade checklist; the
 [0.28.x](/blog/releases/2026/11/14/solverforge-0-28-x/) release notes cover the
 lines since 0.27.0.
 
-The independently published CLI line is `solverforge-cli 4.3.0`. Fresh
-scaffolds target `solverforge 0.32.1`, with `solverforge-ui 0.9.1` and
+The independently published CLI line is `solverforge-cli 4.3.1`. Fresh
+scaffolds target `solverforge 0.32.2`, with `solverforge-ui 0.9.1` and
 `solverforge-maps 2.3.3` for the web shell and `rmcp 3.9.0` for the MCP shell.
 A generated project declares its constraint modules in
 `src/constraints/mod.rs` and assembles them in `src/constraints/assemble.rs`;
@@ -57,13 +57,13 @@ generated code is rustfmt-clean, `--field` types are imported, and `check`
 states that it does not compile the project. Generated constraint skeletons
 still panic until their placeholders are replaced, and generated telemetry
 carries the resolved phase plan once a solve ends. `generate score` accepts
-`BendableScore<H, S>`. The 4.3.0
-[Publish](https://github.com/SolverForge/solverforge-cli/actions/runs/48224753813)
-and [Release](https://github.com/SolverForge/solverforge-cli/actions/runs/48224753699)
+`BendableScore<H, S>`. The 4.3.1
+[Publish](https://github.com/SolverForge/solverforge-cli/actions/runs/50093557642)
+and [Release](https://github.com/SolverForge/solverforge-cli/actions/runs/50093557829)
 workflows and the exact-commit
-[CI run](https://github.com/SolverForge/solverforge-cli/actions/runs/48224750293)
+[CI run](https://github.com/SolverForge/solverforge-cli/actions/runs/50093540285)
 on Linux, macOS, Windows, and integration tests passed at
-`125317e6362176210777d7dc7c838450a629f681`. See the
+`7d6acd5b00feb29a5b5b8ca2cb6283abe373db06`. See the
 [4.3.x CLI release note](/blog/releases/2026/12/09/solverforge-cli-4-3-x/).
 Apps scaffolded by earlier releases pin older cores (`0.31.2` from 4.2.x, `0.31.1` from 4.1.0, `0.26.1` from
 4.0.4, `0.26.0` from 4.0.2 and 4.0.3, `0.25.1` from 4.0.0 and 4.0.1, `0.25.0` from 3.9.0,
@@ -103,10 +103,10 @@ The current UI line is `solverforge-ui 0.9.1`, and the current maps line is
 | Component     | Status              | Description |
 | ------------- | ------------------- | ----------- |
 | **Rust Core** | Published; CI and release passed | Native Rust constraint solver published as `solverforge 0.32.2`: every termination criterion applied with no hidden time limit, measured automatic parallel evaluation, seeded and checked assert modes, framework partitioned search, validated configuration, replica directors built by `ScoreDirector::with_replicas`, late acceptance that keeps its history across soft-level improvements, pluggable CVRP route metrics, bounded Clarke-Wright savings, list element groups, contiguous list ruin and nearby-list recreate, required assignments placed by an incrementally scored cursor, cascading list shadows across owners, constraint matches with planning ids, and a measured default search policy; Rust `1.95` |
-| **CLI Scaffold** | Published; CI and release passed | `solverforge-cli 4.3.0` targets `solverforge 0.32.1`, web `solverforge-ui 0.9.1` + `solverforge-maps 2.3.3`, MCP `rmcp 3.9.0`; constraints declared in `src/constraints/mod.rs` and assembled in `src/constraints/assemble.rs` |
+| **CLI Scaffold** | Published; CI and release passed | `solverforge-cli 4.3.1` targets `solverforge 0.32.2`, web `solverforge-ui 0.9.1` + `solverforge-maps 2.3.3`, MCP `rmcp 3.9.0`; constraints declared in `src/constraints/mod.rs` and assembled in `src/constraints/assemble.rs` |
 | **Python** | Published; CI and release passed | `solverforge-py 0.8.2` compiles dynamic CPython 3.14 models into the `solverforge 0.32.2` runtime with `solverforge-ui 0.9.1`; PyPI publishes `solverforge 0.8.2` |
 | **Worked Use Cases** | Released; tag Space syncs passed | `solverforge-hospital@3.0.8`, `solverforge-lessons@3.0.8`, `solverforge-deliveries@3.0.9`, `solverforge-fsr@3.0.9`, plus the repository-only `solverforge-furnace@4.0.5`, `solverforge-orders@0.3.7`, `solverforge-fleet@0.2.7`, `solverforge-flightcrew@0.3.8`, and `solverforge-ev@0.1.2`; all nine target `solverforge 0.32.2` and `solverforge-ui 0.9.1` |
-| **UI** | Published | `solverforge-ui 0.9.1` exposes framework-neutral embedded assets; `solverforge-cli 4.3.0` scaffolds it directly |
+| **UI** | Published | `solverforge-ui 0.9.1` exposes framework-neutral embedded assets; `solverforge-cli 4.3.1` scaffolds it directly |
 | **Maps** | Published | `solverforge-maps 2.5.0` builds car-legal road graphs and bicycle and foot networks, reports street names on routes, snaps itinerary stops by access direction, slows chosen roads for busy periods, and identifies its client to Overpass |
 
 ## Try It Today
@@ -220,7 +220,7 @@ The current UI line is `solverforge-ui 0.9.1`, and the current maps line is
 
 - **Core runtime line**: these manuals describe `solverforge 0.32.2`, with
   Rust `1.95`. The
-  published `solverforge-cli 4.3.0` package targets `solverforge 0.32.1` for
+  published `solverforge-cli 4.3.1` package targets `solverforge 0.32.2` for
   fresh scaffolds, whose caret requirement resolves to 0.32.2; apps scaffolded by earlier releases pin older cores
   (`0.31.2` from 4.2.x, `0.31.1` from 4.1.0, `0.26.1` from 4.0.4, `0.26.0` from 4.0.2 and 4.0.3, `0.25.1` from 4.0.0 and 4.0.1, `0.25.0` from 3.9.0, `0.24.0` from 3.8.x, `0.23.0` from 3.7.x, `0.22.0` from 3.6.0, `0.19.7` from 3.3.x),
   and an app should
