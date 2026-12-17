@@ -11,7 +11,7 @@ require "yaml"
 ROOT = File.expand_path("..", __dir__)
 
 DATA_PATH = "src/_data/use_cases.yml"
-EXPECTED_CASES = %w[hospital lessons deliveries field-service furnace orders fleet flightcrew ev hermes-workbench planner123 hermes-planner hermes-routing].freeze
+EXPECTED_CASES = %w[hospital lessons deliveries field-service furnace orders fleet flightcrew ev solverforge-studio planner123 hermes-planner hermes-routing].freeze
 # Cases with a written guide keep it; the repository-only cases ship the app
 # source instead, and every case has its own page generated from this file.
 EXPECTED_DOCS = {
@@ -19,17 +19,17 @@ EXPECTED_DOCS = {
   "lessons" => ["/docs/getting-started/solverforge-lessons-use-case/", "src/docs/getting-started/solverforge-lessons-use-case.md"],
   "deliveries" => ["/docs/getting-started/solverforge-deliveries-use-case/", "src/docs/getting-started/solverforge-deliveries-use-case.md"],
   "field-service" => ["/docs/getting-started/solverforge-fsr-use-case/", "src/docs/getting-started/solverforge-fsr-use-case.md"],
-  "hermes-workbench" => ["/docs/solverforge-workbench/", "src/docs/solverforge-workbench/index.md"]
+  "solverforge-studio" => ["/docs/solverforge-studio/", "src/docs/solverforge-studio/index.md"]
 }.freeze
 EXPECTED_SPACES = %w[hospital lessons deliveries field-service].freeze
 REPO_CASES = %w[furnace orders fleet flightcrew ev].freeze
 REPO_URL_PATTERN = %r{\Ahttps://github\.com/SolverForge/solverforge-usecases/tree/main/uc-[a-z]+\z}
-# Products built on SolverForge (Planner123 and the two Hermes Agent plugins)
+# Products built on SolverForge (Studio, Planner123 and the two Hermes Agent plugins)
 # are not web demos: each ships its source, a video with a cue sheet, and plain
 # captures of the real app instead of annotated ones. The plugins also link
 # their Hermes Marketplace entry.
 PRODUCT_CASES = {
-  "hermes-workbench" => { repo: "https://github.com/blackopsrepl/hermes-solverforge-workbench" },
+  "solverforge-studio" => { repo: "https://github.com/SolverForge/solverforge-studio" },
   "planner123" => { repo: "https://github.com/blackopsrepl/Planner123" },
   "hermes-planner" => {
     repo: "https://github.com/blackopsrepl/hermes-solverforge-planner",

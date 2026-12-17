@@ -1,8 +1,8 @@
 #!/usr/bin/env ruby
 # frozen_string_literal: true
 
-# The SolverForge Workbench docs against the engine data they render
-# (src/_data/workbench.json, written by import-workbench.rb):
+# The SolverForge Studio docs against the engine data they render
+# (src/_data/studio.json, written by import-studio.rb):
 #
 # - the data holds the four stock models, each constraint with a name unique
 #   in its model, a group, a level and a one-sentence description;
@@ -10,7 +10,7 @@
 #   constraints page explains every constraint the engine scores, exactly once,
 #   under its own group, with what it reads, costs, an example and its weight;
 # - the docs nav links the overview and each model's three pages;
-# - the Workbench product case states the same constraint counts.
+# - the Studio product case states the same constraint counts.
 #
 # With --engine BIN it also describes every model with that engine binary and
 # requires the data to match it exactly, so the pages cannot drift from the
@@ -19,9 +19,9 @@ require "json"
 require "yaml"
 require "open3"
 
-module VerifyWorkbench
+module VerifyStudio
   ROOT = File.expand_path("..", __dir__)
-  DATA = File.join(ROOT, "src/_data/workbench.json")
+  DATA = File.join(ROOT, "src/_data/studio.json")
   MODELS = %w[employee-scheduling task-scheduling pickup-delivery-routing field-service-routing].freeze
   LEVELS = %w[hard medium soft].freeze
   NAMES = {
@@ -46,9 +46,9 @@ module VerifyWorkbench
     failures.concat(check_engine(engine, data)) if engine
     total = models.sum { |m| m["constraints"].size }
     if failures.empty?
-      puts "[verify-workbench] OK: engine #{data["engine_version"]}, #{models.size} models, #{total} constraints#{engine ? ", matching #{engine}" : ""}"
+      puts "[verify-studio] OK: engine #{data["engine_version"]}, #{models.size} models, #{total} constraints#{engine ? ", matching #{engine}" : ""}"
     else
-      failures.each { |f| warn "[verify-workbench] #{f}" }
+      failures.each { |f| warn "[verify-studio] #{f}" }
       exit 1
     end
   end
@@ -75,12 +75,12 @@ module VerifyWorkbench
 
   def check_pages(models)
     failures = []
-    dir = File.join(ROOT, "src/docs/solverforge-workbench")
+    dir = File.join(ROOT, "src/docs/solverforge-studio")
     models.each do |model|
       id = model["id"]
       {
-        "index.md" => %(Workbench::Groups.new(site: site, model: "#{id}")),
-        "data.md" => %(Workbench::DataReference.new(site: site, model: "#{id}")),
+        "index.md" => %(Studio::Groups.new(site: site, model: "#{id}")),
+        "data.md" => %(Studio::DataReference.new(site: site, model: "#{id}")),
         "constraints.md" => %(<% m = "#{id}" %>),
       }.each do |file, mark|
         path = File.join(dir, id, file)
@@ -91,11 +91,11 @@ module VerifyWorkbench
       failures.concat(check_explanations(model, File.read(path))) if File.file?(path)
     end
     nav = YAML.safe_load_file(File.join(ROOT, "src/_data/docs_nav.yml"))
-    section = nav.fetch("docs").find { |item| item["href"] == "/docs/solverforge-workbench/" }
+    section = nav.fetch("docs").find { |item| item["href"] == "/docs/solverforge-studio/" }
     if section
       children = Array(section["children"])
       hrefs = children.map { |c| c["href"] }
-      expected = MODELS.map { |id| "/docs/solverforge-workbench/#{id}/" }
+      expected = MODELS.map { |id| "/docs/solverforge-studio/#{id}/" }
       failures << "docs nav lists #{hrefs}, not #{expected}" unless hrefs == expected
       children.each do |child|
         pages = Array(child["children"]).map { |c| c["href"] }
@@ -103,7 +103,7 @@ module VerifyWorkbench
         failures << "docs nav under #{child["href"]} lists #{pages}, not #{want}" unless pages == want
       end
     else
-      failures << "docs nav has no SolverForge Workbench section"
+      failures << "docs nav has no SolverForge Studio section"
     end
     failures
   end
@@ -116,13 +116,13 @@ module VerifyWorkbench
     failures = []
     group = nil
     seen = Hash.new(0)
-    sections = text.split(/^(?=## |<%= render Workbench::Rule\.new)/)
+    sections = text.split(/^(?=## |<%= render Studio::Rule\.new)/)
     sections.each do |part|
       if (heading = part[/\A## (.+?) \{#group-[a-z0-9-]+\}/, 1])
         group = heading
         next
       end
-      name = part[/\A<%= render Workbench::Rule\.new\(site: site, model: m, name: "([^"]+)"\) %>/, 1]
+      name = part[/\A<%= render Studio::Rule\.new\(site: site, model: m, name: "([^"]+)"\) %>/, 1]
       next unless name
       seen[name] += 1
       rule = model["constraints"].find { |r| r["name"] == name }
@@ -144,8 +144,8 @@ module VerifyWorkbench
   def check_product(models)
     failures = []
     cases = YAML.safe_load_file(File.join(ROOT, "src/_data/use_cases.yml"))
-    product = cases.find { |c| c["id"] == "hermes-workbench" }
-    return ["no hermes-workbench case"] unless product
+    product = cases.find { |c| c["id"] == "solverforge-studio" }
+    return ["no solverforge-studio case"] unless product
     total = models.sum { |m| m["constraints"].size }
     failures << "teaser says #{product["teaser_metric"].inspect}, not #{total} constraints" unless product["teaser_metric"].include?("#{total} constraints")
     metric = product["metrics"].find { |_, label| label == "Constraints" }
@@ -175,4 +175,4 @@ module VerifyWorkbench
   end
 end
 
-VerifyWorkbench.run(ARGV) if $PROGRAM_NAME == __FILE__
+VerifyStudio.run(ARGV) if $PROGRAM_NAME == __FILE__

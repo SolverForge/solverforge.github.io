@@ -1,21 +1,21 @@
 #!/usr/bin/env ruby
 # frozen_string_literal: true
 
-# Writes src/_data/workbench.json from a SolverForge Workbench engine binary:
+# Writes src/_data/studio.json from a SolverForge Studio engine binary:
 # every stock model as the engine describes it (summary, demos, data tables,
 # parameters, and every constraint with its group, level and description).
 # Run it against the binary of the engine release the docs describe:
 #
-#   ruby scripts/import-workbench.rb path/to/solverforge-workbench-x86_64-unknown-linux-musl
+#   ruby scripts/import-studio.rb path/to/bundled-model-host
 #
-# The docs pages, the constraint search and verify-workbench.rb all read the
+# The docs pages, the constraint search and verify-studio.rb all read the
 # file this writes, so nothing on the site restates a count by hand.
 require "json"
 require "open3"
 
-module WorkbenchImport
+module StudioImport
   ROOT = File.expand_path("..", __dir__)
-  OUT = File.join(ROOT, "src/_data/workbench.json")
+  OUT = File.join(ROOT, "src/_data/studio.json")
   ORDER = %w[employee-scheduling task-scheduling pickup-delivery-routing field-service-routing].freeze
 
   module_function
@@ -65,7 +65,7 @@ module WorkbenchImport
   end
 
   def run(engine)
-    abort("usage: import-workbench.rb <engine binary>") unless engine && File.executable?(engine)
+    abort("usage: import-studio.rb <engine binary>") unless engine && File.executable?(engine)
     out, = Open3.capture2(engine, "--version")
     version = JSON.parse(out.lines.last).fetch("version")
     ids = JSON.parse(out.lines.last).fetch("models").map { |m| m["id"] }
@@ -73,8 +73,8 @@ module WorkbenchImport
     data = { "engine_version" => version, "models" => ORDER.map { |id| model(engine, id) } }
     File.write(OUT, "#{JSON.pretty_generate(data)}\n")
     total = data["models"].sum { |m| m["constraints"].size }
-    puts "[import-workbench] engine #{version}: #{data["models"].size} models, #{total} constraints -> #{OUT}"
+    puts "[import-studio] engine #{version}: #{data["models"].size} models, #{total} constraints -> #{OUT}"
   end
 end
 
-WorkbenchImport.run(ARGV[0]) if $PROGRAM_NAME == __FILE__
+StudioImport.run(ARGV[0]) if $PROGRAM_NAME == __FILE__

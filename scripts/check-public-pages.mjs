@@ -91,13 +91,13 @@ const docsStalePatterns = [
   /Hexaly/i,
 ];
 
-// Products built on SolverForge (Planner123 and the two Hermes Agent plugins)
+// Products built on SolverForge (Studio, Planner123 and the two Hermes Agent plugins)
 // are not web demos: each slide and page carries a video with a cue sheet and
 // plain captures instead of annotated screenshots. Pinned here, not read from
 // the rendered page, so a case that loses or gains the variant fails instead of
 // being re-classified.
 const PRODUCT_CASES = {
-  "hermes-workbench": { video: "/videos/use-cases/hermes-solverforge-workbench-demo.mp4", repo: "https://github.com/blackopsrepl/hermes-solverforge-workbench", cues: 15, captures: 6 },
+  "solverforge-studio": { video: "/videos/use-cases/solverforge-studio-demo.mp4", repo: "https://github.com/SolverForge/solverforge-studio", cues: 11, captures: 7 },
   planner123: { video: "/videos/use-cases/planner123-demoscene.mp4", repo: "https://github.com/blackopsrepl/Planner123", cues: 9, captures: 4 },
   "hermes-planner": {
     video: "/videos/use-cases/hermes-solverforge-planner-demo.mp4",
@@ -114,7 +114,7 @@ const PRODUCT_CASES = {
     captures: 4,
   },
 };
-const ALL_CASES = ["hospital", "lessons", "deliveries", "field-service", "furnace", "orders", "fleet", "flightcrew", "ev", "hermes-workbench", "planner123", "hermes-planner", "hermes-routing"];
+const ALL_CASES = ["hospital", "lessons", "deliveries", "field-service", "furnace", "orders", "fleet", "flightcrew", "ev", "solverforge-studio", "planner123", "hermes-planner", "hermes-routing"];
 
 function walk(dir, predicate, out = []) {
   for (const name of readdirSync(dir)) {
@@ -146,6 +146,8 @@ function contentType(path) {
       return "text/javascript";
     case ".svg":
       return "image/svg+xml";
+    case ".webp":
+      return "image/webp";
     case ".png":
       return "image/png";
     case ".jpg":
@@ -213,8 +215,11 @@ function checkStaleCopy() {
     const html = readFileSync(file, "utf8");
     const path = relative(outputDir, file);
     const docsPage = path.startsWith("docs/") || path.startsWith("reference/");
+    // Studio ships this worker. Keep the prohibition on competitor comparisons.
+    const copy = path === "docs/solverforge-studio/index.html"
+      ? html.replaceAll("bundled HiGHS worker", "") : html;
     for (const pattern of docsPage ? [...stalePatterns, ...docsStalePatterns] : stalePatterns) {
-      if (pattern.test(html)) {
+      if (pattern.test(copy)) {
         failures.push({ file: path, pattern: pattern.toString() });
       }
     }
@@ -1872,21 +1877,21 @@ async function checkBrandFilm(origin) {
   return failures;
 }
 
-// The SolverForge Workbench docs, used as a reader would: each model's
+// The SolverForge Studio docs, used as a reader would: each model's
 // constraints page folds every constraint the engine scores into a card that a
 // click opens to its explanation, a link to one opens it in a fresh page, its
 // search narrows the model's rules, its data page documents every table, and
 // the section's search lists nothing until typed, then finds "Rest between
 // shifts" from "rst btwn" and opens its explanation.
-async function checkWorkbenchDocs(origin) {
-  const data = JSON.parse(readFileSync("src/_data/workbench.json", "utf8"));
+async function checkStudioDocs(origin) {
+  const data = JSON.parse(readFileSync("src/_data/studio.json", "utf8"));
   const browser = await chromium.launch(chromiumOptions());
   const failures = [];
-  const ready = (page) => page.waitForSelector("[data-workbench-ready]", { timeout: 8000 }).then(() => true, () => false);
+  const ready = (page) => page.waitForSelector("[data-studio-ready]", { timeout: 8000 }).then(() => true, () => false);
   try {
     for (const model of data.models) {
       const page = await browser.newPage({ viewport: { width: 1440, height: 1100 } });
-      const base = `/docs/solverforge-workbench/${model.id}/`;
+      const base = `/docs/solverforge-studio/${model.id}/`;
       const path = `${base}constraints/`;
       await page.goto(`${origin}${path}`, { waitUntil: "load" });
       if (!(await ready(page))) {
@@ -1894,9 +1899,9 @@ async function checkWorkbenchDocs(origin) {
         await page.close();
         continue;
       }
-      const cards = await page.evaluate(() => [...document.querySelectorAll("details.wb-card")].map((c) => ({
+      const cards = await page.evaluate(() => [...document.querySelectorAll("details.studio-card")].map((c) => ({
         id: c.id,
-        name: c.querySelector(".wb-card__name").textContent,
+        name: c.querySelector(".studio-card__name").textContent,
         open: c.open,
       })));
       const names = cards.map((c) => c.name).sort();
@@ -1905,15 +1910,15 @@ async function checkWorkbenchDocs(origin) {
       if (cards.some((c) => c.open)) failures.push({ path, issue: "a card is open before it is clicked" });
       const empty = [];
       for (let i = 0; i < cards.length; i += 1) {
-        const card = page.locator("details.wb-card").nth(i);
+        const card = page.locator("details.studio-card").nth(i);
         await card.locator("summary").click();
-        const text = await card.evaluate((c) => (c.open ? c.querySelector(".wb-card__body").innerText : ""));
+        const text = await card.evaluate((c) => (c.open ? c.querySelector(".studio-card__body").innerText : ""));
         if (!/Reads:/.test(text) || !/Cost:/.test(text) || !/Example:/.test(text) || text.length < 150) empty.push(cards[i].name);
       }
       if (empty.length) failures.push({ path, issue: "clicking these cards shows no full explanation", rules: empty.slice(0, 5), count: empty.length });
       const first = model.constraints[0].name;
-      await page.fill("[data-workbench-query]", first);
-      const found = await page.evaluate(() => [...document.querySelectorAll("details.wb-card")].filter((c) => !c.hidden).map((c) => c.querySelector(".wb-card__name").textContent));
+      await page.fill("[data-studio-query]", first);
+      const found = await page.evaluate(() => [...document.querySelectorAll("details.studio-card")].filter((c) => !c.hidden).map((c) => c.querySelector(".studio-card__name").textContent));
       if (found[0] !== first || found.length >= cards.length) failures.push({ path, issue: "search does not put the named rule first and narrow the list", query: first, top: found.slice(0, 3) });
       await page.close();
       const target = cards[Math.floor(cards.length / 2)];
@@ -1932,19 +1937,19 @@ async function checkWorkbenchDocs(origin) {
       await deep.close();
       const dataPage = await browser.newPage({ viewport: { width: 1440, height: 1100 } });
       await dataPage.goto(`${origin}${base}data/`, { waitUntil: "load" });
-      const tables = await dataPage.locator(".wb-table--fields").count();
+      const tables = await dataPage.locator(".studio-table--fields").count();
       if (tables !== model.tables.length) failures.push({ path: `${base}data/`, issue: "data page does not document every table", tables, expected: model.tables.length });
       await dataPage.close();
     }
     const page = await browser.newPage({ viewport: { width: 1440, height: 1100 } });
-    const path = "/docs/solverforge-workbench/";
+    const path = "/docs/solverforge-studio/";
     await page.goto(`${origin}${path}`, { waitUntil: "load" });
     if (!(await ready(page))) {
       failures.push({ path, issue: "constraint search never initialised" });
     } else {
-      if ((await page.locator(".wb-search .wb-hit").count()) !== 0) failures.push({ path, issue: "search lists constraints before anything is typed" });
-      await page.fill("[data-workbench-search] [data-workbench-query]", "rst btwn");
-      const top = await page.locator(".wb-search .wb-hit a").first();
+      if ((await page.locator(".studio-search .studio-hit").count()) !== 0) failures.push({ path, issue: "search lists constraints before anything is typed" });
+      await page.fill("[data-studio-search] [data-studio-query]", "rst btwn");
+      const top = await page.locator(".studio-search .studio-hit a").first();
       const name = await top.textContent();
       if (!name.startsWith("Rest between shifts")) failures.push({ path, issue: "fuzzy search does not rank Rest between shifts first for 'rst btwn'", top: name });
       await top.click();
@@ -1953,13 +1958,30 @@ async function checkWorkbenchDocs(origin) {
       await page.waitForTimeout(200);
       const opened = await page.evaluate(() => {
         const card = document.getElementById(decodeURIComponent(location.hash.slice(1)));
-        return card ? { open: card.open, name: card.querySelector(".wb-card__name")?.textContent } : null;
+        return card ? { open: card.open, name: card.querySelector(".studio-card__name")?.textContent } : null;
       });
       if (!opened?.open || !opened.name?.startsWith("Rest between shifts")) failures.push({ path, issue: "a search result does not open its explanation", opened });
     }
+    const article = "/blog/technical/2026/12/17/the-101st-crate/";
+    await page.goto(`${origin}${article}`);
+    const example = page.locator("[data-crate-case]");
+    if (!(await example.isVisible())) {
+      failures.push({ path: article, issue: "dispatch example did not initialize" });
+    } else {
+      const vans = example.locator("select");
+      for (const [a, b, verdict] of [["2", "2", "15 min"], ["2", "3", "9 min"], ["3", "2", "6 min"], ["3", "3", "Infeasible"]]) {
+        await vans.first().selectOption(a);
+        await vans.last().selectOption(b);
+        const output = await example.locator("output").textContent();
+        const cells = await page.locator(".crate-selected td").allTextContents();
+        if (cells[0] !== a || cells[1] !== b || cells[4] !== verdict || !output.includes(`Original: ${verdict}.`)) {
+          failures.push({ path: article, issue: "dispatch result mismatch", a, b, output, cells });
+        }
+      }
+    }
     await page.close();
   } catch (error) {
-    failures.push({ path: "/docs/solverforge-workbench/", issue: "workbench docs check threw", error: String(error) });
+    failures.push({ path: "/docs/solverforge-studio/", issue: "studio docs check threw", error: String(error) });
   }
   await browser.close();
   return failures;
@@ -2087,7 +2109,7 @@ let benchmarksDocs = [];
 let releaseDocs = [];
 let brandFilm = [];
 let sessionVideo = [];
-let workbenchDocs = [];
+let studioDocs = [];
 
 try {
   layoutFailures = await checkLayout(origin, paths);
@@ -2099,7 +2121,7 @@ try {
   releaseDocs = await checkReleaseDocs(origin);
   brandFilm = await checkBrandFilm(origin);
   sessionVideo = await checkSessionVideo(origin);
-  workbenchDocs = await checkWorkbenchDocs(origin);
+  studioDocs = await checkStudioDocs(origin);
 } finally {
   server.close();
 }
@@ -2118,7 +2140,7 @@ const summary = {
   releaseDocs,
   brandFilm,
   sessionVideo,
-  workbenchDocs,
+  studioDocs,
   layoutFailures,
 };
 
@@ -2136,7 +2158,7 @@ if (
   releaseDocs.length ||
   brandFilm.length ||
   sessionVideo.length ||
-  workbenchDocs.length ||
+  studioDocs.length ||
   layoutFailures.length
 ) {
   process.exit(1);
