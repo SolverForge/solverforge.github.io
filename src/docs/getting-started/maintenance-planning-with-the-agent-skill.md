@@ -56,7 +56,7 @@ so every step below can also be done by hand with the
 ## Before You Start
 
 - Rust stable `1.95+` and Cargo
-- `solverforge-cli 4.3.0`, which scaffolds `solverforge 0.32.1`:
+- `solverforge-cli 4.3.1`, which scaffolds `solverforge 0.32.2`:
 
   ```bash
   cargo install solverforge-cli --locked

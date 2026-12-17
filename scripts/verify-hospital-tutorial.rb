@@ -32,8 +32,8 @@ PAGE_URL = "/docs/getting-started/solverforge-hospital-use-case/"
 RENDERED = File.join(SITE_ROOT, "output", PAGE_URL, "index.html")
 
 # The published artifacts this page documents.
-CLI_VERSION = "4.3.0"
-RUNTIME_VERSION = "0.32.1"
+CLI_VERSION = "4.3.1"
+RUNTIME_VERSION = "0.32.2"
 UI_VERSION = "0.9.1"
 APP_VERSION = "3.0.8"
 SPACE_URL = "https://huggingface.co/spaces/SolverForge/solverforge-hospital"
