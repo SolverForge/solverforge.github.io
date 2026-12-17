@@ -14,13 +14,32 @@ its decisions against your formulation. If you have a roster or a set of stops i
 [one of the four built-in models](#the-four-stock-models).
 
 [Watch Studio in 2:20](/use-cases/solverforge-studio/) ·
-[Work through the dispatch example](/blog/technical/2026/12/17/the-101st-crate/) ·
+[Read the route pooling study](/blog/technical/2026/12/17/the-101st-crate/) ·
 [Install Studio](#install)
 
 ## Check a plan against a formulation
 
 A dispatcher has two crates left to load. Van 3 has one space. The proposed
 plan sends both crates on Van 3 and reports zero delay.
+
+The controls below replay the [four checked assignments](https://github.com/SolverForge/solverforge-studio/blob/master/docs/studio/case/observed.txt).
+A costs nine minutes on Van 2, B costs six. The faulty model allows one extra crate.
+Try sending B to Van 2 while A stays on Van 3.
+
+<div class="crate-case" data-crate-case hidden>
+  <fieldset><legend>Which van takes each crate?</legend>
+    <label>A · C-100 <select aria-label="Van for C-100"><option value="2">Van 2</option><option value="3" selected>Van 3</option></select></label>
+    <label>B · C-101 <select aria-label="Van for C-101"><option value="2">Van 2</option><option value="3" selected>Van 3</option></select></label>
+  </fieldset>
+  <output aria-live="polite"></output>
+</div>
+
+| A | B | Van 2 | Van 3 | Original | Faulty |
+|:--|:--|--:|--:|:--|:--|
+| 2 | 2 | 100 | 99 | 15 min | 15 min |
+| 2 | 3 | 99 | 100 | 9 min | 9 min |
+| 3 | 2 | 99 | 100 | 6 min | 6 min |
+| 3 | 3 | 98 | 101 | Infeasible | 0 min |
 
 ![Van 3’s extra crate and the capacity check in Studio](/images/use-cases/studio-loads.webp)
 

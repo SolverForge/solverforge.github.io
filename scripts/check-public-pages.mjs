@@ -1964,9 +1964,15 @@ async function checkStudioDocs(origin) {
     }
     const article = "/blog/technical/2026/12/17/the-101st-crate/";
     await page.goto(`${origin}${article}`);
+    for (const file of ["pool.lp", "without-15.lp", "fleet25.lp"]) {
+      if (await page.locator(`a[href="/experiments/studio/${file}"]`).count() !== 1) {
+        failures.push({ path: article, issue: "missing route experiment", file });
+      }
+    }
+    await page.goto(`${origin}${path}`);
     const example = page.locator("[data-crate-case]");
     if (!(await example.isVisible())) {
-      failures.push({ path: article, issue: "dispatch example did not initialize" });
+      failures.push({ path, issue: "dispatch example did not initialize" });
     } else {
       const vans = example.locator("select");
       for (const [a, b, verdict] of [["2", "2", "15 min"], ["2", "3", "9 min"], ["3", "2", "6 min"], ["3", "3", "Infeasible"]]) {
@@ -1975,7 +1981,7 @@ async function checkStudioDocs(origin) {
         const output = await example.locator("output").textContent();
         const cells = await page.locator(".crate-selected td").allTextContents();
         if (cells[0] !== a || cells[1] !== b || cells[4] !== verdict || !output.includes(`Original: ${verdict}.`)) {
-          failures.push({ path: article, issue: "dispatch result mismatch", a, b, output, cells });
+          failures.push({ path, issue: "dispatch result mismatch", a, b, output, cells });
         }
       }
     }
