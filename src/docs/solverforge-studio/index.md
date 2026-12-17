@@ -14,7 +14,7 @@ its decisions against your formulation. If you have a roster or a set of stops i
 [one of the four built-in models](#the-four-stock-models).
 
 [Watch Studio in 2:20](/use-cases/solverforge-studio/) ·
-[Read the route pooling study](/blog/technical/2026/12/17/the-101st-crate/) ·
+[Why we’re building Studio](/blog/technical/2026/12/17/the-101st-crate/) ·
 [Install Studio](#install)
 
 ## Check a plan against a formulation

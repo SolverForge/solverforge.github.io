@@ -231,6 +231,25 @@ img {
   padding: 4rem 0 5rem;
 }
 
+.post-shell .studio-shot {
+  margin: 2rem 0;
+
+  a, img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 0.75rem;
+    cursor: zoom-in;
+  }
+
+  figcaption {
+    margin-top: 0.75rem;
+    color: var(--sf-text-soft);
+    font-size: 0.95rem;
+    line-height: 1.5;
+  }
+}
+
 .page-shell__header,
 .docs-shell__header,
 .post-shell__header {
