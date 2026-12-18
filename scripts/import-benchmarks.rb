@@ -112,8 +112,8 @@ module BenchmarkImport
     return {} unless run["benchmark_category"] == "huge_scale"
 
     name = run.fetch("benchmark_name")
-    outcomes = outcomes.select { |outcome| outcome.fetch("run_id") == run.fetch("id") }
-    key = ->(row) { [row.fetch("instance"), row.fetch("solver"), row.fetch("time_limit_seconds")] }
+    outcomes = outcomes.select { |outcome| outcome.fetch("benchmark_name") == name }
+    key = ->(row) { [row.fetch("run_id"), row.fetch("instance"), row.fetch("solver"), row.fetch("time_limit_seconds")] }
     unless outcomes.map(&key).sort == rows.map(&key).sort
       raise ArgumentError, "Incomplete large-scale outcomes for #{name}"
     end
@@ -204,7 +204,20 @@ module BenchmarkImport
     end
 
     problems = runs.map do |run|
-      rows = results.select { |row| row.fetch("run_id") == run.fetch("id") }
+      rows = results.select { |row| row.fetch("benchmark_name") == run.fetch("benchmark_name") }
+      extra = run["additional_source"]
+      if extra && (extra.fetch("run_kind") != "candidate" || extra.fetch("git_dirty") ||
+                   extra.fetch("id") == run.fetch("id") || !run.fetch("solvers").include?(extra.fetch("solver")) ||
+                   rows.count { |row| row.fetch("run_id") == run.fetch("id") } != run.fetch("base_result_count"))
+        raise ArgumentError, "Invalid additional benchmark source"
+      end
+      rows.each do |row|
+        source = extra && row.fetch("solver") == extra.fetch("solver") ? extra : run
+        unless row.fetch("run_id") == source.fetch("id") && run.fetch("solvers").include?(row.fetch("solver")) &&
+               run.fetch("time_limits_seconds").include?(row.fetch("time_limit_seconds"))
+          raise ArgumentError, "Unexpected solver, budget or source run"
+        end
+      end
       unless run.fetch("run_kind") == "candidate" && rows.all? { |row| row.fetch("dataset_set") == "canonical" }
         raise ArgumentError, "Only full canonical candidate runs may be published"
       end

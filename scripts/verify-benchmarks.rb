@@ -117,7 +117,7 @@ class BenchmarkSnapshotTest
     huge = @snapshot.fetch("runs").select { |run| run["benchmark_category"] == "huge_scale" }
     assert_equal(huge.map { |run| run.fetch("benchmark_name") }.sort, scale.map { |problem| problem.fetch("benchmark_name") }.sort)
     scale.each do |problem|
-      outcomes = @snapshot.fetch("scale_outcomes").select { |row| row.fetch("run_id") == problem.fetch("id") }
+      outcomes = @snapshot.fetch("scale_outcomes").select { |row| row.fetch("benchmark_name") == problem.fetch("benchmark_name") }
       assert_equal(problem.fetch("result_count"), outcomes.length)
       parse = ->(score) { score && score.split("/").map { |part| -part.to_i } }
       totals = outcomes.group_by { |row| row.fetch("solver") }.transform_values do |rows|
@@ -180,7 +180,7 @@ class BenchmarkSnapshotTest
     changed = copy(@snapshot)
     problem = @summary.fetch("problems").find { |item| item["benchmark_name"] == "delivery-scale" }
     winner = problem.fetch("solvers").first
-    results = changed.fetch("results").select { |row| row["run_id"] == problem["id"] }
+    results = changed.fetch("results").select { |row| row["benchmark_name"] == problem["benchmark_name"] }
     results.find { |row| row["solver"] == winner }["actual_time_seconds"] = 331
     updated = BenchmarkImport.summarize(changed).fetch("problems").find { |item| item["id"] == problem["id"] }
     assert(updated.fetch("solvers").first != winner)
@@ -191,10 +191,10 @@ class BenchmarkSnapshotTest
 
   def test_coverage_and_quality_use_only_eligible_results
     assert_equal("wall-110-v1", @summary.fetch("ranking_policy"))
-    groups = @snapshot.fetch("results").group_by { |row| row.values_at("run_id", "solver", "time_limit_seconds") }
+    groups = @snapshot.fetch("results").group_by { |row| row.values_at("benchmark_name", "solver", "time_limit_seconds") }
     @summary.fetch("problems").each do |problem|
       problem.fetch("summaries").each do |summary|
-        rows = groups.fetch([problem["id"], summary["solver"], summary["budget"]])
+        rows = groups.fetch([problem["benchmark_name"], summary["solver"], summary["budget"]])
         valid = rows.select do |row|
           row["hard_feasible"] && !row["watchdog_killed"] && row["actual_time_seconds"] <= row["time_limit_seconds"] * 1.1
         end
@@ -303,6 +303,13 @@ class BenchmarkSnapshotTest
       assert_equal(title, problem.fetch("title"))
       assert_equal(description, problem.fetch("description"))
     end
+  end
+
+  def test_cross_run_relabeling_rejected
+    changed = copy(@snapshot)
+    row = changed.fetch("results").first
+    row["run_id"] = changed.fetch("runs").find { |r| r["benchmark_name"] != row["benchmark_name"] }.fetch("id")
+    assert_raises(ArgumentError) { BenchmarkImport.summarize(changed) }
   end
 
   def test_partial_snapshot_rejected

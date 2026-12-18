@@ -23,5 +23,5 @@ pyvrp:
   name: PyVRP
   url: https://github.com/PyVRP/PyVRP
 optimaru:
-  name: optimaru
+  name: Optimaru
   url: https://github.com/optimaru/optimaru

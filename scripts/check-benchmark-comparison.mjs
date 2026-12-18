@@ -11,7 +11,7 @@ export async function checkComparison(page, data, raw) {
       else await picker.locator(`[aria-controls="${id}"]`).click();
       const section = page.locator(".benchmark-problem:visible");
       assert.equal(await section.getAttribute("id"), id);
-      const attempts = raw.results.filter((r) => r.run_id === problem.id);
+      const attempts = raw.results.filter((r) => r.benchmark_name === problem.benchmark_name);
       for (const budget of problem.time_limits_seconds) {
         await section.locator(`[data-seconds="${budget}"]`).click();
         const panel = section.locator("[data-comparison]:visible");

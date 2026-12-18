@@ -1,7 +1,7 @@
 <div class="benchmark-ui">
   <div class="row lead">
     <div>
-      <div class="eyebrow"><%= @problem['datasets'].join(', ') %> · <%= @problem['instances'] %> <%= @scale ? 'instance' : 'instances' %> · <time datetime="<%= @problem['completed_at'] %>"><%= @problem['completed_at'][0, 10] %> UTC</time></div>
+      <div class="eyebrow"><%= @problem['datasets'].join(', ') %> · <%= @problem['instances'] %> <%= @scale ? 'instance' : 'instances' %> · <% if @problem['additional_source'] %>Comparison · <time datetime="<%= @problem.fetch('comparison_date') %>"><%= @problem.fetch('comparison_date') %></time> · <%= name(@problem['additional_source']['solver']) %> from prior run<% else %><time datetime="<%= @problem['completed_at'] %>"><%= @problem['completed_at'][0, 10] %> UTC</time><% end %></div>
       <h2><%= @problem['title'] %></h2>
       <p class="subtitle"><%= @problem['description'] %></p>
     </div>

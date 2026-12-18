@@ -1007,7 +1007,7 @@ function checkScaleProblem(problem, section) {
   const failures = [];
   const fail = (issue, extra = {}) => failures.push({ path: "/benchmarks/", issue: `${problem.benchmark_name} ${issue}`, ...extra });
   const evidence = JSON.parse(readFileSync("src/benchmarks/results.json", "utf8"));
-  const outcomes = (evidence.scale_outcomes || []).filter((row) => row.run_id === problem.id);
+  const outcomes = (evidence.scale_outcomes || []).filter((row) => row.benchmark_name === problem.benchmark_name);
   const excluded = (row) => {
     const result = evidence.results.find((item) => item.run_id === row.run_id && item.solver === row.solver &&
       item.instance === row.instance && item.time_limit_seconds === row.time_limit_seconds);
@@ -1113,7 +1113,7 @@ async function checkBenchmarksPage(origin) {
       const attempts = page.locator(`#${problem.benchmark_name} .benchmark-attempts`);
       await attempts.locator("summary").click();
       await attempts.locator('[name="budget"]').selectOption("");
-      const results = raw.results.filter((row) => row.run_id === problem.id);
+      const results = raw.results.filter((row) => row.benchmark_name === problem.benchmark_name);
       await attempts.locator('[name="outcome"]').selectOption("flag");
       if (await attempts.locator("tbody tr:not([hidden])").count() !== results.filter(row => row.wall_time_over_limit).length) {
         failures.push({ path: "/benchmarks/", issue: `${problem.benchmark_name} diagnostic filter differs from evidence` });
@@ -1215,6 +1215,7 @@ async function checkBenchmarksPage(origin) {
           name: link.textContent.trim(),
           href: link.getAttribute("href") || "",
         })),
+        provenance: section.querySelector(".benchmark-provenance")?.textContent || "",
         completed: section.querySelector("time")?.getAttribute("datetime") || "",
         referencesText: section.querySelector(".benchmark-references")?.textContent || "",
         // Two charts per problem, each with a row per solver and one bar per
@@ -1349,12 +1350,15 @@ async function checkBenchmarksPage(origin) {
           expected: problem.solvers,
         });
       }
-      if (section.completed.slice(0, 10) !== problem.completed_at.slice(0, 10)) {
+      if (problem.additional_source && ![problem.additional_source.id, problem.additional_source.completed_at, problem.id, problem.completed_at].every((value) => section.provenance.includes(value))) {
+        failures.push({ path: "/benchmarks/", issue: `${problem.benchmark_name} missing source run or timestamp` });
+      }
+      if (section.completed.slice(0, 10) !== (problem.comparison_date ?? problem.completed_at).slice(0, 10)) {
         failures.push({
           path: "/benchmarks/",
           issue: `${problem.benchmark_name} shows the wrong completion date`,
           found: section.completed,
-          expected: problem.completed_at,
+          expected: problem.comparison_date ?? problem.completed_at,
         });
       }
 

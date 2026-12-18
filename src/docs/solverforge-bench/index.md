@@ -282,32 +282,33 @@ a run.
 
 ## Published Results
 
-The [results page](/benchmarks/) contains the latest publishable full canonical
-run for each problem. The [download](/benchmarks/results.json) includes every
-attempt for the displayed solvers. CVRP omits one retired adapter from the
-original 2,100 attempts.
-The catalog cohort is the nightly that completed on December 14, 2026 (UTC),
-from benchmark commit `2642ff486339f1d523219b1568110b9a23325264`:
+The [December 18 comparison](/benchmarks/) includes 5,691 attempts. One solver’s
+899 attempts come from the December 13–14 runs at `2642ff486339f1d523219b1568110b9a23325264`.
+The input hashes and budgets match across both sets. The [download](/benchmarks/results.json)
+keeps each attempt’s original `run_id`. The tables below cover the 4,792 attempts from
+[solverforge-bench 0.1.11](https://github.com/SolverForge/solverforge-bench/releases/tag/v0.1.11),
+commit `a49a60a442180fb7e482dc8d69b917aad008cf91`.
+The three catalog runs completed on December 18, 2026 (UTC):
 
 | Problem | Instances | Published results | Run |
 | --- | --- | --- | --- |
-| CVRP | 100 | 1,800 | `15bf1175-258d-4924-96c1-ace6e488ea6a` |
-| Employee scheduling | 37 | 555 | `43eed714-c61c-407c-9816-77a74b5b454d` |
-| Job-shop scheduling | 162 | 2,430 | `5b53e349-cbea-40c8-b951-7dfe4c41cc9f` |
+| CVRP | 100 | 1,800 | `3a09ef4f-9ffe-41df-a5d5-ea6e214276a3` |
+| Employee scheduling | 37 | 555 | `61367e93-3983-457a-8da4-8578819927b5` |
+| Job-shop scheduling | 162 | 2,430 | `d339fc3e-6453-41e3-9714-1f304f555d5e` |
 
 These runs tested native SolverForge **0.32.2** and Python **0.8.2**; the
 [results page](/benchmarks/) lists every solver and version in each matrix.
 Each matrix covers the 1, 10, and 60 second budgets.
 Official references cover every selected instance in all three problems.
 
-The large-scale runs completed on December 13, 2026 (UTC), in the same nightly
-and from the same commit, and tested native SolverForge **0.32.2** in a field of three solvers on hospital rostering and
-four on delivery routing, each at a 300-second budget:
+The two synthetic runs completed on December 17, 2026 (UTC). Both tested
+native SolverForge **0.32.2** with a 300-second budget. Three solvers ran
+on hospital rostering and four on delivery routing:
 
 | Problem | Instances | Published results | Run |
 | --- | --- | --- | --- |
-| Hospital rostering at scale | 1 | 3 | `ba140da7-6ca1-41f6-9396-d098d09c8c4b` |
-| Delivery routing at scale | 1 | 4 | `387516ca-4d20-408d-baf8-51a6865aac39` |
+| Hospital rostering at scale | 1 | 3 | `c4b6eac8-05d2-41fa-994e-933f848a6fc0` |
+| Delivery routing at scale | 1 | 4 | `5f71aa9f-febe-47ce-a78e-088f79ac5486` |
 
 Their instances are synthetic and carry no reference value, so the results page
 ranks their solvers by score: fewer hard-constraint violations first, then lower

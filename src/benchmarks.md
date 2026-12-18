@@ -5,7 +5,7 @@ page_class: benchmarks-page
 description: Latest full benchmark results from solverforge-bench, grouped by problem and labeled with the versions actually tested.
 ---
 
-<% runs = Benchmark::Attempts.by_run %>
+<% runs = Benchmark::Attempts.by_problem %>
 <div class="benchmark-ui benchmark-picker" hidden>
   <nav aria-label="Benchmark problems">
     <% site.data.benchmarks.problems.each do |problem| %>
@@ -23,7 +23,7 @@ description: Latest full benchmark results from solverforge-bench, grouped by pr
 
 <% site.data.benchmarks.problems.each do |problem| %>
 <section class="benchmark-problem" id="<%= problem.fetch('benchmark_name') %>">
-  <% attempts = runs.fetch(problem.fetch('id')) %>
+  <% attempts = runs.fetch(problem.fetch('benchmark_name')) %>
   <%= render Benchmark::Comparison.new(problem: problem, links: site.data.benchmark_solvers, attempts: attempts) %>
   <details class="benchmark-breakdown">
     <summary><%= problem['scale'] ? 'Scale measurements and scores' : 'Coverage, first qualifying budgets and quality charts' %></summary>
@@ -100,6 +100,10 @@ description: Latest full benchmark results from solverforge-bench, grouped by pr
     <% if problem['source_result_count'] %>
       <p>Showing <%= problem.fetch('result_count') %> of <%= problem.fetch('source_result_count') %> recorded attempts. The published comparison and download omit a retired solver.</p>
     <% end %>
+    <% if (extra = problem['additional_source']) %>
+      <p><%= site.data.benchmark_solvers.fetch(extra['solver']).fetch('short') %> results come from the previous full run on the same inputs and budgets, completed <%= extra['completed_at'] %> (UTC). Run <code><%= extra['id'] %></code> · harness <a href="https://github.com/SolverForge/solverforge-bench/commit/<%= extra['git_commit'] %>"><code><%= extra['git_commit'][0, 12] %></code></a>.</p>
+      <p>All other solvers:</p>
+    <% end %>
     <p>Full canonical <%= problem['nightly'] == false ? 'candidate run' : 'nightly candidate' %> · completed <%= problem.fetch('completed_at') %> (UTC). The warehouse's publication checks passed; the benchmark repository was clean.</p>
     <p>Run <code><%= problem.fetch('id') %></code><br />Harness commit <a href="https://github.com/SolverForge/solverforge-bench/commit/<%= problem.fetch('git_commit') %>"><code><%= problem.fetch('git_commit')[0, 12] %></code></a>.</p>
   </details>
@@ -121,7 +125,7 @@ description: Latest full benchmark results from solverforge-bench, grouped by pr
 <details markdown="1" class="benchmark-method">
 <summary>How the benchmark works</summary>
 
-Latest completed **full canonical runs**, with the versions actually tested.
+The comparison uses **full canonical runs**, with the versions actually tested. See each problem’s provenance for the source runs.
 Quick and partial runs are excluded; these are not measurements of newer releases.
 
 **Official scoring · wall-110-v1.** Every solver, including SolverForge, gets the same
