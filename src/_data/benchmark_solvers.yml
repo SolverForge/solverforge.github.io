@@ -8,6 +8,10 @@ solverforge-py:
   short: SolverForge Py
   name: SolverForge (Python)
   url: https://pypi.org/project/solverforge/
+timefold:
+  short: Timefold
+  name: Timefold Solver
+  url: https://github.com/TimefoldAI/timefold-solver
 ortools:
   short: OR-Tools
   name: Google OR-Tools
@@ -19,5 +23,5 @@ pyvrp:
   name: PyVRP
   url: https://github.com/PyVRP/PyVRP
 optimaru:
-  name: Optimaru
+  name: optimaru
   url: https://github.com/optimaru/optimaru
