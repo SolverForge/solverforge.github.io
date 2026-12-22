@@ -13,7 +13,7 @@ Use SolverForge to search for a plan and the bundled HiGHS worker to check
 its decisions against your formulation. If you have a roster or a set of stops instead, start with
 [one of the four built-in models](#the-four-stock-models).
 
-[Watch Studio in 2:20](/use-cases/solverforge-studio/) ·
+[Watch the Studio film](/use-cases/solverforge-studio/) ·
 [Why we’re building Studio](/blog/technical/2026/12/17/the-101st-crate/) ·
 [Install Studio](#install)
 

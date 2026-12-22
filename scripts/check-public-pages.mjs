@@ -98,7 +98,7 @@ const docsStalePatterns = [
 // the rendered page, so a case that loses or gains the variant fails instead of
 // being re-classified.
 const PRODUCT_CASES = {
-  "solverforge-studio": { video: "/videos/use-cases/solverforge-studio-demo.mp4", repo: "https://github.com/SolverForge/solverforge-studio", cues: 11, captures: 7 },
+  "solverforge-studio": { video: "/videos/use-cases/solverforge-studio-film.mp4", repo: "https://github.com/SolverForge/solverforge-studio", cues: 12, captures: 8 },
   planner123: { video: "/videos/use-cases/planner123-demoscene.mp4", repo: "https://github.com/blackopsrepl/Planner123", cues: 9, captures: 4 },
   "hermes-planner": {
     video: "/videos/use-cases/hermes-solverforge-planner-demo.mp4",

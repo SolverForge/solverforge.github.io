@@ -967,9 +967,9 @@
   label: "SolverForge Studio"
   variant: product
   ribbon: "Desktop"
-  eyebrow: "SolverForge Studio · Linux and Windows"
+  eyebrow: "SolverForge Studio · Linux, Windows and macOS"
   title: "Build an optimizer you can check."
-  intro: "SolverForge Studio is a desktop app for building and testing optimizers. Bring your own formulation or start with a built-in model. In this tour, one roster meets 17 more shift requests. A dispatch plan saves six minutes. Only one improvement survives a closer look."
+  intro: "SolverForge Studio is a domain-specific coding harness for planning problems. Describe your problem and its coding agent writes the SolverForge model; Studio builds it, runs it, draws the plans and checks them with HiGHS, on your own machine. In this film a bakery in Bergamo gets its 80-shop morning in one minute, and HiGHS proves no plan could be more than 15% shorter."
   docs_url: "/docs/solverforge-studio/"
   article_url: "/blog/technical/2026/12/17/the-101st-crate/"
   repo_url: "https://github.com/SolverForge/solverforge-studio"
@@ -984,6 +984,7 @@
     - ["HiGHS", "Checks and bounds"]
     - ["Rust", "Optimizer source"]
   body:
+    - "Describe the problem in plain words. The agent writes and tests the model, and you can read every line it wrote. Give the search a deadline and read the plan on a real map, by time or by load."
     - "Say the dispatcher needs an answer in five minutes and your mixed-integer program takes an hour. Keep the formulation. Let SolverForge search for a good plan within the deadline, then fix its choices in the original model. HiGHS can test those choices without having to find a better plan. If a row fails, follow it back to the assignment that broke it."
     - "When you change the optimizer, run both versions on the same instances and compare the results in minutes, kilometers or shifts covered. Studio keeps the input and the original plan so you can revisit a decision. Export the optimizer with its source and checker for a colleague to run outside Studio."
   constraints:
@@ -994,28 +995,35 @@
     - ["Custom models", "Register a SolverForge CLI project and compare its runs against a saved baseline."]
     - ["Committed decisions", "Pin the assignments dispatch has already promised. A repair can change only the choices you leave open."]
   runtime:
-    video: "/videos/use-cases/solverforge-studio-demo.mp4"
-    poster: "/images/use-cases/studio-roster.webp"
-    label: "SolverForge Studio · 2:20"
-    copy: "Start with a hospital roster. At 1:31, switch to dispatch and check a suspiciously cheap solution against its capacity limit."
+    video: "/videos/use-cases/solverforge-studio-film.mp4"
+    poster: "/images/use-cases/studio-bakery.webp"
+    label: "SolverForge Studio · 3:28"
+    copy: "A bakery in Bergamo describes its morning in one paragraph. At 1:41, HiGHS checks the one-minute plan and proves how much shorter any plan could be."
   home:
-    watch: "Watch SolverForge Studio compare rosters and repair a dispatch plan"
+    watch: "Watch SolverForge Studio plan a bakery's morning and prove how good the plan is"
     heading: "SolverForge Studio"
-    copy: "See how a hospital roster meets 17 more shift requests without losing coverage, then trace a six-minute saving to an overloaded van."
-    cta: "Watch the Studio tour"
+    copy: "One paragraph becomes a SolverForge model, one minute of search plans 80 shops on a real map, and HiGHS proves no plan could be more than 15% shorter."
+    cta: "Watch the Studio film"
   cues:
-    - { at: 0, label: "0:00", key: "", text: "The roster is still improving. When would you stop the solver?" }
-    - { at: 14, label: "0:14", key: "", text: "Read the score history and inspect the plan behind it." }
-    - { at: 27, label: "0:27", key: "", text: "One crate sticks out above a full van." }
-    - { at: 32, label: "0:32", key: "", text: "Go back to an earlier roster and see which shifts changed." }
-    - { at: 51, label: "0:51", key: "", text: "Can more people work the shifts they asked for without losing coverage?" }
-    - { at: 77, label: "1:17", key: "", text: "Compare the rosters: 201 preferences met instead of 184, with the same coverage." }
-    - { at: 91, label: "1:31", key: "", text: "HiGHS checks fixed decisions against the original equations." }
-    - { at: 101, label: "1:41", key: "", text: "Give the search model one extra space in Van 3." }
-    - { at: 111, label: "1:51", key: "", text: "The plan reports zero delay with 101 crates on a van that holds 100." }
-    - { at: 117, label: "1:57", key: "", text: "Restore the real capacity and ask for a repair." }
-    - { at: 127, label: "2:07", key: "", text: "Six minutes of delay. The lower bound for this repair is six minutes too." }
+    - { at: 0, label: "0:00", key: "", text: "Every morning someone decides which van goes where and who works which shift." }
+    - { at: 19, label: "0:19", key: "", text: "SolverForge starts from a rough plan and keeps the small changes that help." }
+    - { at: 36, label: "0:36", key: "", text: "Studio: describe the problem, and its coding agent writes the model." }
+    - { at: 57, label: "0:57", key: "", text: "A bakery in Bergamo: 80 shops, six vans leaving at five." }
+    - { at: 65, label: "1:05", key: "", text: "The whole problem, described in one paragraph." }
+    - { at: 69, label: "1:09", key: "", text: "The agent writes and tests the model. Every line it wrote is there to read." }
+    - { at: 85, label: "1:25", key: "", text: "One minute of search on a real map: every shop on time, 125.4 km." }
+    - { at: 101, label: "1:41", key: "", text: "How good is the plan? HiGHS reads the same morning as equations." }
+    - { at: 114, label: "1:54", key: "", text: "No plan can be shorter than 107.1 km, so at most 15% is left to gain." }
+    - { at: 129, label: "2:09", key: "", text: "Studio checks the plan against every equation." }
+    - { at: 169, label: "2:49", key: "", text: "Bring your own mixed-integer model. HiGHS solves it exactly as you wrote it." }
+    - { at: 187, label: "3:07", key: "", text: "Export the optimizer as source code that builds and runs without Studio." }
   captures:
+    - image: "/images/use-cases/studio-bakery.webp"
+      width: 1920
+      height: 1080
+      badge: "Plan"
+      alt: "Six colored van routes through Bergamo on a street map, with the run's score history above."
+      caption: "Eighty shops, six vans, every shop on time: the plan from one minute of search."
     - image: "/images/use-cases/studio-roster.webp"
       width: 1920
       height: 1080
