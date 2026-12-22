@@ -50,7 +50,7 @@ my-scheduler/
 | ---- | ------- |
 | `Cargo.toml` | Generated crate manifest pinned to the CLI's current runtime, UI, and maps targets |
 | `solver.toml` | Solver search strategy and termination settings |
-| `solverforge.app.toml` | CLI-maintained app metadata, model summary, demo defaults, and UI contract |
+| `solverforge.app.toml` | CLI-maintained app metadata, model summary, demo defaults, domain semantics, and UI contract |
 | `src/domain/` | Planning solution, facts, entities, and generator-managed insertion points |
 | `src/constraints/mod.rs` | Constraint module declarations in the managed `constraint-modules` block, `mod assemble;`, and the `create_constraints` re-export; no code |
 | `src/constraints/assemble.rs` | `create_constraints()`, whose managed `constraint-calls` block calls each module as `super::<id>::constraint()` |

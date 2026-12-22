@@ -132,7 +132,7 @@ Fresh projects also start with an app spec like this:
 name = "my-scheduler"
 starter = "neutral-shell"
 shell = "web"
-cli_version = "4.3.1"
+cli_version = "4.4.0"
 
 [runtime]
 target = "solverforge 0.32.2"
@@ -148,7 +148,7 @@ name = "Plan"
 score = "HardSoftScore"
 ```
 
-This example shows the published `solverforge-cli 4.3.1` web scaffold.
+This example shows the published `solverforge-cli 4.4.0` web scaffold.
 The CLI writes `target = "solverforge 0.32.2"` and
 `runtime_source = "crates.io: solverforge 0.32.2"` in all four shells.
 Only the web shell includes `ui_source` for `solverforge-ui 0.9.1`.
@@ -170,6 +170,47 @@ conflict repairs, the CLI also keeps these structural arrays in sync:
 - `[[scalar_groups]]`
 - `[[conflict_repairs]]`
 
+### `[semantics]`: What the Records Are
+
+`[semantics.<collection>]` records where a collection's records are, when they
+happen, and which constraint makes one late. It is never inferred from Rust;
+only `solverforge generate semantics` and `solverforge destroy semantics`
+write it, and every other sync keeps it. A routing model might carry:
+
+```toml
+[semantics.locations.place]
+lat = "lat"
+lon = "lon"
+unit = "microdegrees"
+
+[semantics.visits]
+late = "late_visit"
+
+[semantics.visits.place]
+via = "location_idx"
+collection = "locations"
+
+[semantics.visits.time]
+arrival = "arrival"
+duration = "service_minutes"
+unit = "minutes"
+
+[semantics.vehicles.start_place]
+via = "depot_idx"
+collection = "locations"
+```
+
+| Role | Shape | Rules |
+| ---- | ----- | ----- |
+| `place` | `{ lat, lon, unit }` or `{ via, collection }` | coordinates are `i64` or `i32` with `unit = "microdegrees"`; a reference reaches coordinates in one step |
+| `start_place`, `end_place` | same as `place` | only on an entity that owns a list variable |
+| `time` | `{ arrival?, start?, end?, duration?, unit, epoch? }` | `arrival` or `start` required; `end` or `duration`, not both |
+| `late` | constraint ID | names a generated constraint |
+
+Semantics carry domain meaning only, with no colours, layouts, or renderer
+names, and unknown keys are rejected. `solverforge check` validates every
+named field, reference, and constraint against the parsed domain.
+
 ### What the App Spec Is For
 
 `solverforge.app.toml` is not a second modeling language. It is synchronized
@@ -179,6 +220,7 @@ metadata used to:
 - record the selected generated shell as `web`, `api`, `cli`, or `mcp`
 - store demo defaults
 - describe collections and solvable fields for web frontends
+- declare where records are and when they happen, for tools that draw a plan
 - produce `static/generated/ui-model.json` for web-shell projects
 
 The primary modeling source still lives in:
@@ -204,7 +246,8 @@ Use caution with:
 - `[[conflict_repairs]]`
 
 Those sections are synchronized from the generated code and may be rewritten by
-future CLI operations.
+future CLI operations. Change `[semantics]` through `generate semantics` and
+`destroy semantics`, which validate each write.
 
 ## UI Metadata Files
 

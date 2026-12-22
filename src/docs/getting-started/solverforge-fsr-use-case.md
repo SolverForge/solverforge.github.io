@@ -88,7 +88,7 @@ solverforge --version
 ```
 
 `solverforge --version` prints the CLI version and the runtime it scaffolds.
-This page uses `solverforge-cli 4.3.1`, which scaffolds `solverforge 0.32.2`,
+This page uses `solverforge-cli 4.4.0`, which scaffolds `solverforge 0.32.2`,
 `solverforge-ui 0.9.1`, and `solverforge-maps 2.3.3`.
 
 ### Build a Dispatcher from the CLI

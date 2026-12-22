@@ -7,6 +7,12 @@ description: >
   generate score and generate solution use BendableScore.
 ---
 
+<%= render Ui::Callout.new(title: "Historical release note", variant: "warning") do %>
+This post records an older CLI line. The current CLI is `solverforge-cli 4.4.0`,
+which scaffolds `solverforge 0.32.2` with the same project layout; see the
+[4.4.x CLI release note](/blog/releases/2026/12/21/solverforge-cli-4-4-x/).
+<% end %>
+
 **solverforge-cli 4.3.1 was published on December 17, 2026.**
 `solverforge-cli 4.3.1` targets `solverforge 0.32.2`, keeps
 `solverforge-ui 0.9.1` and `solverforge-maps 2.3.3` in the web shell and

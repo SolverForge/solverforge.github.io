@@ -10,10 +10,10 @@ description: >
 ---
 
 <%= render Ui::Callout.new(title: "Historical release note", variant: "warning") do %>
-This post records an older CLI line. The current CLI is `solverforge-cli 4.3.1`,
+This post records an older CLI line. The current CLI is `solverforge-cli 4.4.0`,
 which scaffolds `solverforge 0.32.2` and keeps constraint assembly in
 `src/constraints/assemble.rs`; see the
-[4.3.x CLI release note](/blog/releases/2026/12/09/solverforge-cli-4-3-x/).
+[4.4.x CLI release note](/blog/releases/2026/12/21/solverforge-cli-4-4-x/).
 <% end %>
 
 **solverforge-cli 3.9.0 was published on November 9, 2026**, following

@@ -2,7 +2,7 @@
 title: Command Reference
 description: >
   Command groups, global options, version reporting, and the full
-  solverforge-cli 4.3.1 command surface.
+  solverforge-cli 4.4.0 command surface.
 weight: 5
 ---
 
@@ -62,7 +62,7 @@ environment variable, which wins over `.solverforgerc`; the default is `7860`.
 | `destroy`     | Remove a generated resource from the current project |
 | `server`      | Start the development server |
 | `info`        | Summarize entities, facts, constraints, and score type |
-| `check`       | Validate managed blocks, domain wiring, model resources, and `solver.toml`; does not compile |
+| `check`       | Validate managed blocks, domain wiring, model resources, semantics, and `solver.toml`; does not compile |
 | `test`        | Run `cargo test` with passthrough arguments |
 | `routes`      | List HTTP routes defined in `src/api/` (web and API shells) |
 | `connect`     | Print MCP client connection configs for an MCP-shell project |
@@ -83,15 +83,15 @@ solverforge generate variable --help
 `solverforge -V` prints only the CLI package version:
 
 ```text
-solverforge 4.3.1
+solverforge 4.4.0
 ```
 
 `solverforge --version` reports the CLI package version separately from every
 crate target and source used by newly scaffolded projects:
 
 ```text
-solverforge solverforge-cli 4.3.1
-CLI version: 4.3.1
+solverforge solverforge-cli 4.4.0
+CLI version: 4.4.0
 Scaffold runtime target: SolverForge crate target 0.32.2
 Scaffold UI target: solverforge-ui 0.9.1
 Scaffold maps target: solverforge-maps 2.3.3
@@ -103,7 +103,7 @@ MCP source: crates.io: rmcp 3.9.0
 ```
 
 That output is versioned with the installed CLI. The current
-`solverforge-cli 4.3.1` line starts new scaffolds on the published
+`solverforge-cli 4.4.0` line starts new scaffolds on the published
 `solverforge 0.32.2` runtime, with `solverforge-ui 0.9.1` and
 `solverforge-maps 2.3.3` for the web shell and `rmcp 3.9.0` for the MCP shell.
 The runtime lines describe

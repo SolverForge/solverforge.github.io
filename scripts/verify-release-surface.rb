@@ -15,7 +15,8 @@ NOTE_CORE_28 = "/blog/releases/2026/11/14/solverforge-0-28-x/"
 NOTE_CORE_27 = "/blog/releases/2026/11/13/solverforge-0-27-x/"
 NOTE_CORE_26 = "/blog/releases/2026/11/10/solverforge-0-26-x/"
 NOTE_CORE_25 = "/blog/releases/2026/11/09/solverforge-0-25-x/"
-NOTE_CLI = "/blog/releases/2026/12/09/solverforge-cli-4-3-x/"
+NOTE_CLI = "/blog/releases/2026/12/21/solverforge-cli-4-4-x/"
+NOTE_CLI_43 = "/blog/releases/2026/12/09/solverforge-cli-4-3-x/"
 NOTE_CLI_42 = "/blog/releases/2026/11/18/solverforge-cli-4-1-4-2-x/"
 NOTE_CLI_40 = "/blog/releases/2026/11/10/solverforge-cli-4-0-x/"
 NOTE_CLI_39 = "/blog/releases/2026/11/09/solverforge-cli-3-9-x/"
@@ -30,8 +31,8 @@ REQUIRED_TEXT = {
   "scripts/verify-cli-release.rb" => [
     "EXPECTED_CLI_VERSION = ReleasePins::CLI", "EXPECTED_RUNTIME_VERSION = ReleasePins::CLI_SCAFFOLD_RUNTIME",
     'EXPECTED_MCP_VERSION = "3.9.0"',
-    "7d6acd5b00feb29a5b5b8ca2cb6283abe373db06",
-    "1c642d53f7f1f7b34e5140b42bee3a8779218b603e93da875b70b102082464b6",
+    "8f0542d0b4c875a2dbb013d8d3baec7734f1ea25",
+    "bd0a12c9f033624f7f5a838f908334316bd74baa14e59001c36aa17d44a53f0f",
     "pub resolved_phase_plan: Option<CandidateTracePhasePlanDto>",
     "super::assigned::constraint()", "module roots may hold only module declarations",
     "pub phases: Vec<PhaseTelemetryDto>", "pub moves_speculative: u64",
@@ -133,16 +134,28 @@ REQUIRED_TEXT = {
     "https://github.com/SolverForge/solverforge/pull/260", "https://github.com/SolverForge/solverforge/pull/262",
     "https://github.com/SolverForge/solverforge/pull/264", "compare/v0.27.0...v0.28.0"
   ],
-  "src/_posts/releases/2026-12-09-solverforge-cli-4-3-x.md" => [
-    "**solverforge-cli #{CLI} was published on December 17, 2026.**",
+  "src/_posts/releases/2026-12-21-solverforge-cli-4-4-x.md" => [
+    "**solverforge-cli #{CLI} was published on December 21, 2026.**",
     "`solverforge-cli #{CLI}` targets `solverforge #{CLI_RUNTIME}`",
     "| CLI | `solverforge-cli #{CLI}` | Fresh scaffolds target `solverforge #{CLI_RUNTIME}` |",
-    "`#{CLI}` | 2026-12-17", "7d6acd5b00feb29a5b5b8ca2cb6283abe373db06",
+    "`#{CLI}` | 2026-12-21", "8f0542d0b4c875a2dbb013d8d3baec7734f1ea25",
+    "bd0a12c9f033624f7f5a838f908334316bd74baa14e59001c36aa17d44a53f0f",
+    "50897069693", "50897074751", "50897074782", "compare/v4.3.1...v4.4.0",
+    "### Domain semantics in `solverforge.app.toml`", "### Float fields are refused",
+    "solverforge generate semantics locations --place lat,lon",
+    "cargo install solverforge-cli --version #{CLI} --locked --force",
+    "from a `solverforge-cli` checkout at `v#{CLI}`", NOTE_CORE, NOTE_CLI_43
+  ],
+  "src/_posts/releases/2026-12-09-solverforge-cli-4-3-x.md" => [
+    "**solverforge-cli 4.3.1 was published on December 17, 2026.**", "Historical release note", NOTE_CLI,
+    "`solverforge-cli 4.3.1` targets `solverforge 0.32.2`",
+    "| CLI | `solverforge-cli 4.3.1` | Fresh scaffolds target `solverforge 0.32.2` |",
+    "`4.3.1` | 2026-12-17", "7d6acd5b00feb29a5b5b8ca2cb6283abe373db06",
     "1c642d53f7f1f7b34e5140b42bee3a8779218b603e93da875b70b102082464b6",
     "50093540285", "50093557642", "50093557829", "compare/v4.2.2...v4.3.0", "compare/v4.3.0...v4.3.1",
     "### Bendable scores", "solverforge generate score 'BendableScore<1, 2>'",
-    "cargo install solverforge-cli --version #{CLI} --locked --force",
-    "from a `solverforge-cli` checkout at `v#{CLI}`", NOTE_CORE, NOTE_CLI_42
+    "cargo install solverforge-cli --version 4.3.1 --locked --force",
+    "from a `solverforge-cli` checkout at `v4.3.1`", NOTE_CORE, NOTE_CLI_42
   ],
   "src/_posts/releases/2026-11-18-solverforge-cli-4-1-4-2-x.md" => [
     "**solverforge-cli 4.2.2 was published on November 21, 2026**", "Historical release note", NOTE_CLI,
@@ -585,7 +598,9 @@ crates.io on 2026-10-14",
     "`BendableScore<H, S>`", "rejects `--field id:...`",
     "Remove dependents before what they depend on",
     "because source files still reference it",
-    "`super::<NAME>::constraint()`", "`src/constraints/assemble.rs`"
+    "`super::<NAME>::constraint()`", "`src/constraints/assemble.rs`",
+    "### `generate semantics`", "It refuses `f32` and `f64`",
+    "solverforge destroy --yes semantics visits"
   ],
   "src/docs/solverforge-cli/configuration.md" => [
     "cli_version = \"#{CLI}\"",
@@ -778,8 +793,8 @@ crates.io on 2026-10-14",
     "commits the routes that fit, and the default construction places the rest",
     NOTE_CORE_28, NOTE_CORE_29, NOTE_CORE_30,
     "refills its window with a new phase best only when a hard or medium level of\n  the best score changes",
-    "7d6acd5b00feb29a5b5b8ca2cb6283abe373db06", "50093557642", "50093557829", "50093540285",
-    "`0.31.2` from 4.2.x, `0.31.1` from 4.1.0, `0.26.1` from\n4.0.4, `0.26.0` from 4.0.2 and 4.0.3", "`0.25.1` from 4.0.0 and 4.0.1",
+    "8f0542d0b4c875a2dbb013d8d3baec7734f1ea25", "50897074751", "50897074782", "50897069693",
+    "`0.32.1` from 4.3.0, `0.31.2` from 4.2.x, `0.31.1` from 4.1.0, `0.26.1` from\n4.0.4, `0.26.0` from 4.0.2 and 4.0.3", "`0.25.1` from 4.0.0 and 4.0.1",
     "assembled in `src/constraints/assemble.rs`",
     "The current UI line is `solverforge-ui #{ReleasePins::UI}`, and the current maps line is\n`solverforge-maps #{ReleasePins::MAPS}`",
     "solverforge-hospital@3.0.8", "solverforge-lessons@3.0.8", "solverforge-deliveries@3.0.9",

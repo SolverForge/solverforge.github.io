@@ -13,7 +13,7 @@ require "uri"
 module ReleasePins
   CURRENT = {
     "solverforge" => "0.32.2",
-    "solverforge-cli" => "4.3.1",
+    "solverforge-cli" => "4.4.0",
     "solverforge-ui" => "0.9.1",
     "solverforge-maps" => "2.5.0"
   }.freeze

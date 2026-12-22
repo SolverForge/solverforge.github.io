@@ -18,8 +18,9 @@ The current workflow is:
 3. add scalar or list planning variables
 4. add or replace constraints
 5. declare scalar groups or conflict repairs when the runtime model needs them
-6. regenerate demo data
-7. iterate on solver behavior and frontend presentation
+6. declare domain semantics when records have places or times
+7. regenerate demo data
+8. iterate on solver behavior and frontend presentation
 
 ## Generator Ownership
 
@@ -59,6 +60,7 @@ cd planner
 | a hard or soft scoring rule skeleton | `solverforge generate constraint ...` |
 | coupled scalar construction or grouped scalar search | `solverforge generate scalar-group ...` |
 | constraint-specific repair moves | `solverforge generate conflict-repair ...` |
+| where records are, when they happen, which constraint makes one late | `solverforge generate semantics ...` |
 | deterministic sample data | `solverforge generate data --size ...` |
 | a different score type | `solverforge generate score ...` |
 
@@ -96,7 +98,9 @@ Generated entities get the `id` field but no `name`. Do not pass either name
 to `--field`: the CLI rejects a field it already writes. Field types from
 `chrono` are imported and add `chrono` to `Cargo.toml`; any other type must be
 defined in `src/domain/` before the app compiles, and the CLI warns until it
-is.
+is. Facts and entities derive `Eq` (entities also `Hash`), so `f32` and `f64`
+fields are refused: store coordinates in microdegrees (`lat:i64`, degrees ×
+1,000,000) and durations or loads in whole units.
 
 ## Entities
 
@@ -344,6 +348,28 @@ Useful flags:
 Constraint IDs are exact snake_case IDs. Destroy refuses to remove a conflict
 repair while user-authored `solver.toml` still references it.
 
+## Domain Semantics
+
+When records have places or times, declare them in `solverforge.app.toml` so
+tools that draw a plan can show it as routes or a timeline. The Rust domain is
+not touched. Declare semantics after the facts, entities, variables, and
+constraints they name exist, then run `solverforge check`:
+
+```text
+solverforge generate semantics locations --place lat,lon
+solverforge generate semantics visits --place-via location_idx:locations \
+  --arrival arrival --duration service_minutes --time-unit minutes --late late_visit
+solverforge generate semantics vehicles --start-place-via depot_idx:locations \
+  --end-place-via depot_idx:locations
+```
+
+Each write is validated against the parsed domain and refused when a field,
+collection, or constraint is missing or has the wrong type. See
+[`generate semantics`](/docs/solverforge-cli/generator-commands/#generate-semantics)
+for every role and
+[Configuration](/docs/solverforge-cli/configuration/#semantics-what-the-records-are)
+for the TOML it writes.
+
 ## Demo Data
 
 Generate or refresh compiler-owned demo data:
@@ -377,8 +403,8 @@ stable while the seed file is regenerated underneath it.
 ## Destroy Flows
 
 Generators are not one-way only. Remove resources in the reverse order of
-their dependencies: repairs and groups, then constraints, then variables and
-entities, then facts, and the solution last.
+their dependencies: repairs and groups, then constraints, then semantics, then
+variables and entities, then facts, and the solution last.
 
 ```bash
 solverforge destroy --yes conflict-repair no_overlap

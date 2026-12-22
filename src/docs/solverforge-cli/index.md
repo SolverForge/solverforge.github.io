@@ -11,7 +11,7 @@ description: >
 <h1>solverforge-cli</h1>
 
 <%= render Ui::Callout.new do %>
-This manual documents the `solverforge-cli 4.3.1` interface. Fresh projects use
+This manual documents the `solverforge-cli 4.4.0` interface. Fresh projects use
 the scaffold targets baked into the binary you have installed; run
 `solverforge --version` to confirm the exact runtime, UI, maps, and MCP targets.
 Fresh scaffolds target `solverforge 0.32.2` in all four shells.
@@ -71,7 +71,8 @@ variables as the domain earns them, and the app metadata follows the Rust model.
   agent harnesses, with `solverforge connect` client configs for opencode,
   Claude Code, Cursor, and VS Code
 - Generator commands for facts, entities, variables, constraints, solution
-  types, score types, scalar groups, conflict repairs, and demo data
+  types, score types, scalar groups, conflict repairs, domain semantics, and
+  demo data
 - A CLI-maintained app contract in `solverforge.app.toml`
 - A frontend that composes shipped `solverforge-ui` assets rather than
   vendoring a template-specific asset pipeline

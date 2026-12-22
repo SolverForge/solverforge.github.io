@@ -22,7 +22,7 @@ compiles against that release. The workspace declares Rust `1.95`.
 
 For end-to-end app scaffolding, prefer the standalone
 [`solverforge-cli`](https://github.com/solverforge/solverforge-cli) workflow.
-`solverforge-cli 4.3.1` scaffolds `solverforge 0.32.2`; an app
+`solverforge-cli 4.4.0` scaffolds `solverforge 0.32.2`; an app
 created with an older CLI may still have an earlier patch in `Cargo.lock`.
 Check the
 [resolved version](/docs/solverforge-cli/#check-the-runtime-an-app-uses) and see the

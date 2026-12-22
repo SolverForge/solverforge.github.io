@@ -46,6 +46,7 @@ saying so; run `cargo build` to compile.
 | `solver.toml` loads in the runtime                    | Errors for unknown keys, invalid values, and malformed TOML, with the runtime's message |
 | entities have solvable fields                        | Warns for entities with no scalar or list variable |
 | scalar-group and conflict-repair references          | Errors when generated model-resource refs are stale |
+| `[semantics]` in `solverforge.app.toml`              | Errors for a field, collection, or constraint that is missing or has the wrong type |
 
 `check` parses `solver.toml` with the runtime's own configuration type, so a
 file it accepts is a file the runtime loads; a solve started with a file it

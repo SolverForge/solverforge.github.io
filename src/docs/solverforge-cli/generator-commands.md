@@ -2,7 +2,8 @@
 title: Generator Commands
 description: >
   Add and remove facts, entities, variables, constraints, scores, solutions,
-  model resources, and demo data in generated SolverForge apps.
+  model resources, domain semantics, and demo data in generated SolverForge
+  apps.
 weight: 7
 ---
 
@@ -32,6 +33,7 @@ Subcommands:
 | `data`       | Regenerate compiler-owned demo data from the project model |
 | `scalar-group` | Declare a SolverForge scalar group for coupled scalar construction/search |
 | `conflict-repair` | Declare a conflict repair provider for a constraint |
+| `semantics`  | Declare where a collection's records are, when they happen, and which constraint makes one late |
 
 The `bash` examples on this page run in order in one project, a staffing model
 that assigns employees to shifts. Start it with:
@@ -83,8 +85,12 @@ Creates `src/domain/<name>.rs` with `id` and `name` fields, updates
 solverforge generate fact employee --field skill:String
 ```
 
-`--field` accepts any Rust type. The command rejects `--field id:...` and
-`--field name:...`, because it already writes both fields. It imports the
+`--field` accepts any Rust type except a float. The command rejects
+`--field id:...` and `--field name:...`, because it already writes both
+fields. It refuses `f32` and `f64`, alone or inside a type such as
+`Option<f64>`: a problem fact derives `Eq`, which floats do not implement.
+Store such a value as an integer in a fixed unit, for example coordinates in
+microdegrees (`--field lat:i64`, degrees × 1,000,000). It imports the
 `chrono` types it recognizes (such as `NaiveDate`, `NaiveDateTime`, and
 `Weekday`) and adds `chrono` to `Cargo.toml` when one is used. For any other
 type that is not defined in `src/domain/`, it prints a warning: define that
@@ -105,7 +111,8 @@ solverforge generate entity [OPTIONS] <NAME>
 | `-f, --force`                 | Overwrite the entity file if it already exists       |
 | `--pretend`                   | Preview changes without writing files                |
 
-The entity gets an `id` field; `--field id:...` is rejected.
+The entity gets an `id` field; `--field id:...` is rejected. Float fields are
+refused as for facts, because a planning entity derives `Eq` and `Hash`.
 
 ```bash
 solverforge generate entity shift --field required_skill:String
@@ -167,10 +174,11 @@ solverforge generate variable employee_idx --entity Shift --kind scalar --range 
 solverforge generate variable hour --entity Shift --kind scalar --countable-range 0..24
 ```
 
-A list variable on a new `Route` entity, over a new `Visit` fact:
+A list variable on a new `Route` entity, over a new `Visit` fact whose
+coordinates are integer microdegrees:
 
 ```bash
-solverforge generate fact visit
+solverforge generate fact visit --field lat:i64 --field lon:i64
 solverforge generate entity route
 solverforge generate variable stops --entity Route --kind list --elements visits
 ```
@@ -374,6 +382,70 @@ solverforge generate conflict-repair no_overlap --provider repair_no_overlap
 The constraint must exist; the provider stub `repair_no_overlap` in the
 planning solution file is a `todo!()` until you write it.
 
+### `generate semantics`
+
+```text
+solverforge generate semantics [OPTIONS] <COLLECTION>
+```
+
+Declares what the records of a planning-solution collection are in the world,
+in `[semantics.<COLLECTION>]` of `solverforge.app.toml`. Tools that draw or
+operate on a plan read it. The Rust domain is not touched, and a model without
+semantics solves the same way.
+
+| Option | Meaning |
+| ------ | ------- |
+| `--place <LAT,LON>` | The record's coordinate fields, `i64` or `i32` integers in microdegrees |
+| `--place-via <FIELD:COLLECTION>` | The record's place is that of the record `FIELD` points at, by index (`usize`) or `#[planning_id]` |
+| `--start-place <LAT,LON>`, `--start-place-via <FIELD:COLLECTION>` | Where a list owner's sequence starts; only on an entity that owns a list variable |
+| `--end-place <LAT,LON>`, `--end-place-via <FIELD:COLLECTION>` | Where a list owner's sequence ends |
+| `--arrival <FIELD>` | Field holding the arrival time; a shadow variable is fine |
+| `--start <FIELD>` | Field holding the start time |
+| `--end <FIELD>` | Field holding the end time; exclusive with `--duration` |
+| `--duration <FIELD>` | Field holding the duration, in `--time-unit` (whole seconds for `datetime`) |
+| `--time-unit <UNIT>` | `seconds`, `minutes`, or `datetime` |
+| `--time-epoch <EPOCH>` | Zero of numeric times: `relative` (the plan's own zero, the default) or `unix` |
+| `--late <CONSTRAINT>` | Constraint whose matches on a record mean the record is late |
+
+A time declaration needs `--arrival` or `--start`. `seconds` and `minutes`
+take integer fields; `datetime` takes `NaiveDateTime` or ISO `String` fields.
+Semantics name fields that already exist: a time computed along a route must
+already be a field of the record, usually a cascading shadow variable.
+
+```bash
+solverforge generate semantics visits --place lat,lon
+```
+
+writes:
+
+```toml
+[semantics.visits.place]
+lat = "lat"
+lon = "lon"
+unit = "microdegrees"
+```
+
+Each flag replaces that role and keeps the roles you do not name. Every write
+is validated against the parsed domain. A field, collection, or constraint that
+does not exist or has the wrong type is refused, and the file is left as it
+was:
+
+```text
+error: solverforge.app.toml was not changed:
+  semantics.shifts.place: Shift has no field 'lat'
+  semantics.shifts.place: Shift has no field 'lon'
+```
+
+A routing model with depots and arrival times declares, for example:
+
+```text
+solverforge generate semantics locations --place lat,lon
+solverforge generate semantics visits --place-via location_idx:locations \
+  --arrival arrival --duration service_minutes --time-unit minutes --late late_visit
+solverforge generate semantics vehicles --start-place-via depot_idx:locations \
+  --end-place-via depot_idx:locations
+```
+
 ## `solverforge destroy`
 
 ```text
@@ -386,16 +458,18 @@ dependents before what they depend on:
 
 1. constraints that read an entity or fact (`destroy constraint`)
 2. conflict repairs and scalar groups that name a constraint or variable
-3. planning variables, or the entity that owns them
-4. facts whose collection a variable ranges over
-5. the solution
+3. semantics that declare or reference a collection (`destroy semantics`)
+4. planning variables, or the entity that owns them
+5. facts whose collection a variable ranges over
+6. the solution
 
 `destroy` refuses a resource that something else still references, names the
 references, and changes nothing: an entity read by constraint files or
-targeted by a scalar group, a fact whose collection a planning variable ranges
-over, a constraint named by a conflict repair, or a variable targeted by a
-scalar group. For example, after the repair and the group are gone but the
-three constraints still read `Shift`:
+targeted by a scalar group, a fact or entity whose collection semantics still
+declare or reference, a fact whose collection a planning variable ranges over,
+a constraint named by a conflict repair, or a variable targeted by a scalar
+group. For example, after the repair and the group are gone but the three
+constraints still read `Shift`:
 
 ```text
 error: cannot destroy entity 'Shift' because source files still reference it: src/constraints/max_hours.rs, src/constraints/no_overlap.rs, src/constraints/required_skill.rs
@@ -420,10 +494,12 @@ Subcommands:
 | `constraint` | `solverforge destroy [OPTIONS] constraint <NAME>` | Remove a constraint file, its `mod` line in `src/constraints/mod.rs`, and its call in `src/constraints/assemble.rs` |
 | `scalar-group` | `solverforge destroy [OPTIONS] scalar-group <NAME>` | Remove a scalar group declaration |
 | `conflict-repair` | `solverforge destroy [OPTIONS] conflict-repair <NAME>` | Remove a conflict repair declaration |
+| `semantics`  | `solverforge destroy [OPTIONS] semantics <COLLECTION> [--role <ROLE>]` | Remove a collection's semantics, or only one role: `place`, `start-place`, `end-place`, `time`, or `late` |
 
 ```bash
 solverforge destroy --yes conflict-repair no_overlap
 solverforge destroy --yes scalar-group shift_slot
+solverforge destroy --yes semantics visits
 solverforge destroy --yes constraint no_overlap
 solverforge destroy --yes constraint max_hours
 solverforge destroy --yes constraint required_skill
