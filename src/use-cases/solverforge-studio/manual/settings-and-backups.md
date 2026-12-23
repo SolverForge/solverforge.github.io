@@ -10,8 +10,8 @@ restart. Anything you changed can be reset by itself, and **Reset all…** reset
 - **Appearance**: font, **Density**, **Interface size**, **Text size** and **Reduce motion**.
 - **Keyboard**: every shortcut. Studio refuses one that is already in use.
 - **Network**: **Offline** stops all road downloads. **OpenStreetMap roads** allows them.
-- **Data**: where your data is, how big it is, and **Road cache**. Clearing the cache means
-  downloading those roads again.
+- **Data**: open your data folder, see how much space maps use and
+  [keep selected roads offline or clear street tiles](/use-cases/solverforge-studio/manual/routes-and-maps/#working-offline).
 - **Connections**: [Pi and Hermes](/use-cases/solverforge-studio/manual/agents/).
 - **About**: version and licenses.
 
@@ -28,7 +28,9 @@ Folders of your own that you opened in Studio are somewhere else. Back those up 
 
 ## Update and go back
 
-Back up first, every time.
+Back up before opening your data in a newer version. Studio upgrades the database
+when it opens it. An older version may need the copy you made before the upgrade.
+Keep that copy separate from the folder you use every day.
 
 On Linux, close Studio and run `./install.sh` from the new package. To go back:
 

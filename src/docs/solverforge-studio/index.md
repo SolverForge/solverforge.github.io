@@ -23,7 +23,7 @@ its decisions against your formulation. If you have a roster or a set of stops i
 A dispatcher has two crates left to load. Van 3 has one space. The proposed
 plan sends both crates on Van 3 and reports zero delay.
 
-The controls below replay the [four checked assignments](https://github.com/SolverForge/solverforge-studio/blob/master/samples/van-loading/observed.txt).
+The controls below replay the [four checked assignments](https://github.com/SolverForge/solverforge-studio/blob/8aadc0ca05795985fc59236aa2dcc860194fedfc/samples/van-loading/observed.txt).
 A costs nine minutes on Van 2, B costs six. The faulty model allows one extra crate.
 Try sending B to Van 2 while A stays on Van 3.
 
@@ -44,8 +44,8 @@ Try sending B to Van 2 while A stays on Van 3.
 
 ![Van 3’s extra crate and the capacity check in Studio](/images/use-cases/studio-manual/check.webp)
 
-1. Open the [example LP](https://github.com/SolverForge/solverforge-studio/blob/master/samples/van-loading/load.lp)
-   and its [decision mapping](https://github.com/SolverForge/solverforge-studio/blob/master/samples/van-loading/load.lp.mapping.json).
+1. Open the [example LP](https://github.com/SolverForge/solverforge-studio/blob/8aadc0ca05795985fc59236aa2dcc860194fedfc/samples/van-loading/load.lp)
+   and its [decision mapping](https://github.com/SolverForge/solverforge-studio/blob/8aadc0ca05795985fc59236aa2dcc860194fedfc/samples/van-loading/load.lp.mapping.json).
    The mapping tells Studio which columns represent the two assignments.
 2. Check those assignments. Studio fixes the mapped decisions and leaves auxiliary
    variables free. Here `a3 + b3` is 2 and the row allows 1. The independent
@@ -126,9 +126,14 @@ unless a profile or dataset weighs them; the constraints pages mark them.
 
 Pick-up and delivery routing and field service routing measure travel along
 the OpenStreetMap road network with
-[solverforge-maps](/docs/solverforge-maps/), at each road's own speed. A
-dataset's area is fetched once and kept; a demo's network ships with the
-engine release. A dataset may bring its own travel matrix instead.
+[solverforge-maps](/docs/solverforge-maps/), at each road's own speed. Studio
+downloads prepared roads for the demos and reuses local networks across datasets.
+A dataset may bring its own travel matrix instead.
+
+Open a finished run with **Inspect plan**. Each stop matches its vehicle’s color.
+Before disconnecting, open **Maps** and choose **Check offline**. A saved plan can
+have travel times without the roads needed to draw it.
+[Keep an area offline or free space](/use-cases/solverforge-studio/manual/routes-and-maps/#working-offline).
 
 - **Busy periods** make travel depend on the hour: a period names its hours,
   its days and the roads it slows by a factor (chosen road classes, anywhere or

@@ -3,7 +3,7 @@ title: "Connect an external solver"
 description: "Exchange a formulation and its results with a separate solver process."
 ---
 
-Run the example from the [case directory](https://github.com/SolverForge/solverforge-studio/tree/565860294731f8f33219e2e5608b745d0cfd4c18/docs/studio/case) of the Studio checkout.
+Run the example from the [case directory](https://github.com/SolverForge/solverforge-studio/tree/8aadc0ca05795985fc59236aa2dcc860194fedfc/docs/studio/case) of the Studio checkout.
 
 ## Run a solver you already use
 

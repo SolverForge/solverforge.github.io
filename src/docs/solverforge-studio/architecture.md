@@ -8,7 +8,7 @@ description: "Follow the project service, native checks and desktop from source.
 On Linux, install a current stable Rust toolchain with rustfmt and Clippy,
 Qt 6.9 with Qt Quick and its development tools, CMake, a C++ compiler,
 libclang, pkg-config, Make, Git, Bash, curl, jq and SQLite. The
-[distribution workflow](https://github.com/SolverForge/solverforge-studio/blob/565860294731f8f33219e2e5608b745d0cfd4c18/.github/workflows/distribution.yml) lists the system packages.
+[distribution workflow](https://github.com/SolverForge/solverforge-studio/blob/8aadc0ca05795985fc59236aa2dcc860194fedfc/.github/workflows/distribution.yml) lists the system packages.
 Use `QMAKE=/usr/bin/qmake6` if your default qmake points at another Qt installation.
 
 On Arch Linux and Omarchy, `qt6-base` and `qt6-declarative` provide the Qt
@@ -25,7 +25,11 @@ make install          # installs that build for you, with a menu entry
 ```
 
 `make` alone lists every target. `make rollback` returns to the build you
-had before the last `make install`.
+had before the last `make install`. Keep a [backup of your data](/use-cases/solverforge-studio/manual/settings-and-backups/#back-up)
+before upgrading. Rolling back the executable leaves the database unchanged.
+
+Run `make acceptance` for the longer service, model and experiment tests.
+`make acceptance-gateway` exercises the chat connection in an isolated profile.
 
 To build and verify a Linux archive from the same checkout:
 
@@ -60,6 +64,12 @@ through it. Checking runs in a separate worker process with a time limit: it
 gets the exact stored formulation and answers with a report. The judge lives
 next to the worker and checks the decisions without calling either solver's score function.
 
+When a client repeats a write after losing the reply, the service uses a receipt
+to return the recorded result. For a large formulation check, the receipt can
+point to the verified report in the artifact store. Studio checks the stored
+content before returning it. Opening an older database starts the conversion in
+the background so you can work while it runs.
+
 - `apps/studio`: the desktop app, Qt Quick over a CXX-Qt bridge.
 - `crates/service`: the project service, with SQLite history, stored
   artifacts, replayable events and per-user IPC (a Unix socket, or a named pipe
@@ -76,7 +86,7 @@ next to the worker and checks the decisions without calling either solver's scor
   Reinstall the bundle if its executable is missing.
 - `crates/agent`: the Hermes gateway client and local Pi sessions, including recovery.
 
-Contributors and coding agents start with [AGENTS.md](https://github.com/SolverForge/solverforge-studio/blob/565860294731f8f33219e2e5608b745d0cfd4c18/AGENTS.md) for the
-engineering rules and [WIREFRAME.md](https://github.com/SolverForge/solverforge-studio/blob/565860294731f8f33219e2e5608b745d0cfd4c18/WIREFRAME.md) for the public API of each
-crate. See [service contracts](https://github.com/SolverForge/solverforge-studio/blob/565860294731f8f33219e2e5608b745d0cfd4c18/WIREFRAME.md#service-contracts) for ownership,
+Contributors and coding agents start with [AGENTS.md](https://github.com/SolverForge/solverforge-studio/blob/8aadc0ca05795985fc59236aa2dcc860194fedfc/AGENTS.md) for the
+engineering rules and [WIREFRAME.md](https://github.com/SolverForge/solverforge-studio/blob/8aadc0ca05795985fc59236aa2dcc860194fedfc/WIREFRAME.md) for the public API of each
+crate. See [service contracts](https://github.com/SolverForge/solverforge-studio/blob/8aadc0ca05795985fc59236aa2dcc860194fedfc/WIREFRAME.md#service-contracts) for ownership,
 write receipts and recovery.

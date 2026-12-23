@@ -8,6 +8,10 @@ Download the package for your system from
 [GitHub Releases](https://github.com/SolverForge/solverforge-studio/releases),
 together with its `.sha256` file.
 
+If you’re upgrading, [back up the entire data folder](/use-cases/solverforge-studio/manual/settings-and-backups/#back-up)
+before starting the new build. To follow the manual with the same source, use
+the [build instructions below](#from-source).
+
 ## Linux
 
 You need Qt 6.9 or newer with Qt Quick. In the download folder, check the archive,
@@ -48,6 +52,7 @@ libclang, pkg-config, Make, Git, curl, jq and SQLite.
 ```sh
 git clone https://github.com/SolverForge/solverforge-studio.git
 cd solverforge-studio
+git switch --detach 8aadc0ca05795985fc59236aa2dcc860194fedfc
 bash ci/highs.sh
 make install
 ```
@@ -67,7 +72,9 @@ gh attestation verify FILE -R SolverForge/solverforge-studio \
   --signer-workflow SolverForge/solverforge-studio/.github/workflows/distribution.yml
 ```
 
-The Windows installer has no Authenticode signature, so Windows may warn you
+The signed `SHA256SUMS` manifest lists the source commit and the build run.
+Compare that commit with the release tag. The Windows installer has no
+Authenticode signature, so Windows may warn you
 before it runs.
 
 Before you replace an existing version, read

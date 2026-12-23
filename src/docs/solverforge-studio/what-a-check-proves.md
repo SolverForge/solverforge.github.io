@@ -39,7 +39,7 @@ For a mismatch, Studio saves the input, assignment, mapping, versions and the fi
 
 Studio ships one sample project, opened through the same screens as any user project. It shows the whole loop in a minute. It is data, not code.
 
-![Check: conversation and live analysis](https://raw.githubusercontent.com/SolverForge/solverforge-studio/565860294731f8f33219e2e5608b745d0cfd4c18/docs/studio/visuals/studio-load.webp)
+![Check: conversation and live analysis](https://raw.githubusercontent.com/SolverForge/solverforge-studio/8aadc0ca05795985fc59236aa2dcc860194fedfc/docs/studio/visuals/studio-load.webp)
 
 Van 2 starts with 98 crates and Van 3 with 99. Each holds 100. Two more crates must be assigned: C-100 (`a`) and C-101 (`b`). Sending them with Van 2 costs 9 and 6 extra minutes respectively.
 
@@ -54,13 +54,13 @@ Van 2 starts with 98 crates and Van 3 with 99. Each holds 100. Two more crates m
 | 3 | 2 | 99 / 100 | 6 min | 6 min |
 | 3 | 3 | 98 / 101 | Infeasible | 0 min |
 
-![Selection follows the row into formulation and code](https://raw.githubusercontent.com/SolverForge/solverforge-studio/565860294731f8f33219e2e5608b745d0cfd4c18/docs/studio/visuals/studio-model.webp)
+![Selection follows the row into formulation and code](https://raw.githubusercontent.com/SolverForge/solverforge-studio/8aadc0ca05795985fc59236aa2dcc860194fedfc/docs/studio/visuals/studio-model.webp)
 
 Clicking `101 > 100` shows `99 + 1 + 1`, highlights both contributors and jumps to the mapped row. Studio never invents a single guilty crate. With C-100 locked, C-101 is the only movable one; without the lock, both repairs show with their costs.
 
 **Repairing a plan and correcting a model are different actions.** A repair creates a child plan. A correction produces a reviewed source change and reruns the affected cases.
 
-![Preview the move before applying](https://raw.githubusercontent.com/SolverForge/solverforge-studio/565860294731f8f33219e2e5608b745d0cfd4c18/docs/studio/visuals/transfer-preview.webp)
+![Preview the move before applying](https://raw.githubusercontent.com/SolverForge/solverforge-studio/8aadc0ca05795985fc59236aa2dcc860194fedfc/docs/studio/visuals/transfer-preview.webp)
 
 The move preview shows an outline at the destination with the original still visible: "Van 3: 101 → 100 · Van 2: 98 → 99 · 6 additional minutes." Discard leaves the original digest unchanged. Apply creates a child with the pin, cause and check report.
 
@@ -68,9 +68,9 @@ The native HiGHS probe for the sample runs with `make case` and must match `obse
 
 ## When the cheapest assignment uses unqualified people
 
-GLPK’s `assign.mod` minimizes assignment cost and assumes any agent can do any task. For this exercise, add a separate qualification requirement in SolverForge. Register the [crew-tasks model](https://github.com/SolverForge/solverforge-studio/tree/565860294731f8f33219e2e5608b745d0cfd4c18/crates/service/tests/fixtures/custom/crew-tasks) and use **Import…** to load [qualifications.json](https://github.com/SolverForge/solverforge-studio/blob/565860294731f8f33219e2e5608b745d0cfd4c18/docs/studio/case/qualifications.json) for that model.
+GLPK’s `assign.mod` minimizes assignment cost and assumes any agent can do any task. For this exercise, add a separate qualification requirement in SolverForge. Register the [crew-tasks model](https://github.com/SolverForge/solverforge-studio/tree/8aadc0ca05795985fc59236aa2dcc860194fedfc/crates/service/tests/fixtures/custom/crew-tasks) and use **Import…** to load [qualifications.json](https://github.com/SolverForge/solverforge-studio/blob/8aadc0ca05795985fc59236aa2dcc860194fedfc/docs/studio/case/qualifications.json) for that model.
 
-1. Copy [assign.mps.mapping.json](https://github.com/SolverForge/solverforge-studio/blob/565860294731f8f33219e2e5608b745d0cfd4c18/docs/studio/case/assign.mps.mapping.json) beside the GLPK export and reopen the folder. The mapping is tied to the exact GLPK 5.0 output above. If the digest differs, inspect the export and verify each row and column before updating the mapping.
+1. Copy [assign.mps.mapping.json](https://github.com/SolverForge/solverforge-studio/blob/8aadc0ca05795985fc59236aa2dcc860194fedfc/docs/studio/case/assign.mps.mapping.json) beside the GLPK export and reopen the folder. The mapping is tied to the exact GLPK 5.0 output above. If the digest differs, inspect the export and verify each row and column before updating the mapping.
 2. Check the `.sol` file. In **SolverForge**, select the qualifications dataset, choose **Evaluate displayed assignment**, then **Save discrepancy**. The assignment costs 76 and satisfies the source equations. Tasks 1 and 2 require skills their assigned agents lack.
 3. Choose **Edit decisions**. The link `assign.mps:18` opens the equation for task 1. Assign `agent5` to `task1` and `agent1` to `task2`. **Check edits** reports a cost of 99 and a score of `0hard/0soft`. Save the corrected dataset. **Regressions → Replay with SolverForge** still shows the original failure.
 4. To see incomplete coverage, copy `assign.mps` to `partial.mps` and the mapping to `partial.mps.mapping.json`. Remove the `task8` decision from the copy. Reopen the folder and choose **Solve original** on `partial.mps`. The mathematical optimum is still 76. Studio lists the eight unmapped columns and disables the SolverForge assignment check.

@@ -14,8 +14,10 @@ slow to find the best plan, and still tell you how far away the best plan could 
 ## Open a file
 
 Choose **Formulations**, then **Open file…**, and pick an `.lp` or `.mps` file. Studio keeps its
-own copy. If you change the file on disk, press **Refresh**. **Versions** lists every content
-Studio has recorded, and old ones still open after the file has moved.
+own copy with the companion files in that folder. If you change the file on disk,
+press **Refresh**. Open **Versions** to inspect an earlier copy, even after the
+original file has moved. Studio stores the full report separately from the database.
+Include the [whole data folder in your backup](/use-cases/solverforge-studio/manual/settings-and-backups/#back-up).
 
 The matrix shows variables across and constraints down. Select a cell to find the same
 variable in the inspector, and **Source** to see the line it came from.
