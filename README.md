@@ -137,6 +137,14 @@ clone). It runs in `make test` and `make ci-local`. Documentation and reference
 pages never name a competing solver; `make check-public-pages` rejects the
 names.
 
+`make verify-studio-manual` holds the SolverForge Studio manual
+(`src/use-cases/solverforge-studio/manual/`, ordered by
+`src/_data/studio_manual.yml`) to the app. Every bold name must be a label Studio
+shows, and every sidebar and Settings page must be explained. The labels,
+shortcuts and commands come from a Studio checkout through
+`ruby scripts/import-studio-manual.rb <checkout>`; `REPO=<checkout>` also checks
+that they are still current. It runs in `make test` and `make ci-local`.
+
 `make ci-local` runs the same path as GitHub Actions: toolchain checks, syntax
 linting, a full Bridgetown build, the public-page copy/link/nav/layout checks,
 and the portable tutorial verifiers.
