@@ -229,20 +229,7 @@ separate `search_entity_order_key` and `search_value_order_key` hooks.
 
 ### Guided Scalar Search
 
-Declare `search_entity_order_key = "fn_name"` to rank ordinary scalar change
-and swap entities, and `search_value_order_key = "fn_name"` to rank ordinary
-change values. The signatures are `fn(&S, &Entity) -> i64` and
-`fn(&S, &Entity, value: usize) -> i64`. Lower keys are tried first; equal keys
-retain the seeded candidate order. Variables without these hooks retain their
-unguided ordering. These hooks rank enumeration, not acceptance: the score,
-acceptor, and forager still decide which candidate is committed.
-
-Callbacks may read the whole solution. A change to another entity can change
-a candidate domain, order key, legality verdict, or ownership policy; do not
-treat a callback as row-local merely because it receives one entity.
-
-Scalar variables remain direct one-slot assignments. When planning owns
-membership or order as well as assignment, use a list variable instead.
+Choose which values to try first without changing the legal domain. [Candidates, order and groups](/docs/solverforge/modeling/candidates-order-and-groups/#guided-scalar-search).
 
 ### `#[planning_list_variable]`
 

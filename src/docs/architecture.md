@@ -153,3 +153,14 @@ obligations, and candidate-trace plan before solving.
 - [Constraint Node Sharing](/docs/solverforge/constraints/node-sharing/) - compiler-backed grouped node sharing
 - [Solver Configuration](/docs/solverforge/solver/configuration/) - runtime config surface
 - [Projected Scoring Rows](/docs/solverforge/constraints/projected-scoring-rows/) - retained scoring rows
+
+## Runtime details
+
+- **Runtime Compiler**: one immutable resolved graph for native and dynamic
+  construction, selector trees, providers, stable list sources, defaults, and
+  execution errors
+- **One compiled runtime graph**: native Rust and dynamic bridge models resolve
+  construction stages, recursive selector trees, providers, stable list-source
+  identities, defaults, and termination into one immutable graph before
+  solving. Declaration, compilation, preparation, and execution errors are
+  explicit; there is no parallel configured-search fallback.

@@ -101,3 +101,15 @@ chains; the ordinary incremental scorer is already the right path.
 - [Constraint Streams](/docs/solverforge/constraints/constraint-streams/)
 - [Collectors](/docs/solverforge/constraints/collectors/)
 - [Score Analysis](/docs/solverforge/constraints/score-analysis/)
+
+## Runtime details
+
+- **Constraint Compiler Node Sharing**: `#[solverforge_constraints]` can share
+  grouped, projected grouped, direct cross grouped, and complemented grouped
+  stream nodes across repeated terminal constraints while preserving terminal
+  names, order, metadata, and score explanation
+- **Constraint node sharing**: annotate reusable constraint factory functions
+  with `#[solverforge_constraints]`. Reused same-binding grouped streams and
+  syntax-proved identical grouped chains share retained incremental node work;
+  separate terminal constraints keep their own names, impact direction,
+  metadata, and explanation rows.

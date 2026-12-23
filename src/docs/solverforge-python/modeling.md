@@ -453,3 +453,10 @@ class DeliveryPlan:
   values from it.
 - Initialize `score` to `None`.
 - Validate and normalize input data before calling the solver.
+
+## Runtime details
+
+- **Modeling**: Python classes, decorators, scalar variables, list variables,
+  explicit assignment metadata, scoped route/savings bundles, named candidate
+  metrics, hard per-row scalar candidate domains, native static same-value
+  conflict fields, and callback constraints.

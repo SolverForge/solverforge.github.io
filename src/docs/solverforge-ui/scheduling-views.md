@@ -48,6 +48,10 @@ CSS colour or a `{ background, border, overlay, text }` object is also accepted.
 Use application code to convert dates, shifts, and route windows into these
 integer-minute coordinates before calling `createTimeline(...)`.
 
+For stable expansion, give overlapping items in the same lane a shared `clusterId`. `expandCluster(laneId, clusterId)` must identify just one group. Reusing the ID for disjoint groups in that lane is ambiguous and rejected.
+
+Use lane `badges` for short labels such as the shift type. `labelWidth` defaults to 280 px. It is a preference: at body widths of 500 px or more, the label column shrinks as needed to leave at least 320 px for the schedule.
+
 ### Timeline Example
 
 ```js
@@ -164,6 +168,8 @@ The timeline contract for solved schedules:
   mount so label compaction and content width use real viewport dimensions
 
 ## Low-level Rail Primitives
+
+Unlike detailed timeline intervals, `SF.rail.addBlock()` keeps a 0.5% minimum width so a short job stays visible. Set `minWidthPct: 0` to draw exact durations. Resource `badges` accept strings or `{ label, style }` objects. Choose `heat` for blue through amber to red, `load` for emerald through amber to red, or `emerald` for a solid gauge.
 
 The original rail helpers remain shipped for custom primitive compositions:
 

@@ -162,14 +162,15 @@ def check_static
   fail!("service.rs fixture does not forward to SolverManager::add_problem_change") unless service.include?("MANAGER.add_problem_change(parse_job_id(id)?, change)")
 
   log "Checking onboarding wiring"
-  assert_contains(File.join(SITE_ROOT, "src/index.md"), %(href="<%= relative_url '/docs/solverforge-cli/agent-skill/' %>" data-home-primary-cta))
+  assert_contains(File.join(SITE_ROOT, "src/index.md"), %(href="<%= relative_url '/docs/getting-started/' %>" data-home-primary-cta))
   assert_contains(File.join(SITE_ROOT, "src/index.md"), "relative_url '#{PAGE_URL}'")
   agent_skill = File.join(SITE_ROOT, "src/docs/solverforge-cli/agent-skill.md")
   assert_contains(agent_skill, "## Quick Start")
   assert_contains(agent_skill, "git clone https://github.com/SolverForge/solverforge-cli")
   assert_contains(agent_skill, PAGE_URL)
   hub = File.join(SITE_ROOT, "src/docs/getting-started/index.md")
-  assert_contains(hub, %(title: "1. Install the Agent Skill"))
+  assert_contains(hub, "[Install the Agent Skill](/docs/solverforge-cli/agent-skill/)")
+  assert_contains(File.join(SITE_ROOT, "src/index.md"), %(href="/docs/solverforge-cli/agent-skill/"))
   assert_contains(hub, PAGE_URL)
   nav = read(File.join(SITE_ROOT, "src/_data/docs_nav.yml"))
   getting_started = nav[/- title: Getting Started\n.*?(?=\n  - title: )/m] || fail!("docs nav has no Getting Started section")

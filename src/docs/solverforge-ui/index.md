@@ -174,3 +174,5 @@ It is a strong fit for:
 
 - [GitHub repository](https://github.com/SolverForge/solverforge-ui)
 - [API documentation on docs.rs](https://docs.rs/solverforge-ui)
+
+[Design a planning screen](/docs/solverforge-ui/design-a-planning-screen/) around the decision the reader needs to make. Use [colours and utilities](/docs/solverforge-ui/colours-and-utilities/) to keep the same resource identifiable across views.

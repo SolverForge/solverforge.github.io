@@ -9,6 +9,8 @@ categories: [Quickstarts]
 tags: [quickstart, rust, routing, deliveries]
 ---
 
+[Explore the finished application and its rules](/use-cases/deliveries/#guide) before building the smaller model below.
+
 # SolverForge Deliveries Use Case
 
 ## Table of Contents

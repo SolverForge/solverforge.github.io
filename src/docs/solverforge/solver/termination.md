@@ -8,7 +8,7 @@ description: >
 
 Termination conditions tell the solver when to stop searching. You can set termination globally or per-phase.
 
-## Omitted Phases Require an Effective Limit
+## Omitted phases, time budgets and `best_score_limit` {#omitted-phases-require-an-effective-limit}
 
 With `phases` omitted, state-aware construction runs first. Default local
 search is eligible only if top-level termination contains a time, work,
@@ -17,6 +17,10 @@ table does not enable it: those solves are construction-only. An explicit
 local-search phase and its omitted selector defaults are a separate
 configuration choice. A score target enables the default phase, but does not
 guarantee that the target can be reached.
+
+An unparsable `best_score_limit` fails the solve. Check the score family and
+number of levels before retrying. Omitting the limit and supplying a malformed
+limit have different outcomes.
 
 ## Termination Types
 
@@ -201,3 +205,9 @@ without reading the wall clock on each control poll.
 
 - [Configuration](/docs/solverforge/solver/configuration/) — TOML configuration format
 - [SolverManager](/docs/solverforge/solver/solver-manager/) — Programmatic solver control
+
+## Runtime details
+
+- **Termination**: every configured solver-level criterion applies, and the
+  first one reached stops the solve. Nothing adds a time limit the
+  configuration does not set, and a zero time limit stops at once.

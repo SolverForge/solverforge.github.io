@@ -186,3 +186,9 @@ surface was easier to scan:
   `RecordingDirector` as facade-level exports.
 - The CLI command reference now links to scaffold, generator, and operations
   command pages instead of forcing every command into one long section.
+
+## Implementation notes
+
+- **Clone-free projected paths**: projected outputs, projected self-join keys,
+  and grouped collector values no longer need `Clone` in the `0.11.x` release
+  line.

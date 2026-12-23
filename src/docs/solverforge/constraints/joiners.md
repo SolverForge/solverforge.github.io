@@ -82,6 +82,14 @@ plain entity closures fails to typecheck (`E0631`): the left input is the whole
 prior row, not one ambiguous entity binding. Use `equal_on` and select the
 intended binding explicitly, including when an earlier join repeats a type.
 
+### Equal keys at a boundary
+
+`less_than` and `greater_than` exclude ties. `less_than_or_equal` and
+`greater_than_or_equal` include them. For two shifts meeting at 12:00, use
+`less_than_or_equal_on` to accept an end at the next start. Use
+`greater_than_or_equal_on` for the reversed comparison. Equal keys can admit
+self-pairs: exclude identical IDs when the rule needs distinct rows.
+
 ### `less_than`
 
 Matches when the left value is less than the right. Takes two extractors.

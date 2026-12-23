@@ -93,3 +93,5 @@ Use `solverforge-maps` when your optimization model needs **real road travel tim
 
 - [GitHub repository](https://github.com/solverforge/solverforge-maps)
 - [API documentation on docs.rs](https://docs.rs/solverforge-maps)
+
+An invalid coordinate and an unreachable stop need different fixes. [Check input types and routing errors](/docs/solverforge-maps/types-and-errors/) before retrying a request.

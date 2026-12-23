@@ -9,6 +9,8 @@ categories: [Quickstarts]
 tags: [quickstart, rust, hospital]
 ---
 
+[Explore the finished application and its rules](/use-cases/hospital/#guide) before building the smaller model below.
+
 # SolverForge Hospital Use Case
 
 ## Table of Contents

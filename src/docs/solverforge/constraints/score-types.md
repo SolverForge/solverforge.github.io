@@ -210,3 +210,8 @@ family scope. These bridge contracts do not change native score-type APIs.
 
 - [Constraint Streams](/docs/solverforge/constraints/constraint-streams/) — Using scores in `penalize` / `reward`
 - [Score Analysis](/docs/solverforge/constraints/score-analysis/) — Understanding score breakdowns
+
+## Runtime details
+
+- **Score Types**: SoftScore, HardSoftScore, HardMediumSoftScore,
+  HardSoftDecimalScore, BendableScore

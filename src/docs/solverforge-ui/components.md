@@ -62,7 +62,10 @@ var statusBar = SF.createStatusBar({ header: header, constraints: [] });
 header.after(statusBar.el);
 ```
 
-## Unsafe HTML APIs
+## Unsafe HTML APIs: `unsafeHtml` {#unsafe-html-apis}
+
+Pass a trusted cell as `rows: [[{ unsafeHtml: "<strong>Ready</strong>" }]]`.
+Pass user input as a plain string so the table renders it as text.
 
 Default content is text-rendered. These opt-ins accept trusted HTML:
 

@@ -61,7 +61,7 @@ pub fn load() {
 }
 
 fn builders() {
-    // page: src/docs/solverforge/solver/configuration.md builders
+    // page: src/docs/solverforge/solver/settings.md builders
     let config = SolverConfig::new()
         .with_random_seed(42)
         .with_termination_seconds(30);

@@ -84,7 +84,7 @@ Claude Desktop, Cursor, VS Code, and other clients.
 | Option              | Meaning |
 | ------------------- | ------- |
 | `--write <TARGET>`  | Write the in-project client config for the target: `vscode`, `cursor`, `claude`, or `opencode` |
-| `-p, --port <PORT>` | Port used in the printed Streamable HTTP URL; when omitted, use `.solverforgerc` and then `7860` |
+| `-p, --port <PORT>` | Port used in the printed Streamable HTTP URL; when omitted, use `PORT`, then `.solverforgerc`, then `7860` |
 
 Write targets and their in-project files:
 

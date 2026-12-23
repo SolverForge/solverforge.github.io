@@ -336,3 +336,33 @@ variable_name = "employee_idx"
 - [Construction](/docs/solverforge/solver/construction/) - creating the first solution
 - [Moves](/docs/solverforge/solver/moves/) - selector family guide
 - [Termination](/docs/solverforge/solver/termination/) - stopping local search
+
+## Runtime details
+
+- **Parallel local search**: the default `move_thread_count = "auto"` uses up
+  to four evaluators and chooses, per step, between sequential evaluation and
+  acceptor-forager evaluation windows from measured costs; an explicit count of
+  two or more uses that many. Candidate generation and acceptor/forager
+  decisions remain serial and ordered. Each additional evaluator owns a
+  solution copy and independent incremental scoring state. `"none"` and a count
+  of one are sequential, and a count of zero is a configuration error;
+  construction and VND are not parallelized by this setting. Fixed-work scalar/list selectors
+  without cross-step stream state preserve the sequential trajectory; ruin
+  selectors and lazy providers remain reproducible at a fixed evaluator count.
+  Time-limited runs are not a cross-count trajectory guarantee.
+- **Measured default policy**: default local search collects a measured
+  number of accepted moves per step for each model shape — `AcceptedCount(4)`
+  for list models, `AcceptedCount(32)` for scalar groups and for scalar models
+  with nearby hooks or conflict repairs, 1 for other scalar models, and a
+  precedence forager ceiling of 32 — and weights list ruin and unbounded k-opt
+  1 against 4 for every other family. Explicitly configured foragers keep
+  their pinned behavior.
+- **Late acceptance**: DLAS compares each evaluated candidate with the step
+  score and the exact worst history score, advancing its ring per candidate;
+  it has no tolerance parameter. Plain late acceptance advances per step and
+  refills its window with a new phase best only when a hard or medium level of
+  the best score changes; soft-only improvements leave the window as it is.
+- **Contiguous list ruin**: `source_strategy = "contiguous"` on
+  `list_ruin_move_selector` removes consecutive elements around a random seed
+  and around its nearest element on up to `max_source_routes - 1` other lists;
+  the default random strategy is unchanged.

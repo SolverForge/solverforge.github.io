@@ -67,6 +67,11 @@ use solverforge_maps::Objective;
 let route = network.route_with(locations[0], locations[1], Objective::Distance)?;
 ```
 
+`route_with()` chooses the nearest nodes. `route()` accounts for the direction
+of access: a stop on the other side of a divided road can need a different
+entry or exit. For several stops, use `compute_matrix_with_access` when that
+distinction matters. `compute_matrix` uses the nearest nodes.
+
 ## Compute a Travel-Time Matrix
 
 ```rust

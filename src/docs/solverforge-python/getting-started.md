@@ -250,3 +250,8 @@ for a fixed-step example, callback safety, and reproducibility limits.
 - Use [Deliveries Example](/docs/solverforge-python/deliveries-example/) for a
   route-owning planning-list demo with explicit CVRP route/savings metadata and
   recommendations.
+
+## Runtime details
+
+- **Install**: `python3.14 -m pip install "solverforge==0.8.2"`; use the
+  matching `solverforge-py` `v0.8.2` tag for source and example development.

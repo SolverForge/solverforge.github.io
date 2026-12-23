@@ -380,3 +380,39 @@ datasets, or solver policies.
   package and its exact SolverForge 0.19.4 runtime base.
 - [Status & Roadmap](/docs/status-and-roadmap/) tracks each independently
   published package and use-case version.
+
+## Implementation notes
+
+- **0.19.11 construction and scoring fixes**: interrupted Clarke-Wright merge
+  work can publish a complete buffered assignment using existing owner-feasibility
+  evidence, without extending the search budget. Interrupted savings generation
+  preserves the committed complete assignment. Relational operators reuse retired
+  buffers and probe scratch; exact typed equality buckets avoid repeating both
+  key extractors for each candidate pair.
+- **0.19.13 existence-engine rewrite**: `ExistenceNode` answers semi/anti joins
+  from one occurrence count per right-side key (dense for `usize` planning ids,
+  hash otherwise) with stored key contributions and one key bucket of left rows.
+  Threshold crossings publish or retract every left row carrying that key
+  idempotently per event; right-side children never become rows and never
+  receive handles. `JoinerExistenceNode` keeps pair joins for residual
+  predicates, and complements restore through retained `KeyOf` keys, not stale
+  row handles. Incremental notifications append into caller-owned
+  `&mut Vec<RowHandle>` buffers and `RowChanges` is gone: one memcpy per hop and
+  no heap allocation on this path. These implementation changes do not imply new
+  benchmark results or measured performance gains. See the
+  [0.19.11 release note](/blog/releases/2026/07/17/solverforge-0-19-x/),
+  [0.19.12 release note](/blog/releases/2026/07/17/solverforge-0-19-x/), and
+  [0.19.13 release note](/blog/releases/2026/07/17/solverforge-0-19-x/).
+- **0.19.14 dense-key refinement**: count additions and removals inline the
+  touched-key update and grow storage only when the key exceeds its current
+  length. Membership semantics stay unchanged. The release also documents the
+  borrowed-row key-shape rule at every later chained join. See the
+  [0.19.14 release note](/blog/releases/2026/07/17/solverforge-0-19-x/).
+- **0.19.12 retained bookkeeping**: occupied equality buckets and existence link
+  lists are updated in place. Empty buckets still retire their buffers for reuse;
+  generation checks, old-key retraction, residual predicates, and duplicate
+  suppression remain intact.
+- **Lost resume wakeup fixed**: resume and cancellation clear the pause request
+  and notify while holding the worker's pause gate, closing the race between
+  its predicate check and condition-variable wait without changing snapshot
+  publication boundaries.

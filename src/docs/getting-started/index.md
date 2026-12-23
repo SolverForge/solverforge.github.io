@@ -11,46 +11,48 @@ weight: 2
 
 <h1>Getting Started</h1>
 
-<%= render Ui::Callout.new(title: "Current onboarding path") do %>
-Install **`solverforge-cli`** and the **`solverforge-modeling` agent skill**,
-then describe your planning problem to your coding agent. Follow the
-**maintenance planning walkthrough** to see one run end to end, or build the
-shell by hand with the CLI quickstart and the four worked use cases.
-<% end %>
-
 ## Start Here
 
-<div class="card-grid">
-    <%= render Ui::Card.new(title: "1. Install the Agent Skill", href: relative_url('/docs/solverforge-cli/agent-skill/'), icon: "fa-solid fa-wand-magic-sparkles") do %>
-Install the CLI and the `solverforge-modeling` skill, then describe your
-problem to Claude Code, Codex, or opencode.
-  <% end %>
-  <%= render Ui::Card.new(title: "Maintenance Planning Walkthrough", href: relative_url('/docs/getting-started/maintenance-planning-with-the-agent-skill/'), icon: "fa-solid fa-screwdriver-wrench") do %>
-Follow one agent run from a plain-language depot maintenance problem to a
-solved plan served by an API shell.
-  <% end %>
-  <%= render Ui::Card.new(title: "CLI Quickstart", href: relative_url('/docs/solverforge-cli/getting-started/'), icon: "fa-solid fa-terminal") do %>
-Install `solverforge-cli`, scaffold a project, grow a small task model, and solve it.
-  <% end %>
-  <%= render Ui::Card.new(title: "SolverForge Hospital Use Case", href: relative_url('/docs/getting-started/solverforge-hospital-use-case/'), icon: "fa-solid fa-calendar-days") do %>
-Follow a longer worked example that carries the generic CLI shell into a
-concrete hospital planning application.
-  <% end %>
-  <%= render Ui::Card.new(title: "SolverForge Lessons Use Case", href: relative_url('/docs/getting-started/solverforge-lessons-use-case/'), icon: "fa-solid fa-school") do %>
-Study a lesson-timetabling example with teachers, cohorts, rooms, weekly
-timeslots, two scalar variables, retained jobs, and timetable views.
-  <% end %>
-  <%= render Ui::Card.new(title: "SolverForge Deliveries Use Case", href: relative_url('/docs/getting-started/solverforge-deliveries-use-case/'), icon: "fa-solid fa-route") do %>
-Study a route-optimization example with list variables, road-network data,
-retained jobs, and delivery insertion recommendations.
-  <% end %>
-  <%= render Ui::Card.new(title: "SolverForge FSR Use Case", href: relative_url('/docs/getting-started/solverforge-fsr-use-case/'), icon: "fa-solid fa-screwdriver-wrench") do %>
-Follow a field-service routing example with technicians, skills, parts, shifts,
-road-network travel, retained jobs, and route geometry.
-  <% end %>
-</div>
+**Want to see a plan change?** [Follow an extra repair through the depot schedule](/docs/getting-started/maintenance-planning-with-the-agent-skill/). Follow the decisions, the rules and the resulting schedule before installing anything.
+
+Before you build a model, answer four questions:
+
+- **What is fixed?** The depot has 12 buses, four technicians and ten working days.
+- **What can change?** Choose a day and a technician for each repair.
+- **What makes a plan impossible?** Leaving fewer than ten buses on the road breaks a hard rule.
+- **Which legal plan is better?** Prefer fewer days late and a more even workload.
+
+## What do you have?
+
+| What do you want to do? | Start here |
+| --- | --- |
+| Explore a working app | [Choose a planning problem](/use-cases/), inspect the result and open the source. |
+| Inspect a plan on the desktop | [Explore Studio](/use-cases/solverforge-studio/) or open the [Studio manual](/use-cases/solverforge-studio/manual/). [Inspect plan currently fails on Windows](https://github.com/SolverForge/solverforge-studio/issues/29). |
+| Describe a problem to Claude Code, Codex or opencode | [Install the Agent Skill](/docs/solverforge-cli/agent-skill/). The CLI generates a Rust project you can edit. |
+| Build a new Rust app by hand | [CLI Quickstart](/docs/solverforge-cli/getting-started/). Generate a shell, add a rule and solve. |
+| Write Rust without a generator | [Minimal Rust example](/docs/solverforge/#minimal-example) or [add SolverForge to an existing app](/docs/getting-started/add-to-an-existing-app/). |
+| Work in Python | [Solve with Python classes](/docs/solverforge-python/getting-started/). No Rust project required. |
+| Schedule my own week | [Preview a week in Planner123](/use-cases/planner123/) before writing to your calendar. |
+| Solve directly in Hermes with a plugin | [Plan assignments](/use-cases/hermes-planner/) or [route stops](/use-cases/hermes-routing/). |
+| Connect a client | [Follow a job over HTTP](/docs/jobs-over-http/) or [use MCP](/docs/solverforge-cli/mcp-shell/). |
+| Add just one component | [Routing and matrices](/docs/solverforge-maps/) or [planning views](/docs/solverforge-ui/). |
+| Compare solver results | [Read the benchmarks](/benchmarks/) or [run a comparison with Bench](/docs/solverforge-bench/). |
+
+## Build a worked example
+
+Start with a generated project: [Hospital](/docs/getting-started/solverforge-hospital-use-case/) for shifts, [Lessons](/docs/getting-started/solverforge-lessons-use-case/) for rooms and times, [Deliveries](/docs/getting-started/solverforge-deliveries-use-case/) for route insertion, or [FSR](/docs/getting-started/solverforge-fsr-use-case/) for skills, parts and travel.
+
+Build from repository source:
+
+- [Schedule a furnace batch](/docs/getting-started/solverforge-furnace-use-case/)
+- [Build a picking route](/docs/getting-started/solverforge-orders-use-case/)
+- [Reschedule dock work](/docs/getting-started/solverforge-fleet-use-case/)
+- [Assign a flight crew](/docs/getting-started/solverforge-flightcrew-use-case/)
+- [Route an electric van](/docs/getting-started/solverforge-ev-use-case/)
 
 ## Prerequisites
+
+The steps below are for the Rust CLI path.
 
 - **Rust toolchain**: Rust `1.95` or newer, installed via [rustup.rs](https://rustup.rs/)
 - **Cargo**: Included with the Rust toolchain
@@ -101,7 +103,7 @@ generates two, replaces their placeholder rules, and solves the result.
 
 - [Agent Skill](/docs/solverforge-cli/agent-skill/)
 - [Maintenance planning walkthrough](/docs/getting-started/maintenance-planning-with-the-agent-skill/)
-- [Use cases showcase](/use-cases/): narrated walkthroughs and annotated screenshots of eight planning apps
+- [Use cases showcase](/use-cases/): narrated walkthroughs and annotated screenshots of nine planning apps
 - [CLI onboarding guide](/docs/solverforge-cli/getting-started/)
 - [SolverForge Hospital Use Case](/docs/getting-started/solverforge-hospital-use-case/)
 - [SolverForge Lessons Use Case](/docs/getting-started/solverforge-lessons-use-case/)

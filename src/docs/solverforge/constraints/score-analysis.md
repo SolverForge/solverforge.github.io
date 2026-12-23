@@ -232,3 +232,12 @@ identities or change the summarized `solution.analyze()` API.
 
 - [Score Types](/docs/solverforge/constraints/score-types/) — Available score types
 - [Constraint Streams](/docs/solverforge/constraints/constraint-streams/) — Defining constraints
+
+## Runtime details
+
+- **Score Analysis**: facade-level `ScoreAnalysis` and `ConstraintAnalysis`,
+  plus lower-level detailed match/explanation APIs in `solverforge-scoring`
+- **Constraint matches**: `ScoreDirector::constraint_analyses()` reports every
+  constraint's matches, grouped and complemented ones included, with each
+  entity's type name, `Debug` rendering, and planning id; analysis keeps no
+  entity copies and no stream requires `Clone`.

@@ -155,13 +155,13 @@ var solver = SF.createSolver({
     renderTelemetry(meta);
   },
   onSolution: function (snapshot, meta) {
-    render(snapshot.solution, meta);
+    if (snapshot?.solution != null) render(snapshot.solution, meta);
   },
   onPaused: function (snapshot, meta) {
-    render(snapshot.solution, meta);
+    if (snapshot?.solution != null) render(snapshot.solution, meta);
   },
   onComplete: function (snapshot, meta) {
-    render(snapshot.solution, meta);
+    if (snapshot?.solution != null) render(snapshot.solution, meta);
   },
 });
 ```

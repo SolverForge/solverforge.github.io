@@ -34,7 +34,7 @@ SITE_ROOT = File.expand_path("..", __dir__)
 FIXTURE = File.join(SITE_ROOT, "scripts/fixtures/solver-config")
 PAGES = (Dir.glob(File.join(SITE_ROOT, "src/docs/solverforge/solver/*.md")).sort +
   [File.join(SITE_ROOT, "src/reference/lifecycle-pause-resume-contract.md")]).freeze
-EXPECTED_PAGE_COUNT = 12
+EXPECTED_PAGE_COUNT = 17
 
 # Scenario name => [what it runs, lines its output must contain]. Each
 # scenario asserts inside the fixture and prints "SCENARIO <name> OK" last.

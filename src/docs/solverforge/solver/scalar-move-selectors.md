@@ -261,3 +261,15 @@ name for package-less constraints.
 
 - [List Move Selectors](/docs/solverforge/solver/list-move-selectors/) - selectors for ordered route and sequence variables
 - [Composite Move Selectors](/docs/solverforge/solver/composite-move-selectors/) - union, cartesian, and limited neighborhoods
+
+## Runtime details
+
+- **Score-authoritative grouped search**: candidate ordering steers a bounded
+  round-robin family scan without substituting a heuristic score for the
+  model's score. Final edits obey declared domains, required rows, capacity,
+  and assignment rules. Sparse hypothetical overlays leave committed indexes
+  untouched; acceptors and foragers decide among scored legal candidates.
+- **Assignment value-pattern neighborhoods**: assignment-backed grouped scalar
+  local search includes bounded value-window swaps, longer value-window swaps,
+  same-sequence run-gap swaps, block reassignments, optional run releases, and
+  three-value rotations.

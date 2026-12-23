@@ -9,6 +9,8 @@ categories: [Quickstarts]
 tags: [quickstart, rust, timetabling, scheduling]
 ---
 
+[Explore the finished application and its rules](/use-cases/lessons/#guide) before building the smaller model below.
+
 # SolverForge Lessons Use Case
 
 ## Table of Contents

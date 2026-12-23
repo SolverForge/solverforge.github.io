@@ -256,3 +256,11 @@ The key function returns `Option<K>` — `None` values (unassigned entities) are
 - [Shift-Group Uniformity](/docs/solverforge/constraints/shift-group-uniformity/) - A worked example that
   collects shift-group values per block and penalizes mixed groups
 - [docs.rs/solverforge](https://docs.rs/solverforge) - Full collector API reference
+
+## Runtime details
+
+- **Collectors**: `consecutive_runs(...)`, `collect_vec(...)`, and
+  `indexed_presence(...)` cover streaks, owned grouped payloads, and ordinal
+  presence/complement checks. The underlying `Collector<Input>` contract is
+  generic over the stream match shape, so unary rows, projected rows, and direct
+  cross-join pairs use the same collector protocol.

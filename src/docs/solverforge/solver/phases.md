@@ -334,3 +334,15 @@ For better results, try tabu search or simulated annealing as the acceptor.
 - [Moves](/docs/solverforge/solver/moves/) — Move types used by local search
 - [Termination](/docs/solverforge/solver/termination/) — Stopping conditions for phases
 - [Configuration](/docs/solverforge/solver/configuration/) — Runtime configuration format
+
+## Runtime details
+
+- **Solver Phases**: scalar/list construction heuristics, assignment-backed
+  grouped scalar construction, streaming local search, VND as a local-search
+  type, precedence-list neighborhoods, and typed custom, exact, or partitioned
+  search extensions
+- **Model-aware defaults**: omitted phases run state-aware construction. A default
+  streaming local-search phase requires effective parsed top-level termination;
+  absent or empty termination leaves construction only. An invalid `best_score_limit` fails the solve. Capability-matched leaves use seeded random
+  order, multi-family unions use stratified-random scheduling, and
+  assignment-owned scalar slots remain exclusively on their grouped path.

@@ -203,7 +203,7 @@ def check_static
 
   log "Checking onboarding wiring"
   assert_contains(File.join(SITE_ROOT, "src/index.md"), "Compare every use case")
-  assert_contains(File.join(SITE_ROOT, "src/docs/getting-started/index.md"), %(title: "SolverForge Hospital Use Case"))
+  assert_contains(File.join(SITE_ROOT, "src/docs/getting-started/index.md"), "[Hospital](/docs/getting-started/solverforge-hospital-use-case/)")
   assert_contains(File.join(SITE_ROOT, "src/_components/shared/search_surface.rb"), PAGE_URL)
   nav = read(File.join(SITE_ROOT, "src/_data/docs_nav.yml"))
   anchors = page.lines.select { |line| line.start_with?("## ") }.map { |line| line.strip.delete_prefix("## ").downcase.gsub(/[^a-z0-9 -]/, "").tr(" ", "-") }

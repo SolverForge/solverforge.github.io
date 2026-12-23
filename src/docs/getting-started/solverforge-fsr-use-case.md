@@ -9,6 +9,8 @@ categories: [Quickstarts]
 tags: [quickstart, rust, routing, field-service]
 ---
 
+[Explore the finished application and its rules](/use-cases/field-service/#guide) before building the smaller model below.
+
 # SolverForge FSR Use Case
 
 ## Table of Contents

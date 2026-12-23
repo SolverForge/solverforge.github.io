@@ -6,10 +6,11 @@ menu: { main: { weight: 20 } }
 
 <h1>Documentation</h1>
 
-Use these docs to learn what SolverForge solves, scaffold a working app, author
-models from Rust or Python, and inspect the APIs behind the runtime, UI, and
-routing helpers. Section indexes orient the tree; deep links take you straight
-to the implementation surface.
+**[Learn](/docs/getting-started/)** · Choose a first project or [learn how planning works](/docs/concepts/what-is-planning/).
+
+**Manuals** · [Rust](/docs/solverforge/) · [CLI](/docs/solverforge-cli/) · [Python](/docs/solverforge-python/) · [Studio](/use-cases/solverforge-studio/) ([manual](/use-cases/solverforge-studio/manual/) · [models and rules](/docs/solverforge-studio/)) · [Maps](/docs/solverforge-maps/) · [UI](/docs/solverforge-ui/) · [Bench](/docs/solverforge-bench/)
+
+**[Reference](/reference/)** · Look up a setting, trace the runtime or extend scoring. [Check current releases](/docs/status-and-roadmap/) or [browse the Markdown index](/llms.txt).
 
 ## Start Here
 

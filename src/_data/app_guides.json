@@ -1,0 +1,74 @@
+{
+  "hospital": {
+    "lesson": "/docs/getting-started/solverforge-hospital-use-case/",
+    "title": "Cover a shift",
+    "exercise": "Compare two qualified employees. Check availability, overlap and ten hours of rest before comparing workload.",
+    "source": "https://github.com/SolverForge/solverforge-usecases/tree/c14691b0786640247c8a4906de0559193503db3e/uc-hospital",
+    "policy": "`cheapest_insertion` assigns employee indexes during construction.",
+    "rule": "Every shift is assigned."
+  },
+  "lessons": {
+    "lesson": "/docs/getting-started/solverforge-lessons-use-case/",
+    "title": "Find a room and time",
+    "exercise": "Keep the teacher fixed. Change the room, then the timeslot. Check room capacity separately from teacher and cohort availability.",
+    "source": "https://github.com/SolverForge/solverforge-usecases/tree/c14691b0786640247c8a4906de0559193503db3e/uc-lessons",
+    "policy": "`cheapest_insertion` assigns timeslots and rooms during construction.",
+    "rule": "Teachers can teach only in available timeslots."
+  },
+  "deliveries": {
+    "lesson": "/docs/getting-started/solverforge-deliveries-use-case/",
+    "title": "Insert a delivery",
+    "exercise": "Try the same delivery before and after a stop. Compare load, arrival and travel time, including the trip back.",
+    "source": "https://github.com/SolverForge/solverforge-usecases/tree/c14691b0786640247c8a4906de0559193503db3e/uc-deliveries",
+    "policy": "`list_clarke_wright` builds initial delivery routes.",
+    "rule": "Every delivery is assigned."
+  },
+  "field-service": {
+    "lesson": "/docs/getting-started/solverforge-fsr-use-case/",
+    "title": "Dispatch a technician",
+    "exercise": "A nearby technician may lack a part. Check skill and stock before comparing the drive and the next arrival.",
+    "source": "https://github.com/SolverForge/solverforge-usecases/tree/c14691b0786640247c8a4906de0559193503db3e/uc-fsr",
+    "policy": "`list_round_robin` creates the first visit distribution.",
+    "rule": "Every service visit is assigned exactly once, and route visit indexes are valid."
+  },
+  "furnace": {
+    "lesson": "/docs/getting-started/solverforge-furnace-use-case/",
+    "title": "Schedule a furnace batch",
+    "exercise": "Move one order to an otherwise idle furnace. Check process, temperature and load first. Then inspect setup time, shift coverage and the end of the seven-day horizon.",
+    "source": "https://github.com/SolverForge/solverforge-usecases/tree/c14691b0786640247c8a4906de0559193503db3e/uc-furnace",
+    "policy": "`random_seed = 42` keeps the demo reproducible.",
+    "rule": "Every work order must be scheduled."
+  },
+  "orders": {
+    "lesson": "/docs/getting-started/solverforge-orders-use-case/",
+    "title": "Build a picking route",
+    "exercise": "Split a 48,000 cm³ order across two trolleys. Each trolley now needs a bucket for that order. Compare that with carrying the entire order in one bucket. Check the incidence penalty before comparing walking distance.",
+    "source": "https://github.com/SolverForge/solverforge-usecases/tree/c14691b0786640247c8a4906de0559193503db3e/uc-orders",
+    "policy": "`solver.toml` runs deterministic cheapest-insertion list construction followed by a late-acceptance union of list change, swap, sublist, and reversal moves. Search terminates after 30 seconds or 10 unimproved seconds. Route shadows recompute bucket demand, incidences, and closed distance after each list-owner update.",
+    "rule": "Hard `required_buckets`: for each trolley, sum `ceil(order volume on trolley / 48,000)` independently per order, then penalize one hard point per bucket beyond four."
+  },
+  "fleet": {
+    "lesson": "/docs/getting-started/solverforge-fleet-use-case/",
+    "title": "Reschedule dock work",
+    "exercise": "Put an outage on the planned day. Compare delaying the work with changing docks. Check the dock class, parts delivery date and available technicians on the new day.",
+    "source": "https://github.com/SolverForge/solverforge-usecases/tree/c14691b0786640247c8a4906de0559193503db3e/uc-fleet",
+    "policy": "`environment_mode = \"reproducible\"` and `random_seed = 23` make search repeatable.",
+    "rule": "All non-deferrable work and all inspection/training decisions are assigned."
+  },
+  "flightcrew": {
+    "lesson": "/docs/getting-started/solverforge-flightcrew-use-case/",
+    "title": "Assign a flight crew",
+    "exercise": "Replace a pilot with someone qualified but arriving at another airport. Check connection continuity even when the duties do not overlap. Then try a connected duty and inspect rest.",
+    "source": "https://github.com/SolverForge/solverforge-usecases/tree/c14691b0786640247c8a4906de0559193503db3e/uc-flightcrew",
+    "policy": "`solver.toml` runs first-fit construction, then late-acceptance local search with an accepted-count forager. Search terminates after 30 seconds. Qualified candidate hooks reduce impossible skill choices without encoding score values or repairing the returned solution.",
+    "rule": "Hard rules require every seat to be assigned, exact skill qualification, no overlapping duties, connected consecutive flights, employee availability, home-base and away-base minimum rest, 36-hour extended recovery, and 48-hour recovery after standalone or connected long-haul operations. Soft rules prefer each employee's first flight to depart from their home base and their last flight to return there. The long-haul threshold follows the source application's executable rule: at least 10 hours."
+  },
+  "ev": {
+    "lesson": "/docs/getting-started/solverforge-ev-use-case/",
+    "title": "Route an electric van",
+    "exercise": "Swap two pharmacies. Compare reserve shortfall and the best charging stops for each visit order. Check that unloading finishes by the deadline, rather than checking arrival alone.",
+    "source": "https://github.com/SolverForge/solverforge-usecases/tree/c14691b0786640247c8a4906de0559193503db3e/uc-ev",
+    "policy": "`solver.toml` builds routes with SolverForge's Clarke-Wright construction and a 2-opt pass, then runs late acceptance over nearby list change and swap, reverse, 3-opt, ruin-and-recreate, and sublist moves. Construction uses this app's own hooks: routes merge only when the battery-aware check passes, and vans sharing a depot share one savings computation, so the first plan is already feasible. Search stops after 30 seconds.",
+    "rule": "Hard `battery_shortfall`: metres a route would run below the reserve, after the best charging plan for its visit order."
+  }
+}

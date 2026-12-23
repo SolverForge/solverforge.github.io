@@ -108,3 +108,13 @@ make develop
 - [SolverForge Python 0.8.x release notes](/blog/releases/2026/11/20/solverforge-python-0-8-x/)
 - [PyPI package 0.8.2](https://pypi.org/project/solverforge/0.8.2/)
 - [Python v0.8.2 source](https://github.com/SolverForge/solverforge-py/tree/v0.8.2)
+
+## Runtime details
+
+- **Compiled scoring boundary**: proven fixed-weight unary, unassigned-list,
+  precedence, and stable string-key equality plans can evaluate natively while
+  callback-dependent shapes preserve the Python path.
+
+## Recognize an older example
+
+Examples for `0.2.x` and `0.3.0` used the same PyPI name. If a guide imports `SolverFactory` or `PlanningVariable`, or asks you to run a Java service, it targets the earlier API. The dynamic bindings introduced in the `0.6.x` line use Python classes and callbacks with the native Rust runtime. [Start with an example for this package](/docs/solverforge-python/getting-started/).

@@ -103,3 +103,11 @@ Read [Local Search](/docs/solverforge/solver/local-search/) and
 [full 0.20.x range](https://github.com/SolverForge/solverforge/compare/v0.19.14...v0.20.4)
 and [upstream changelog](https://github.com/SolverForge/solverforge/blob/v0.21.0/CHANGELOG.md)
 record the patch boundaries.
+
+## Implementation notes
+
+- **0.20.1 pooled scratch**: precedence-route cycle checks reuse graph-owned
+  buffers and the grouped-scalar construction feasibility path pools its probe
+  scratch, removing per-candidate and per-event allocation. Scores, decisions,
+  and public APIs are unchanged. See the
+  [0.20.x release note](/blog/releases/2026/10/12/solverforge-0-20-x/).

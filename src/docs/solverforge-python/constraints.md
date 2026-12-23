@@ -293,3 +293,10 @@ factory methods are not Python APIs yet:
 - `ConstraintFactory.if_exists(...)`
 - `ConstraintFactory.if_not_exists(...)`
 - `ConstraintFactory.flattened(...)`
+
+## Runtime details
+
+- **Constraint surface**: callback-authored unary streams, binary stream-level
+  joins, grouped counts, balance scoring, fixed or callback-computed weights,
+  unassigned-list scoring, list precedence/makespan scoring, indexed-presence
+  grouped collectors, and `joiner.equal(...)` / `joiner.equal_bi(...)`.

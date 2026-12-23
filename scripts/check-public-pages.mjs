@@ -217,8 +217,13 @@ function checkStaleCopy() {
     const path = relative(outputDir, file);
     const docsPage = path.startsWith("docs/") || path.startsWith("reference/");
     // Studio ships this worker. Keep the prohibition on competitor comparisons.
-    const copy = path === "docs/solverforge-studio/index.html"
-      ? html.replaceAll("bundled HiGHS worker", "") : html;
+    const workerTerms = {
+      "docs/solverforge-studio/index.html": ["bundled HiGHS worker"],
+      "docs/solverforge-studio/architecture/index.html": ["HiGHS 1.12.0", "pinned HiGHS and the generated SolverForge model"],
+      "docs/solverforge-studio/export-format/index.html": ["Linux HiGHS export", "HiGHS 1.12.0"],
+      "docs/solverforge-studio/what-a-check-proves/index.html": ["HiGHS checks, bounds and repairs", "native HiGHS probe"],
+    };
+    const copy = (workerTerms[path] || []).reduce((text, phrase) => text.replaceAll(phrase, ""), html);
     for (const pattern of docsPage ? [...stalePatterns, ...docsStalePatterns] : stalePatterns) {
       if (pattern.test(copy)) {
         failures.push({ file: path, pattern: pattern.toString() });
@@ -974,7 +979,7 @@ async function checkUseCasePages(origin) {
       }
     }
 
-    // The hero's first action is the agent skill, and it has to be reachable
+    // The hero opens the task chooser. Its first action must be reachable
     // without scrolling; the evaluation list states four facts with sources.
     const hero = await page.evaluate(() => {
       const cta = document.querySelector(".home-hero [data-home-primary-cta]");
@@ -987,7 +992,7 @@ async function checkUseCasePages(origin) {
         unsourcedItems: items.filter((item) => !item.querySelector("a[href]")).length,
       };
     });
-    if (hero.href !== "/docs/solverforge-cli/agent-skill/") failures.push({ path: "/", issue: "hero primary action does not open the agent skill", href: hero.href });
+    if (hero.href !== "/docs/getting-started/") failures.push({ path: "/", issue: "hero primary action does not open the task chooser", href: hero.href });
     if (!hero.aboveFold) failures.push({ path: "/", issue: "hero primary action is below the first viewport" });
     if (hero.evaluateItems !== 4 || hero.unsourcedItems !== 0) failures.push({ path: "/", issue: "evaluation list must hold four linked facts", ...hero });
   } catch (error) {
@@ -1645,7 +1650,7 @@ async function checkBenchmarksDocs(origin) {
   });
   const page = await context.newPage();
   const failures = [];
-  const path = "/docs/solverforge-bench/";
+  const path = "/docs/solverforge-bench/fair-comparison/";
 
   try {
     const response = await page.goto(`${origin}${path}`, { waitUntil: "load" });
@@ -1771,12 +1776,42 @@ async function checkReleaseDocs(origin) {
     { path: "/blog/releases/2026/10/27/solverforge-0-23-x/", required: ["solverforge 0.23.x follows solverforge 0.22.0", "32 evaluators", "macOS failed", "integration tests were skipped"] },
   ];
   try {
+    const lookups = [
+      ["PORT", "/docs/solverforge-cli/operations-commands/#solverforge-connect"],
+      ["best_score_limit", "/docs/solverforge/solver/termination/#omitted-phases-require-an-effective-limit"],
+      ["element_owner_fn", "/docs/solverforge/modeling/precedence/"],
+      ["unsafeHtml", "/docs/solverforge-ui/components/#unsafe-html-apis"],
+      ["uc-ev", "/docs/getting-started/solverforge-ev-use-case/"],
+      ["Van loading sample", "/use-cases/solverforge-studio/manual/check-and-repair/"],
+      ["0.19.9", "/blog/releases/2026/07/17/solverforge-0-19-x/"],
+    ];
+    for (const [query, expected] of lookups) {
+      await page.goto(`${origin}/search/?q=${encodeURIComponent(query)}`);
+      const links = page.locator("[data-search-mode=page] [data-search-result]");
+      await links.first().waitFor();
+      const hits = await links.evaluateAll(nodes => nodes.slice(0, 3).map(a => a.getAttribute("href")));
+      if (!hits.some(href => href.startsWith(expected))) failures.push({ query, expected, hits });
+    }
+    const sections = JSON.parse(readFileSync(new URL("./fixtures/reading-sections.json", import.meta.url)));
     for (const { path, required } of checks) {
       const response = await page.goto(`${origin}${path}`, { waitUntil: "load" });
       if (response?.status() !== 200) {
         failures.push({ path, issue: "release documentation not served", status: response?.status() });
       }
-      const text = (await page.locator("body").innerText()).replace(/\s+/g, " ");
+      const status = path === "/docs/status-and-roadmap/";
+      if (status) await page.locator("#release-records + details summary").click();
+      let text = await page.locator("main").innerText();
+      const parts = status ? [] : sections[`src${path.slice(0, -1)}.md`] || [];
+      for (const part of parts) {
+        const route = part.slice(3).replace(/\.md$/, "/");
+        if (!(await page.locator(`main a[href^="${route}"]`).count())) failures.push({ path, issue: `missing link to ${route}` });
+        const section = await browser.newPage();
+        const result = await section.goto(`${origin}${route}`);
+        if (result?.status() !== 200) failures.push({ path: route, issue: "missing chapter" });
+        text += ` ${await section.locator("main").innerText()}`;
+        await section.close();
+      }
+      text = text.replace(/\s+/g, " ");
       for (const sentence of required) {
         if (!text.includes(sentence)) failures.push({ path, issue: "release contract missing", expected: sentence });
       }

@@ -543,3 +543,46 @@ fn define_constraints() -> impl ConstraintSet<Schedule, HardSoftScore> {
 - [Constraint Factory Methods](/docs/solverforge/constraints/constraint-factory-methods/) - generated collection sources and `for_each`
 - [Existence & Flattening](/docs/solverforge/constraints/existence-and-flattening/) - `if_exists`, `if_not_exists`, and `flatten_last`
 - [Score Analysis](/docs/solverforge/constraints/score-analysis/) - inspecting score contributions
+
+## Runtime details
+
+- **Constraint Streams API**: source-aware generated source methods, `for_each`,
+  `filter`, unified `join(...)`, direct cross-join `group_by(...)`,
+  direct cross-join grouped complements, `flatten_last`, `project(...)`,
+  projected grouped complements, `balance`, `complement(...)`,
+  `if_exists(...)`, `if_not_exists(...)`,
+  `collect_vec(...)`, `indexed_presence(...)`, explicit score weighting, and
+  `.named(...)`
+- **Joined-tuple grouping**: cross-source and same-source `Tri`, `Quad`, and
+  `Penta` streams expose `group_by(key, collector)`. Key closures receive one
+  entity argument per binding; collector mappers receive a borrowed tuple;
+  grouped weights receive `(&key, &result)`. Filters keep their semantic source
+  indexes, and collected payloads need not implement `Clone`.
+- **Composable joins**: each later join uses `equal_on(left_row_key,
+  right_row_key)` over the complete prior borrowed row and the new entity's
+  `Leaf` view, with its own key type. Entity-key `equal_bi` closures belong to
+  the first unary join; they do not typecheck on later joins. Named
+  cross `Bi`, `Tri`, `Quad`, and `Penta` adapters use the same typed operator
+  tree; `stream::cross::Penta::join` continues into `stream::chain::Chain` with no fixed arity
+  ceiling and preserves the authored penta filter. Same-source
+  `PentaConstraintStream` is terminal. Fluent
+  targets implement `CollectionExtract`, including filtered unary streams;
+  arbitrary derived producers belong at the low-level `JoinNode` boundary.
+  Grouped results can join another collection. Equality, comparison,
+  overlap, and composed relationships compile into concrete index plans.
+- **Generated source methods**: `#[planning_solution]` now exposes collection
+  sources as solution-associated functions such as `Schedule::shifts()`.
+  Constraint streams use those generated methods through
+  `ConstraintFactory::for_each(...)`.
+- **Scoring terminals**: the current stream surface uses `penalize(score)`,
+  `reward(score)`, typed dynamic closures, `fixed_weight(...)`, and
+  `hard_weight(...)`; the older `penalize_hard`, `penalize_with`, and
+  `reward_soft` helper family is historical.
+- **Direct cross-join grouping**: cross joins can group joined pairs with
+  `.group_by(|left, right| key, collector)` without projecting first.
+- **Direct cross-join grouped complements**: direct cross joins can group joined
+  pairs and then call `complement(...)` against a generated fact or entity
+  source for zero-match target rows.
+- **Filtered keyed joins**: filtered right-hand join sources, flattened keyed
+  targets, custom keyed extractors, and filtered complement sources retain only
+  rows that still satisfy their source filters.

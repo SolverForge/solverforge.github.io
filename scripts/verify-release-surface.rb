@@ -1,6 +1,7 @@
 #!/usr/bin/env ruby
 # frozen_string_literal: true
 
+require "json"
 require_relative "release_pins"
 
 ROOT = File.expand_path("..", __dir__)
@@ -1144,6 +1145,20 @@ def normalize(text)
   text.gsub(/\s+/, " ")
 end
 
+READING_SECTIONS = JSON.parse(File.read(File.join(__dir__, "fixtures/reading-sections.json"))).freeze
+
+def reading_source(relative_path)
+  parts = READING_SECTIONS.fetch(relative_path, [])
+  ([relative_path] + parts).map do |part|
+    text = File.read(File.join(ROOT, part))
+    # Status moved only its technical notes, not the rest of each manual.
+    if relative_path == "src/docs/status-and-roadmap.md" && part != relative_path
+      text = text.split(/^## (?:Runtime details|Implementation notes)$/, 2).fetch(1)
+    end
+    text
+  end.join("\n")
+end
+
 REQUIRED_TEXT.each do |relative_path, needles|
   path = File.join(ROOT, relative_path)
   unless File.file?(path)
@@ -1152,7 +1167,7 @@ REQUIRED_TEXT.each do |relative_path, needles|
   end
 
   # Prose needles must survive markdown line wrapping: compare normalized text.
-  text = normalize(File.read(path))
+  text = normalize(reading_source(relative_path))
   needles.each do |needle|
     failures << "#{relative_path} is missing #{needle.inspect}" unless text.include?(normalize(needle))
   end
@@ -1167,7 +1182,7 @@ FORBIDDEN_TEXT.each do |relative_path, needles|
 
   # Version tokens must match at a numeric boundary, so forbidden matching stays
   # regex-based; whitespace runs are still collapsed first.
-  text = File.read(path)
+  text = reading_source(relative_path)
   needles.each do |needle|
     pattern = Regexp.escape(needle)
     pattern = pattern.gsub(/\\\s+\\\s*/, "\\s+") if pattern.include?("\\n")

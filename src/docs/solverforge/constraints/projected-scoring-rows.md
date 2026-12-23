@@ -279,3 +279,17 @@ projected rows when the value only exists to explain or score source entities.
 
 - [Constraint Streams](/docs/solverforge/constraints/constraint-streams/) - stream operations and terminal scoring methods
 - [Score Analysis](/docs/solverforge/constraints/score-analysis/) - explaining score contributions
+
+## Runtime details
+
+- **Projected Scoring Rows**: bounded single-source rows, joined-pair projected
+  rows, symmetric projected self-joins through `equal(...)`, and directed
+  projected self-joins through `equal_bi(left_key, right_key)`
+- **Joined-pair projected rows**: cross joins can use
+  `.project(|left, right| row)` to retain one scoring row per joined pair.
+- **Directed projected self-joins**: projected rows can use
+  `.join(equal_bi(left_key, right_key))` when the left and right side of a
+  same-row-type relationship are semantically different, such as parent-child
+  projected rows.
+- **Projected grouped complements**: projected grouped streams can continue into
+  `complement(...)` or `complement_with_key(...)` for missing-key scoring rows.

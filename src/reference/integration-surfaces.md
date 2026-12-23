@@ -81,7 +81,7 @@ Optional attribute probes preserve non-`AttributeError` failures, including
 retained-job failure path without a redundant Rust panic preamble; unrelated
 Rust panics still reach the previously installed hook.
 Retained payloads expose an ordered `phases` list and `moves_speculative`, not a
-single `phase` dictionary; the detail read adds the core's resolved phase plan. In the Rust use-case apps, Orders and Flight Crew
+single `phase` dictionary; the detail read adds the core's resolved phase plan. In the Rust use-case apps, Orders, EV and Flight Crew
 project telemetry through
 app-owned camelCase fields such as `movesSpeculative`; Python exposes
 snake_case payloads. The other six Rust apps keep narrower, app-owned

@@ -8,19 +8,28 @@ description: Build inspectable planning, scheduling, routing, and allocation sof
 <section class="home-shell">
   <section class="home-hero">
     <p class="page-shell__eyebrow">Open source planning software in Rust</p>
-    <h1>Describe your problem → a&nbsp;running solver, today.</h1>
+    <h1>Plan shifts, routes and workloads.</h1>
     <p class="home-hero__summary">
-      Tell your coding agent what has to be decided, what makes a plan invalid, and what makes it good. The <code>solverforge-modeling</code> skill turns that description into a SolverForge app with its domain model, hard and soft constraints, demo data, and an API, web, CLI, or MCP shell, and solves it before handing it back. The model stays in ordinary Rust you can read and change.
+      Bus 105 breaks down. Four technicians already have 20 jobs. SolverForge fits the electrical repair into Chloe’s first day and keeps every job on time.
     </p>
 
     <div class="home-actions">
-      <a class="button button--primary" href="<%= relative_url '/docs/solverforge-cli/agent-skill/' %>" data-home-primary-cta>
-        Install the modeling skill <i class="fa-solid fa-arrow-right"></i>
+      <a class="button button--primary" href="<%= relative_url '/docs/getting-started/' %>" data-home-primary-cta>
+        Build your own <i class="fa-solid fa-arrow-right"></i>
       </a>
       <a class="button button--secondary" href="<%= relative_url '/docs/getting-started/maintenance-planning-with-the-agent-skill/' %>">
-        Follow a maintenance walkthrough <i class="fa-solid fa-screwdriver-wrench"></i>
+        Try the depot example <i class="fa-solid fa-screwdriver-wrench"></i>
       </a>
     </div>
+
+    <p class="home-hero__summary">
+      Both schedules satisfy every hard rule. Why does <code>0hard/-100soft</code>
+      become <code>0hard/-111soft</code>? There are now 21 jobs. Instead of five
+      jobs each, one technician now has six. Compare scores on the same workload.
+      <a href="/docs/getting-started/maintenance-planning-with-the-agent-skill/#break-a-bus-mid-solve">See the request and the calculation</a>.
+    </p>
+
+    <p><a href="/docs/solverforge-cli/agent-skill/">Install the modeling skill</a> to build with a coding agent, or start with <a href="/docs/solverforge/">Rust</a>, <a href="/docs/solverforge-python/">Python</a> or <a href="/docs/solverforge-studio/">Studio</a>. <a href="/docs/">All manuals</a> · <a href="/use-cases/">Other examples</a></p>
 
     <div class="home-proof">
       <span>Apache-2.0, no account or licence key</span>
@@ -53,6 +62,11 @@ description: Build inspectable planning, scheduling, routing, and allocation sof
     </div>
   </section>
 
+  <section class="home-section">
+    <h2>Build with a coding agent</h2>
+    <p>Tell your coding agent what has to be decided, what makes a plan invalid, and what makes it good. The <code>solverforge-modeling</code> skill turns that description into a SolverForge app with its domain model, hard and soft constraints, demo data, and an API, web, CLI, or MCP shell, and solves it before handing it back. The model stays in ordinary Rust you can read and change.</p>
+  </section>
+
   <section class="home-section home-section--split">
     <div>
       <p class="page-shell__eyebrow">Write constraints like you write code</p>
@@ -79,10 +93,10 @@ Check the crate map, modeling checklist, and extension guidance before choosing 
       </div>
       <%= render Ui::CodeBlock.new(language: "rust") do %>
         let required_skill = ConstraintFactory::<Plan, HardSoftDecimalScore>::new()
-            .shifts()
+            .for_each(Plan::shifts())
             .filter(|shift: &Shift| shift.employee_idx.is_some())
             .join((
-                Plan::employees_slice,
+                Plan::employees(),
                 equal_bi(
                     |shift: &Shift| shift.employee_idx,
                     |employee: &Employee| Some(employee.index),

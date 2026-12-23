@@ -232,9 +232,10 @@ fn rows(schedule: &Schedule) -> &[Unavailability] {
 Streams::new().for_each(source(rows as fn(&Schedule) -> &[Unavailability], ChangeSource::Static))
 ```
 
-A hand-written extractor has no descriptor metadata, so incremental scoring
-cannot localize changes to it. Use one only for low-level scoring or runtime
-tests; constraints over model collections use the generated methods.
+Use `ChangeSource::Static` only when the rows cannot change. For a mutable
+collection, a hand-written extractor can supply `ChangeSource::Descriptor(index)`
+to localize changes. The index must identify that collection. Prefer generated
+methods for model collections so the descriptor stays paired with its source.
 
 ## Generated `unassigned()`
 

@@ -95,9 +95,14 @@ module VerifyStudio
     if section
       children = Array(section["children"])
       hrefs = children.map { |c| c["href"] }
-      expected = MODELS.map { |id| "/docs/solverforge-studio/#{id}/" }
+      guides = %w[what-a-check-proves mapping-format external-solvers export-format architecture]
+      expected = (MODELS + guides).map { |id| "/docs/solverforge-studio/#{id}/" }
+      guides.each do |guide|
+        file = File.join(ROOT, "src/docs/solverforge-studio/#{guide}.md")
+        failures << "missing Studio guide: #{guide}" unless File.file?(file)
+      end
       failures << "docs nav lists #{hrefs}, not #{expected}" unless hrefs == expected
-      children.each do |child|
+      children.first(MODELS.length).each do |child|
         pages = Array(child["children"]).map { |c| c["href"] }
         want = %w[constraints data].map { |p| "#{child["href"]}#{p}/" }
         failures << "docs nav under #{child["href"]} lists #{pages}, not #{want}" unless pages == want

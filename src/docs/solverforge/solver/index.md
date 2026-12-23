@@ -109,3 +109,5 @@ display-only derived values.
 - **[Moves](/docs/solverforge/solver/moves/)** — selector-family guide with scalar, list, and composite subsections
 - **[Termination](/docs/solverforge/solver/termination/)** — When to stop solving
 - **[SolverManager](/docs/solverforge/solver/solver-manager/)** — Running and managing solver instances
+
+If the result surprises you, [read the console and logs](/docs/solverforge/solver/console-and-logs/) before adjusting the budget. [Improve a plan](/docs/solverforge/solver/improve-a-plan/) walks through missing work, feasibility and preferences. [Measure performance](/docs/solverforge/solver/performance/) separately.

@@ -1,0 +1,70 @@
+{
+  "src/docs/solverforge/modeling/list-variables.md": [
+    "src/docs/solverforge/modeling/vehicle-routes.md",
+    "src/docs/solverforge/modeling/element-groups.md",
+    "src/docs/solverforge/modeling/list-shadows.md",
+    "src/docs/solverforge/modeling/precedence.md"
+  ],
+  "src/docs/solverforge/modeling/planning-entities.md": [
+    "src/docs/solverforge/modeling/candidates-order-and-groups.md"
+  ],
+  "src/docs/solverforge/solver/solver-manager.md": [
+    "src/docs/solverforge/solver/telemetry-and-traces.md"
+  ],
+  "src/docs/solverforge-python/solving-and-runtime.md": [
+    "src/docs/solverforge-python/jobs.md",
+    "src/docs/solverforge-python/selectors.md",
+    "src/docs/solverforge-python/errors-and-interrupts.md"
+  ],
+  "src/docs/solverforge-bench/index.md": [
+    "src/docs/solverforge-bench/run.md",
+    "src/docs/solverforge-bench/fair-comparison.md",
+    "src/docs/solverforge-bench/results-data.md"
+  ],
+  "src/docs/solverforge/solver/configuration.md": [
+    "src/docs/solverforge/solver/settings.md"
+  ],
+  "src/docs/status-and-roadmap.md": [
+    "src/docs/solverforge/constraints/constraint-streams.md",
+    "src/docs/solverforge/constraints/projected-scoring-rows.md",
+    "src/docs/solverforge/constraints/node-sharing.md",
+    "src/docs/solverforge/constraints/score-types.md",
+    "src/docs/solverforge/constraints/score-analysis.md",
+    "src/docs/concepts/serio.md",
+    "src/docs/solverforge/solver/phases.md",
+    "src/docs/solverforge/solver/moves.md",
+    "src/docs/architecture.md",
+    "src/docs/solverforge/solver/solver-manager.md",
+    "src/docs/solverforge/solver/settings.md",
+    "src/docs/solverforge-python/getting-started.md",
+    "src/docs/solverforge-python/modeling.md",
+    "src/docs/solverforge-python/errors-and-interrupts.md",
+    "src/docs/solverforge-python/solving-and-runtime.md",
+    "src/docs/solverforge-python/constraints.md",
+    "src/docs/solverforge-python/selectors.md",
+    "src/docs/solverforge-python/jobs.md",
+    "src/docs/solverforge-python/index.md",
+    "src/docs/solverforge-python/hospital-example.md",
+    "src/reference/extend-solver.md",
+    "src/docs/solverforge/solver/termination.md",
+    "src/docs/solverforge/constraints/constraint-weights.md",
+    "src/docs/solverforge/solver/local-search.md",
+    "src/docs/solverforge/solver/telemetry-and-traces.md",
+    "src/docs/solverforge/modeling/list-shadows.md",
+    "src/docs/solverforge/modeling/candidates-order-and-groups.md",
+    "src/docs/solverforge/solver/scalar-move-selectors.md",
+    "src/_posts/releases/2026-10-14-solverforge-0-21-x.md",
+    "src/reference/extend-scoring.md",
+    "src/docs/solverforge/solver/construction.md",
+    "src/_posts/releases/2026-07-17-solverforge-0-19-x.md",
+    "src/_posts/releases/2026-10-12-solverforge-0-20-x.md",
+    "src/reference/maintainers/coordination.md",
+    "src/docs/solverforge/modeling/list-variables.md",
+    "src/reference/crate-map.md",
+    "src/_posts/releases/2026-06-15-solverforge-0-17-x.md",
+    "src/docs/solverforge/modeling/vehicle-routes.md",
+    "src/docs/solverforge/modeling/element-groups.md",
+    "src/docs/solverforge/constraints/collectors.md",
+    "src/_posts/releases/2026-05-05-solverforge-0-11-x.md"
+  ]
+}

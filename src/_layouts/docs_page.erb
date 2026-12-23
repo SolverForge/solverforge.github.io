@@ -29,6 +29,20 @@ layout: default
       <% end %>
     </header>
 
+    <% sections = page_content.scan(%r{<h2\b[^>]*\sid="([^"]+)"[^>]*>(.*?)</h2>}mi) %>
+    <% if sections.size >= 5 && sections.none? { |id, _| %w[table-of-contents contents on-this-page].include?(id) } %>
+      <nav class="chapter-outline" aria-label="On this page">
+        <details>
+          <summary>On this page</summary>
+          <ul>
+            <% sections.each do |id, heading| %>
+              <li><a href="#<%= id %>"><%= heading.gsub(/<[^>]+>/, "") %></a></li>
+            <% end %>
+          </ul>
+        </details>
+      </nav>
+    <% end %>
+
     <div class="prose">
       <%= page_content %>
     </div>

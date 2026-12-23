@@ -145,6 +145,17 @@ layout: default
     <% end %>
   </div>
 
+  <% guide = site.data.app_guides.fetch(use_case.fetch("id")) %>
+  <section class="prose" aria-labelledby="guide">
+    <h2 id="guide"><%= guide.fetch("title") %></h2>
+    <p>From <a href="<%= guide.fetch('source') %>">the app directory</a> in the use-cases checkout, run <code>make run-release</code> and open <code>http://localhost:7860</code>.</p>
+    <%= markdownify guide.fetch("exercise") %>
+    <h3>Check the result</h3>
+    <%= markdownify guide.fetch("rule") %>
+    <%= markdownify guide.fetch("policy") %>
+    <p><a href="<%= relative_url(guide.fetch('lesson')) %>">Build the application</a> · <a href="<%= guide.fetch('source') %>#validation">Run its checks</a> · <a href="<%= relative_url('/docs/jobs-over-http/') %>">Follow a job</a></p>
+  </section>
+
   <nav class="use-case-detail__nav" aria-label="Other use cases">
     <p class="use-case-eyebrow">Keep inspecting</p>
     <div class="card-grid">

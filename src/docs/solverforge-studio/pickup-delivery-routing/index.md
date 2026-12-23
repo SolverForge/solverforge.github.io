@@ -56,7 +56,8 @@ A plan is feasible when every hard rule holds:
 
 A **mandatory** job left out costs its priority's weight at the medium level,
 per stop. Priorities `1` to `10` weigh 1,000,000,000 down to 1, each ten times
-the next, so a priority-1 job outweighs any number of priority-2 jobs. Medium
+the next. One unplanned priority-1 stop costs as much as ten priority-2 stops.
+Eleven priority-2 stops cost more. Custom weights replace these defaults. Medium
 counts only once every hard rule holds: the solver plans as much as it can
 without breaking one.
 

@@ -86,6 +86,20 @@ docs:
             href: /docs/getting-started/solverforge-fsr-use-case/#solver-policy
           - title: Runtime
             href: /docs/getting-started/solverforge-fsr-use-case/#runtime-and-browser-behavior
+      - title: Add SolverForge to an existing app
+        href: /docs/getting-started/add-to-an-existing-app/
+      - title: Follow a job over HTTP
+        href: /docs/jobs-over-http/
+      - title: Schedule a furnace batch
+        href: /docs/getting-started/solverforge-furnace-use-case/
+      - title: Build a picking route
+        href: /docs/getting-started/solverforge-orders-use-case/
+      - title: Reschedule dock work
+        href: /docs/getting-started/solverforge-fleet-use-case/
+      - title: Assign a flight crew
+        href: /docs/getting-started/solverforge-flightcrew-use-case/
+      - title: Route an electric van
+        href: /docs/getting-started/solverforge-ev-use-case/
   - title: solverforge-cli
     href: /docs/solverforge-cli/
     children:
@@ -125,6 +139,12 @@ docs:
         href: /docs/solverforge-python/hospital-example/
       - title: Deliveries Example
         href: /docs/solverforge-python/deliveries-example/
+      - title: Retained Python jobs
+        href: /docs/solverforge-python/jobs/
+      - title: Python move selectors
+        href: /docs/solverforge-python/selectors/
+      - title: Callback errors and interrupts
+        href: /docs/solverforge-python/errors-and-interrupts/
   - title: SolverForge
     href: /docs/solverforge/
     children:
@@ -139,6 +159,16 @@ docs:
             href: /docs/solverforge/modeling/problem-facts/
           - title: List Variables
             href: /docs/solverforge/modeling/list-variables/
+          - title: Candidates, order and groups
+            href: /docs/solverforge/modeling/candidates-order-and-groups/
+          - title: Vehicle routes
+            href: /docs/solverforge/modeling/vehicle-routes/
+          - title: Pickups and deliveries
+            href: /docs/solverforge/modeling/element-groups/
+          - title: Positions and arrival times
+            href: /docs/solverforge/modeling/list-shadows/
+          - title: Ownership and precedence
+            href: /docs/solverforge/modeling/precedence/
       - title: Constraints
         href: /docs/solverforge/constraints/
         children:
@@ -162,6 +192,10 @@ docs:
             href: /docs/solverforge/constraints/score-types/
           - title: Score Analysis
             href: /docs/solverforge/constraints/score-analysis/
+          - title: Change constraint weights
+            href: /docs/solverforge/constraints/constraint-weights/
+          - title: Test a constraint
+            href: /docs/solverforge/constraints/testing/
       - title: Solver
         href: /docs/solverforge/solver/
         children:
@@ -186,6 +220,16 @@ docs:
             href: /docs/solverforge/solver/termination/
           - title: SolverManager
             href: /docs/solverforge/solver/solver-manager/
+          - title: Improve a plan
+            href: /docs/solverforge/solver/improve-a-plan/
+          - title: Solver settings
+            href: /docs/solverforge/solver/settings/
+          - title: Telemetry and traces
+            href: /docs/solverforge/solver/telemetry-and-traces/
+          - title: Console and logs
+            href: /docs/solverforge/solver/console-and-logs/
+          - title: Solver performance
+            href: /docs/solverforge/solver/performance/
   - title: SolverForge Studio
     href: /docs/solverforge-studio/
     children:
@@ -217,6 +261,16 @@ docs:
             href: /docs/solverforge-studio/field-service-routing/constraints/
           - title: Data
             href: /docs/solverforge-studio/field-service-routing/data/
+      - title: What a check proves
+        href: /docs/solverforge-studio/what-a-check-proves/
+      - title: Map fixed placements
+        href: /docs/solverforge-studio/mapping-format/
+      - title: Connect an external solver
+        href: /docs/solverforge-studio/external-solvers/
+      - title: Optimizer export format
+        href: /docs/solverforge-studio/export-format/
+      - title: Build and inspect Studio
+        href: /docs/solverforge-studio/architecture/
   - title: solverforge-maps
     href: /docs/solverforge-maps/
     children:
@@ -226,6 +280,8 @@ docs:
         href: /docs/solverforge-maps/routing/
       - title: Caching & Operations
         href: /docs/solverforge-maps/caching/
+      - title: Map types and errors
+        href: /docs/solverforge-maps/types-and-errors/
   - title: solverforge-ui
     href: /docs/solverforge-ui/
     children:
@@ -239,5 +295,16 @@ docs:
         href: /docs/solverforge-ui/integration-assets/
       - title: Agent Skill
         href: /docs/solverforge-ui/agent-skill/
+      - title: Design a planning screen
+        href: /docs/solverforge-ui/design-a-planning-screen/
+      - title: Colours and utilities
+        href: /docs/solverforge-ui/colours-and-utilities/
   - title: solverforge-bench
     href: /docs/solverforge-bench/
+    children:
+      - title: Run a benchmark
+        href: /docs/solverforge-bench/run/
+      - title: Compare solvers fairly
+        href: /docs/solverforge-bench/fair-comparison/
+      - title: Read benchmark data
+        href: /docs/solverforge-bench/results-data/

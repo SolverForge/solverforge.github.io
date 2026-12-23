@@ -538,7 +538,7 @@
     - ["37", "Products"]
     - ["5", "Trolleys"]
     - ["3", "Constraints"]
-    - ["2 / 1", "Hard / soft split"]
+    - ["1 / 2", "Hard / soft split"]
   body:
     - "A picking plan is only useful if items are assigned to ordered trolley routes, the buckets can carry the grouped volume, and the walk is short enough to operate. Treating assignment and route order as separate cleanup steps makes the plan look tidy while order ownership or bucket capacity quietly fails."
     - "The app keeps the isometric warehouse canvas, the trolley legend, the picking-plan cards, the input tables, score analysis, and the retained job on one surface."

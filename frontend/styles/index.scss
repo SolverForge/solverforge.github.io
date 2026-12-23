@@ -350,6 +350,33 @@ h3 {
   color: rgba(236, 253, 245, 0.82);
 }
 
+.chapter-outline {
+  margin-block: 1rem;
+  padding: .7rem 1rem;
+  border: 1px solid var(--sf-border);
+  border-radius: var(--sf-radius-sm);
+  overflow-wrap: anywhere;
+
+  summary { cursor: pointer; font-weight: 600; }
+  ul { padding-inline-start: 1.2rem; margin-bottom: 0; }
+  a { display: inline-block; padding-block: .3rem; text-decoration: underline; }
+}
+
+@media (max-width: 40rem) {
+  .home-hero { padding: 1.5rem; }
+  .home-hero__summary { font-size: 1rem; line-height: 1.55; }
+}
+
+.home-hero p a {
+  color: #a7f3d0;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+.home-hero p a:hover, .home-hero p a:focus-visible {
+  color: white;
+}
+
 .home-hero__summary code {
   color: rgba(236, 253, 245, 0.94);
   background: rgba(236, 253, 245, 0.12);
@@ -1991,6 +2018,26 @@ h3 {
 .use-case-runtime__detail {
   color: rgba(72, 101, 93, 0.9);
   font-size: 0.9rem;
+}
+
+.reading-links {
+  grid-column: 1 / -1;
+  margin: 2rem auto;
+  padding: 1rem;
+  text-align: center;
+  font-size: .925rem;
+  line-height: 1.8;
+}
+
+.reading-links a:focus-visible, .docs-shell__content summary:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+.docs-shell__content details > summary {
+  cursor: pointer;
+  font-weight: 600;
+  padding-block: .6rem;
 }
 
 .use-case-showcase {

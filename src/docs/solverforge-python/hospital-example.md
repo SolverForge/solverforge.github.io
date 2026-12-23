@@ -157,3 +157,11 @@ make hospital-solve
 
 The Rust reference application is documented separately in the
 [SolverForge Hospital Use Case](/docs/getting-started/solverforge-hospital-use-case/).
+
+## Runtime details
+
+- **Examples**: hospital scheduling with row-filtered scalar candidates and
+  nearby metadata, plus deliveries routing with unassigned seed routes and
+  explicit route/savings bundles; both expose retained jobs, exact snapshots,
+  phase telemetry, analysis, and shared `solverforge-ui` assets from the native
+  bridge.

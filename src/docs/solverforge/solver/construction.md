@@ -445,3 +445,36 @@ removes illegal, duplicate, no-op, and non-frontier edits, and requires
 
 - [Local Search](/docs/solverforge/solver/local-search/) - improving the constructed solution
 - [Scalar Move Selectors](/docs/solverforge/solver/scalar-move-selectors/) - grouped scalar local-search counterpart
+
+## Runtime details
+
+- **Optional construction progress**: keeping an optional assignment unassigned
+  completes that decision, not the whole optional pass. Completed optional roots
+  are skipped before candidate-domain reads and move generation, preserving the
+  candidate budget for later rows; assigned occupants remain available to
+  required augmenting rematches.
+- **Construction control and progress**: generic and specialized construction
+  share one lifecycle and phase-telemetry path, publish first work promptly,
+  continue roughly once per second under verbose logging, poll control during
+  expensive generation, and commit route counters atomically.
+- **Required assignment cursor**: the default hard-first required pass places
+  one assignment per move through the construction cursor, with incremental
+  scoring: a direct pass over every required row, scarcest first, then an
+  augmenting pass with bounded rematches for the rows left over.
+- **Grouped-scalar construction policy**: applications drive grouped
+  construction and repair through `ScalarGroup::assignment(...)`, grouped
+  construction `group_name`, and `grouped_scalar_move_selector`. The
+  grouped-scalar construction cursors remain solver-internal rather than a
+  public import surface. Required assignment construction carries its
+  generator state across placements.
+- **Bounded Clarke-Wright savings**: `savings_neighbors = K` on a
+  `list_clarke_wright` phase scores a pair only when one element is among the
+  other's K nearest, so the savings list holds about K entries per element.
+  With `EuclideanMetric` the stock profile finds neighbours on a spatial grid.
+  With `phases` omitted, the default Clarke-Wright keeps 40 savings per element
+  whenever the slot declares a savings neighbour hook.
+- **Clarke-Wright completion**: `ListClarkeWright` completes unmatched
+  route elements instead of dropping work when no saving merge can place them.
+  When strict savings hooks leave more routes than a fixed fleet can take, it
+  commits the routes that fit, and the default construction places the rest
+  with `list_cheapest_insertion`.

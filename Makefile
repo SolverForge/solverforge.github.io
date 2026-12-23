@@ -13,13 +13,14 @@ export NODE_VERSION_REQUIRED
 # syntax errors, which makes `make doctor` look broken even when checks pass.
 unexport BASH_FUNC_mc%%
 
-.PHONY: help doctor install frontend frontend-watch build test lint check-public-pages ci-local pre-release verify-release-surface verify-benchmarks verify-use-cases verify-demo-videos verify-cli-release verify-rust-snippets verify-hospital-tutorial verify-lessons-tutorial verify-deliveries-tutorial verify-fsr-tutorial verify-maintenance-walkthrough verify-cli-getting-started verify-serio-page start clean version verify-rust-snippets-legacy verify-solver-config verify-ui-getting-started verify-python-docs verify-companion-docs verify-studio verify-studio-manual
+.PHONY: verify-reading-paths help doctor install frontend frontend-watch build test lint check-public-pages ci-local pre-release verify-release-surface verify-benchmarks verify-use-cases verify-demo-videos verify-cli-release verify-rust-snippets verify-hospital-tutorial verify-lessons-tutorial verify-deliveries-tutorial verify-fsr-tutorial verify-maintenance-walkthrough verify-cli-getting-started verify-serio-page start clean version verify-rust-snippets-legacy verify-solver-config verify-ui-getting-started verify-python-docs verify-companion-docs verify-studio verify-studio-manual
 
 define status
 	@printf '\n==> %s\n' "$(1)"
 endef
 
 help:
+	@printf '  make verify-reading-paths       Check routes, search anchors and Markdown editions\n'
 	@printf 'SolverForge.org Bridgetown site\n\n'
 	@printf 'Setup\n'
 	@printf '  make doctor                     Verify local Ruby, Bundler, Node, and npm\n'
@@ -90,9 +91,13 @@ build: frontend
 	$(call status,Building Bridgetown site)
 	@bundle exec bridgetown build
 
+verify-reading-paths:
+	@node scripts/verify-reading-paths.mjs
+
 test: frontend verify-benchmarks
 	$(call status,Building Bridgetown site in test mode)
 	@BRIDGETOWN_ENV=test bundle exec rake test
+	@node scripts/verify-reading-paths.mjs
 	$(call status,Verifying current release documentation contracts)
 	@ruby scripts/verify-release-surface.rb
 	$(call status,Verifying use-case showcase contract)
@@ -142,7 +147,7 @@ check-public-pages:
 # page's validation commands). CI runs them in their own matrix job.
 TUTORIAL_REPLAYS ?= verify-hospital-tutorial verify-lessons-tutorial verify-deliveries-tutorial verify-fsr-tutorial
 
-ci-local: doctor lint verify-release-surface verify-benchmarks verify-use-cases verify-demo-videos verify-rust-snippets verify-rust-snippets-legacy verify-solver-config verify-companion-docs verify-studio verify-studio-manual build check-public-pages verify-ui-getting-started verify-python-docs verify-maintenance-walkthrough verify-cli-getting-started verify-serio-page $(TUTORIAL_REPLAYS)
+ci-local: doctor lint verify-release-surface verify-benchmarks verify-use-cases verify-demo-videos verify-rust-snippets verify-rust-snippets-legacy verify-solver-config verify-companion-docs verify-studio verify-studio-manual build verify-reading-paths check-public-pages verify-ui-getting-started verify-python-docs verify-maintenance-walkthrough verify-cli-getting-started verify-serio-page $(TUTORIAL_REPLAYS)
 
 pre-release: verify-cli-release ci-local
 	$(call status,Ready for release)

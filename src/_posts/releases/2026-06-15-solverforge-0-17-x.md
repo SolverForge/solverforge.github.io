@@ -173,3 +173,10 @@ The docs tree now tracks the `solverforge 0.17.2` runtime surface:
   crate line, CVRP profile helpers, and dynamic construction exports.
 - The worked use-case docs now record their app-owned `solverforge 0.17.1`
   runtime target while keeping the published CLI scaffold target separate.
+
+## Implementation notes
+
+- **0.17.1 route safety fixes**: stock CVRP helpers reject unreachable
+  travel-time legs during strict feasibility checks, convert unreachable or
+  malformed distance entries into a large finite cost for construction/search,
+  and clamp route-distance arithmetic used by Clarke-Wright and k-opt.

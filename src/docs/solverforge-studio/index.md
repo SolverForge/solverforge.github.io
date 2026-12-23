@@ -152,3 +152,10 @@ instance outside Studio.
 [Build a model](/use-cases/solverforge-studio/manual/build-a-model/) ·
 [Inspect and compare plans](/use-cases/solverforge-studio/manual/inspect-a-plan/) ·
 [Standalone optimizer walkthrough](/use-cases/solverforge-studio/manual/export/)
+
+## Technical guides
+
+- [What a check proves](/docs/solverforge-studio/what-a-check-proves/) explains why an optimum can still hide a broken rule.
+- [Map fixed placements](/docs/solverforge-studio/mapping-format/) before [checking an external solver](/docs/solverforge-studio/external-solvers/).
+- [Inspect an optimizer export](/docs/solverforge-studio/export-format/) before handing it to a colleague.
+- [Build Studio and trace a check](/docs/solverforge-studio/architecture/) through the service, worker and judge.

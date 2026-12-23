@@ -240,3 +240,22 @@ free-threaded callbacks must not mutate shared state.
 - [SolverForge Python docs](/docs/solverforge-python/)
 - [Integration Boundaries](/reference/integration-surfaces/)
 - [Modeling Cheat Sheet](/reference/modeling-cheat-sheet/)
+
+## Runtime details
+
+- **Dynamic capability contracts**: bridge models declare scalar legality and
+  nearby sources, list mutation operations, immutable list metadata bundles,
+  and scalar-assignment metadata explicitly. Host compound providers and
+  optional candidate metrics are frozen per solve instead of discovered through
+  mutable schema or thread-local state in cursor execution.
+- **Dynamic bridge crate**: `solverforge-bridge` carries host-language binding
+  contracts for logical entity/fact/variable IDs, dynamic score families, and
+  descriptor-resolved scalar/list slots. Python remains the first published
+  binding, but the bridge contract is a Rust workspace crate.
+- **Public runtime names**: direct runtime assembly APIs use `RuntimeModel`,
+  `VariableSlot`, `ScalarVariableSlot`, `ListVariableSlot`, `ScalarGroup`,
+  `ScalarAssignmentRule`, `ConflictRepair`, `RepairCandidate`, and
+  `RepairLimits`.
+- **Facade configuration exports**: app code can import `SolverConfig`,
+  `PhaseConfig`, `MoveSelectorConfig`, `AcceptorConfig`, `ForagerConfig`,
+  `SolverConfigOverride`, and related enums directly from `solverforge`.

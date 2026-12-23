@@ -230,3 +230,5 @@ Declare the modules in the crate root: `mod constraints; mod domain;`, plus
 - **[Shift-Group Uniformity](/docs/solverforge/constraints/shift-group-uniformity/)** - A worked grouped-penalty example over operators
 - **[Score Types](/docs/solverforge/constraints/score-types/)** - Available score types and when to use each
 - **[Score Analysis](/docs/solverforge/constraints/score-analysis/)** - Understanding and explaining scores
+
+A correct constraint can still have the wrong business cost. [Test its matches](/docs/solverforge/constraints/testing/), then [change its weight](/docs/solverforge/constraints/constraint-weights/) and compare both schedules under the same weights.

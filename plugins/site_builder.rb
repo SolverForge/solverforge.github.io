@@ -35,11 +35,25 @@ class SiteBuilder < Bridgetown::Builder
     that the their there these this to was we with you your
   ].freeze
 
+  ReadingPage = Struct.new(:relative_url, :title, :description) do
+    def data
+      self
+    end
+
+    def [](key)
+      super if members.include?(key.to_sym)
+    end
+  end
+
   def write_search_index(current_site)
-    documents = current_site.collections.values
-      .flat_map(&:resources)
-      .select { |resource| indexable_resource?(resource) }
-      .flat_map { |resource| build_search_documents(resource) }
+    resources = current_site.collections.values.flat_map(&:resources).select { |r| indexable_resource?(r) }
+    pages = resources.to_h { |r| [r.relative_url, r] }
+    current_site.data.fetch("use_cases").each do |item|
+      url = "/use-cases/#{item.fetch('id')}/"
+      pages[url] = ReadingPage.new(url, item.fetch("label"), item.fetch("intro"))
+    end
+    pages["/planner123/"] = ReadingPage.new("/planner123/", "Planner123", "Plan a week of personal tasks offline.")
+    documents = pages.values.flat_map { |resource| build_search_documents(resource, current_site) }
       .sort_by { |document| [-document["priority"], document["title"], document["section"].to_s] }
 
     payload = {
@@ -52,6 +66,7 @@ class SiteBuilder < Bridgetown::Builder
     output_path = current_site.in_dest_dir(SEARCH_INDEX_PATH)
     FileUtils.mkdir_p(File.dirname(output_path))
     File.write(output_path, JSON.generate(payload))
+    system("node", File.expand_path("../scripts/reading-editions.mjs", __dir__), current_site.dest, exception: true)
   end
 
   private
@@ -65,11 +80,32 @@ class SiteBuilder < Bridgetown::Builder
       resource.output_ext == ".html" &&
       File.file?(destination_path) &&
       !resource.data["search_exclude"] &&
-      !EXCLUDED_SEARCH_PATHS.include?(resource.relative_url)
+      !EXCLUDED_SEARCH_PATHS.include?(resource.relative_url) &&
+      !%w[404 500].include?(resource.relative_url.delete_prefix("/"))
   end
 
-  def build_search_documents(resource)
-    html = File.read(resource.destination.output_path)
+  def build_search_documents(resource, current_site)
+    path = if resource.is_a?(ReadingPage)
+             current_site.in_dest_dir(resource.relative_url.delete_prefix("/"), "index.html")
+           else
+             resource.destination.output_path
+           end
+    html = File.read(path)
+    ids = html.scan(/\sid="([^"]+)"/).flatten.to_h { |id| [id, true] }
+    changed = html.gsub!(%r{<h2\b([^>]*)>(.*?)</h2>}mi) do |heading|
+      attrs, text = Regexp.last_match.captures
+      next heading if attrs.match?(/\sid\s*=/)
+
+      base = fallback_anchor(clean_text(text))
+      next heading if base.empty?
+
+      id = base
+      n = 1
+      id = "#{base}-#{n += 1}" while ids[id]
+      ids[id] = true
+      %(<h2#{attrs} id="#{id}">#{text}</h2>)
+    end
+    File.write(path, html) if changed
     main_html = extract_primary_html(html)
     return [] if main_html.empty?
 
@@ -117,7 +153,7 @@ class SiteBuilder < Bridgetown::Builder
 
     section_entries = sections.filter_map do |section|
       body_text = clean_text(section[:body_html])
-      next if body_text.length < 36
+      next if section[:id].to_s.empty?
 
       build_entry(
         resource:,
@@ -169,7 +205,7 @@ class SiteBuilder < Bridgetown::Builder
       "priority" => priority_for(resource, kind, section: !anchor.nil?),
       "search_title" => normalize_text(title),
       "search_section" => normalize_text(section),
-      "search_text" => normalized_text[0, anchor ? 1200 : 1800],
+      "search_text" => normalized_text,
       "terms" => build_terms(
         title,
         group_label,
@@ -253,7 +289,7 @@ class SiteBuilder < Bridgetown::Builder
       level = match[1].to_i
       next_offset = next_section_offset(heading_matches, index, level, html.length)
       body_html = html[match.end(0)...next_offset].to_s
-      section_id = match[2][/id=(["'])(.*?)\1/i, 2] || fallback_anchor(title)
+      section_id = match[2][/\sid=(["'])(.*?)\1/i, 2]
 
       {
         level:,

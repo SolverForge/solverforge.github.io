@@ -109,9 +109,16 @@ const scoreField = (query, fieldValue, weight) => {
   return best * weight
 }
 
-const scoreDocument = (query, queryTokens, document) => {
+const scoreDocument = (query, queryTokens, document, literal) => {
   let score = document.priority || 0
   let matchedTokens = 0
+
+  // An identifier such as PORT should outrank a fragment of “export”.
+  if (literal.test(document.search_text)) {
+    score += 240
+    if (literal.test(document.search_section) || literal.test(document.search_title)) score += 180
+    if (!document.date_iso && !/\d+\.\d+/.test(query)) score += 45
+  }
 
   score += scoreField(query, document.search_title, 2.4)
   score += scoreField(query, document.search_section, 1.8)
@@ -200,11 +207,13 @@ const rankDocuments = (documents, query, scope, mode) => {
 
   if (normalizedQuery.length < SEARCH_MIN_QUERY_LENGTH) return []
 
+  const escaped = normalizedQuery.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")
+  const literal = new RegExp(`(?:^|[^a-z0-9_])${escaped}(?=$|[^a-z0-9_])`)
   const ranked = documents
     .filter(document => scope === "all" || document.kind === scope)
     .map(document => ({
       ...document,
-      score: scoreDocument(normalizedQuery, queryTokens, document),
+      score: scoreDocument(normalizedQuery, queryTokens, document, literal),
     }))
     .filter(document => document.score >= 42)
     .sort((left, right) => right.score - left.score)

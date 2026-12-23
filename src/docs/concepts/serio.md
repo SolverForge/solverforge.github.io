@@ -204,3 +204,7 @@ For the full stream vocabulary, see
 [Constraint Streams](/docs/solverforge/constraints/constraint-streams/) and
 [Joiners](/docs/solverforge/constraints/joiners/). For how the scoring crate
 fits beside the solver, see [Architecture](/docs/architecture/#serio-scoring).
+
+## Runtime details
+
+- **SERIO Engine**: retained incremental scoring for real-time optimization

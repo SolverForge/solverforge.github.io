@@ -32,6 +32,19 @@ engineering surfaces in the product repositories.
 - This site should summarize and integrate those surfaces where useful, but it
   should not mirror them wholesale.
 
+Edit reader-facing chapters here. Keep installation, maintenance and offline
+instructions usable in their repositories. Check behavior against the documented
+release and label changes that only exist on the development branch. Before
+replacing a repeated explanation with a link, verify the published destination,
+including its section anchor and examples. Keep unique details at the source
+until readers can reach them at the new address.
+
+`plugins/site_builder.rb` indexes rendered sections and invokes
+`scripts/reading-editions.mjs` to build each `index.md` and `/llms.txt`.
+The index records a SHA-256 digest of each Markdown file so readers can detect
+changes between releases. Edit the chapter or template and rebuild; never edit
+the generated editions. Run `node scripts/verify-reading-paths.mjs` after the build.
+
 When a source repo changes public APIs, naming, onboarding, or maintainer
 workflow, update the matching published pages here in the same effort.
 

@@ -64,7 +64,7 @@ such as `get(a).delete(b)` and calls split across lines, and prints a
 `METHOD / PATH / HANDLER` table. This applies to web and API shells; routers
 defined in other files are not listed.
 
-## `solverforge connect`
+## `solverforge connect` and `PORT` {#solverforge-connect}
 
 ```text
 solverforge connect [OPTIONS]
@@ -80,7 +80,7 @@ Options:
 | Option             | Meaning |
 | ------------------ | ------- |
 | `--write <TARGET>` | Write the in-project client config for the target: `vscode`, `cursor`, `claude`, or `opencode` |
-| `-p, --port <PORT>` | Port used in the printed Streamable HTTP URL; when omitted, use `.solverforgerc` and then `7860` |
+| `-p, --port <PORT>` | Port used in the printed Streamable HTTP URL; when omitted, use `PORT`, then `.solverforgerc`, then `7860` |
 
 Write targets and their in-project files:
 

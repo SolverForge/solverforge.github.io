@@ -83,3 +83,7 @@ Good first questions are:
 - Read `memory_hits`, `disk_hits`, `network_fetches`, and `in_flight_waits`
   separately; there is no combined hit/miss counter to reason from.
 - Use connectivity diagnostics when a region produces many unreachable pairs.
+
+## Evict one region
+
+Inspect `RoadNetwork::cached_regions().await` before discarding an entry. `RoadNetwork::evict(&bbox).await` returns `true` when the bounding-box key was present in the in-memory cache. It does not remove a file on disk. A later load can still read that file. Check `RoadNetwork::cache_stats().await` again before diagnosing a cache miss.

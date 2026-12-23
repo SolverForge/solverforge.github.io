@@ -199,83 +199,7 @@ cost, and discarded speculative work affect throughput.
 
 ## Retained Jobs
 
-Use `SolverManager` when the application needs lifecycle state, progress,
-snapshots, or cancellation.
-
-```python
-from solverforge import SolverManager
-
-manager = SolverManager(config={"termination": {"seconds_spent_limit": 10}})
-handle = manager.solve(schedule)
-
-status = manager.wait(handle.job_id, timeout_seconds=15)
-snapshot = manager.snapshot(handle.job_id)
-
-print(status["lifecycle_state"])
-print(snapshot.score)
-```
-
-The manager exposes:
-
-| Method | Purpose |
-| ------ | ------- |
-| `solve(solution)` | start a retained job and return a `JobHandle` |
-| `get_status(job_id)` | read lifecycle state and current job metadata |
-| `telemetry_detail(job_id)` | atomically read detailed telemetry and an optional candidate trace |
-| `events(job_id)` | drain retained lifecycle events |
-| `wait(job_id, timeout_seconds=...)` | block until completed, cancelled, or failed |
-| `snapshot(job_id, snapshot_revision=None)` | export a deep-copied Python solution snapshot |
-| `pause(job_id)` | request pause |
-| `resume(job_id)` | resume a paused job |
-| `cancel(job_id)` | request cancellation |
-| `delete(job_id)` | remove retained job state |
-
-Treat snapshots as point-in-time Python objects. Status and event telemetry
-contain run totals and a `phases` list, with one record per phase started so
-far in execution order. Before a phase starts the list can be empty. Each entry
-includes `phase_index`, `phase_type`, `elapsed_ms`, step/move/score counters,
-`moves_speculative`, `generation_ms`, and `evaluation_ms`. In a progress event,
-the last entry is the running phase; after termination it is the last phase
-that started, not an assertion that the job is still running.
-
-Read per-phase state from `phases`, not a singular `phase` dictionary:
-
-```python
-telemetry = status["telemetry"]
-phases = telemetry["phases"]
-last_phase = phases[-1] if phases else None
-for phase in phases:
-    print(phase["phase_index"], phase["phase_type"], phase["moves_speculative"])
-print("discarded look-ahead trials:", telemetry["moves_speculative"])
-```
-
-`moves_evaluated` counts trials consumed by the decision loop.
-`moves_speculative` separately counts evaluated look-ahead trials discarded
-after an early decision or interruption; it is not accepted or applied work.
-Both run totals and phase records expose it. Sequential phases report zero.
-Run totals also carry `problem_changes_applied`, which stays `0` because the
-Python manager queues no problem changes.
-
-`telemetry_detail(job_id)` adds `selector_telemetry`, `move_telemetry`, and
-`applied_move_trace` records to the same totals, plus `resolved_phase_plan`:
-the tree of phases, construction stages, and default local-search selectors the
-core actually ran, with each node's `kind`, `attributes`, and `children`. It is
-`None` until the solve ends. Ordinary `get_status(...)` and `events(...)`
-payloads leave it out.
-
-```python
-detail = manager.telemetry_detail(handle.job_id)
-plan = detail["status"]["telemetry"]["resolved_phase_plan"]
-if plan is not None:
-    print(plan["kind"])
-    for phase in plan["children"]:
-        print(" ", phase["kind"], phase["attributes"])
-```
-
-Construction and local search publish the same engine-owned phase lifecycle and
-progress telemetry. The first observed construction work is reported promptly,
-and long-running phases continue at roughly one-second intervals when verbose
-logging is enabled. The Python layer does not synthesize construction counters.
+Keep a job available for progress, cancellation and inspection. [Retained Python jobs](/docs/solverforge-python/jobs/#retained-jobs).
 
 ## Mandatory Completion And Limits
 
@@ -291,200 +215,23 @@ internal state, but it does not expose a partial snapshot.
 
 ## Candidate Tracing
 
-Candidate tracing is opt-in, bounded, and available only for retained manager
-jobs:
-
-```python
-manager = SolverManager(
-    {
-        "termination": {"seconds_spent_limit": 10},
-        "candidate_trace": {"max_entries": 256},
-    }
-)
-handle = manager.solve(schedule)
-manager.wait(handle.job_id, timeout_seconds=15)
-
-detail = manager.telemetry_detail(handle.job_id)
-trace = detail["candidate_trace"]
-```
-
-`max_entries` must be greater than zero. The format-3 trace reports canonical
-configured input, execution policy, resolved phase-plan provenance, candidate
-identities and dispositions, prefix digests, explicit completeness state, and
-truncation. The total pull count continues after the bounded identity prefix is
-full.
-
-Discarded look-ahead window suffixes carry the `discarded_speculative`
-disposition. An interrupted decision-point candidate can instead carry
-`interrupted_before_evaluation` even if its speculative trial already ran.
-Do not classify this work as acceptor rejections or applied moves.
-Pull counts and trace prefixes can differ across evaluator
-counts even when the final plan agrees. Compare global `ordinal` plus
-`identity`; `candidate_index_scope` is `source_local_only`, so a leaf-local
-`candidate_index` is not a cross-runtime identity.
-
-Ordinary `get_status(...)`, `events(...)`, and `snapshot(...)` payloads do not
-clone the trace. `Solver.solve(...)` rejects `candidate_trace` because the
-synchronous API has no retained detail channel.
-
-Use `QualifiedCandidateTraceProvenance` when an external harness has already
-attested the schema, instance, initial state, core tree, and loaded build:
-
-```python
-from solverforge import QualifiedCandidateTraceProvenance
-
-provenance = QualifiedCandidateTraceProvenance(
-    schema_sha256="01" * 32,
-    instance_sha256="02" * 32,
-    initial_state_sha256="03" * 32,
-    core_tree_sha256="04" * 32,
-    build_sha256="05" * 32,
-    producer="solverforge-bench",
-)
-
-handle = manager.solve(
-    schedule,
-    qualified_candidate_trace_provenance=provenance,
-)
-```
-
-The digests are keyword-only lowercase SHA-256 strings and `producer` must be
-non-blank. Qualified provenance is accepted per job only when the manager has
-candidate tracing enabled. It is never inferred from a solution or accepted as
-ordinary serializable solver config.
+Inspect a sample of candidates without retaining every move. [Retained Python jobs](/docs/solverforge-python/jobs/#candidate-tracing).
 
 ## Dynamic Move Support
 
-Construction phases available to Python dynamic models include ordinary scalar
-first-fit and cheapest insertion. Assignment groups additionally support
-first-fit decreasing, weakest-fit, weakest-fit decreasing, strongest-fit, and
-strongest-fit decreasing; decreasing variants require entity order and
-weakest/strongest variants require value order. Dynamic list construction
-supports list round robin, cheapest insertion, regret insertion,
-Clarke-Wright, and k-opt polish when the model supplies the metadata bundle each
-phase requires.
-
-An explicit assignment `group_name` obeys its configured obligation and
-termination. Omitted construction resolves required and optional stages in the
-core, but mandatory work never bypasses a configured limit. Default local
-search is assembled only when the top-level termination has an effective finite
-limit, so an empty or invalid termination cannot create an unbounded solve.
-
-Scalar selectors available to Python dynamic models:
-
-- `change_move_selector`
-- `swap_move_selector`
-- `nearby_change_move_selector`
-- `nearby_swap_move_selector`
-- `pillar_change_move_selector`
-- `pillar_swap_move_selector`
-- `ruin_recreate_move_selector`
-- `grouped_scalar_move_selector`
-- `conflict_repair_move_selector`
-- `compound_conflict_repair_move_selector`
-
-List selectors available to Python dynamic models:
-
-- `list_change_move_selector`
-- `nearby_list_change_move_selector`
-- `list_swap_move_selector`
-- `nearby_list_swap_move_selector`
-- `sublist_change_move_selector`
-- `sublist_swap_move_selector`
-- `list_reverse_move_selector`
-- `list_permute_move_selector`
-- `list_precedence_move_selector`
-- `k_opt_move_selector`
-- `list_ruin_move_selector`
-
-Selector combinators available to Python dynamic models:
-
-- `limited_neighborhood`
-- `union_move_selector`
-- two-child `cartesian_product_move_selector`
+Choose the moves Python can supply to the native solver. [Python move selectors](/docs/solverforge-python/selectors/#dynamic-move-support).
 
 ### Required Selector Fields
 
-Every selector config takes a `type` key. These selectors also require the
-listed keys; the solver rejects a config without them as `invalid solver config:
-missing field`. `entity_class` and `variable_name` are optional and pick the
-planning variable when a model has more than one.
-
-| Selector `type` | Required keys |
-| --- | --- |
-| `change_move_selector` | none |
-| `swap_move_selector` | none |
-| `nearby_change_move_selector` | `max_nearby` |
-| `nearby_swap_move_selector` | `max_nearby` |
-| `pillar_change_move_selector` | `minimum_sub_pillar_size`, `maximum_sub_pillar_size` |
-| `pillar_swap_move_selector` | `minimum_sub_pillar_size`, `maximum_sub_pillar_size` |
-| `ruin_recreate_move_selector` | `min_ruin_count`, `max_ruin_count`, `recreate_heuristic_type` |
-| `grouped_scalar_move_selector` | `group_name` |
-| `conflict_repair_move_selector` | `constraints` |
-| `compound_conflict_repair_move_selector` | `constraints` |
-| `list_change_move_selector` | none |
-| `nearby_list_change_move_selector` | `max_nearby` |
-| `list_swap_move_selector` | none |
-| `nearby_list_swap_move_selector` | `max_nearby` |
-| `sublist_change_move_selector` | `min_sublist_size`, `max_sublist_size` |
-| `sublist_swap_move_selector` | `min_sublist_size`, `max_sublist_size` |
-| `list_reverse_move_selector` | none |
-| `list_permute_move_selector` | `min_window_size`, `max_window_size` |
-| `list_precedence_move_selector` | none |
-| `k_opt_move_selector` | `k`, `min_segment_len`, `max_nearby` |
-| `list_ruin_move_selector` | `min_ruin_count`, `max_ruin_count` |
-| `limited_neighborhood` | `selected_count_limit`, `selector` |
-| `union_move_selector` | `selectors` |
-| `cartesian_product_move_selector` | `selectors` |
-
-`recreate_heuristic_type` is `first_fit` or `cheapest_insertion`. `k_opt`
-`max_nearby = 0` enumerates every reconnection.
+Match each selector to its required fields. [Read Required Selector Fields →](/docs/solverforge-python/selectors/#required-selector-fields).
 
 ### Callbacks, Ownership, And Cursors
 
-Grouped scalar and conflict-repair selectors require Python callbacks declared
-on the solution with `@scalar_group(...)` and `@conflict_repair(...)`.
-Assignment-aware grouped scalar construction and grouped local search consume
-`scalar_assignment_group(...)` metadata from the solution.
-
-Assignment-owned variables are excluded from raw scalar, nearby, ruin, and
-conflict-repair selectors. Their declared group is the only construction and
-local-search ownership path. Multiple declarative assignment groups can still
-compose through selector combinators.
-
-Every scalar selector also respects the entity row's imported
-`candidate_values` set as a hard domain. Change, swap, grouped-scalar, and
-construction moves cannot assign a solution-level value that the row candidate
-source excluded.
-
-Dynamic neighborhoods are resumable cursor trees. Union children, limits,
-Cartesian branches, pillar windows, and k-opt reconnections advance only when
-the solver requests another candidate. Nearby Python callbacks may return any
-iterable; the binding consumes it once into an exact bounded top-k. Losing
-candidates are released when the forager no longer needs them, and only the
-winner crosses the ownership boundary.
+Check who owns a cursor and when the solver calls it. [Read Callbacks, Ownership, And Cursors →](/docs/solverforge-python/selectors/#callbacks-ownership-and-cursors).
 
 ## Candidate Ordering
 
-Leaf selectors can use `original`, seeded `random`, `shuffled`, `sorted`, or
-`probabilistic` order. Sorted and probabilistic leaves name a candidate metric
-registered through `@candidate_metric` and
-`@planning_solution(candidate_metrics=[...])`:
-
-```toml
-[[phases]]
-type = "local_search"
-
-[phases.move_selector]
-type = "change_move_selector"
-entity_class = "Shift"
-variable_name = "employee_idx"
-selection_order = "sorted"
-selection_metric = "dispatch_cost"
-```
-
-Sorted metrics are ascending. Metric results must be finite; probabilistic
-weights must also be non-negative, and zero-weight candidates are omitted.
+Order candidates without changing which values are legal. [Python move selectors](/docs/solverforge-python/selectors/#candidate-ordering).
 
 ## Embedded UI Assets
 
@@ -522,92 +269,24 @@ the first full callback-view sync, only changed rows are synchronized.
 
 ## Callback Errors And Interrupts
 
-Synchronous solve and analysis re-raise the original Python callback exception
-with its traceback, including failures originating in parallel evaluation.
-`KeyboardInterrupt` raised by a callback or an attribute hook follows the same
-error path; catch it explicitly if the application needs cleanup, because
-`except Exception` does not catch it.
+Distinguish a failed callback from cancellation. [Callback errors and interrupts](/docs/solverforge-python/errors-and-interrupts/#callback-errors-and-interrupts).
 
-Retained jobs report background callback failures differently: the job enters
-`FAILED` and the failed event's `error` field contains the formatted Python
-traceback. This includes a `KeyboardInterrupt` raised inside the job; it does
-not turn into a `KeyboardInterrupt` raised by `manager.wait(...)`. Errors during
-schema compilation or model import, before a background job starts, can still
-raise directly from `manager.solve(...)`.
+## Diagnose a stopping rule
 
-For callback-view, score-conversion, and dynamic compound-edit probes, only
-`AttributeError` means an optional attribute is absent. Other exceptions,
-including `KeyboardInterrupt`, propagate when the binding checks planning-field
-descriptors while synchronizing callback views or looks up a score object's
-`to_native`. Compound edits that infer a target from an `entity` object read
-its `_solverforge_entity_class` and `_solverforge_entity_index` markers when
-explicit target fields are omitted; failures in those attribute lookups also
-propagate. A failing attribute hook is not a missing field, a fallback score
-format, or an absent edit target.
+In 0.8.2, `{"termination": {}}` leaves the default solve at construction. `{"termination": {"best_score_limit": "nonsense"}}` raises `NativeSolverError`. Supply a limit in the model’s score format or use a step budget. To compare two runs, fix the seed, work budget and evaluator count, especially for ruin and recreate or custom providers.
 
-The binding suppresses the extra Rust `thread panicked` diagnostic only for
-its recognized callback-error payload (`SolverPanicPayload`). Direct callers
-still receive the original Python exception and traceback, and retained jobs
-still record the failure. Other Rust panics are forwarded to the previously
-installed panic hook; this is not a blanket suppression of panic diagnostics.
+## Runtime details
 
-For example, this complete model deliberately raises an exception in a filter.
-The checks distinguish direct exception handling from retained failure events:
-
-```python
-import traceback
-from solverforge import (
-    Solver, SolverManager, constraint_provider,
-    planning_entity, planning_solution, planning_variable,
-)
-
-@planning_entity
-class FailingTask:
-    worker = planning_variable(value_range_provider="workers", allows_unassigned=True)
-
-    def __init__(self, interrupt: bool = False):
-        self.worker = None
-        self.interrupt = interrupt
-
-@constraint_provider
-def failing_constraints(factory):
-    def fail(task):
-        if task.interrupt:
-            raise KeyboardInterrupt("callback interrupted")
-        raise ValueError("callback failed")
-
-    return [factory.for_each(FailingTask).filter(fail).penalize(1).named("failing rule")]
-
-@planning_solution(constraints=failing_constraints)
-class FailingPlan:
-    tasks: list[FailingTask]
-
-    def __init__(self, interrupt: bool = False):
-        self.tasks = [FailingTask(interrupt)]
-        self.workers = [0]
-        self.score = None
-
-for interrupt, expected in [(False, ValueError), (True, KeyboardInterrupt)]:
-    for direct_call in (Solver.solve, Solver.analyze):
-        try:
-            direct_call(FailingPlan(interrupt))
-        except expected as error:
-            assert any(frame.name == "fail" for frame in traceback.extract_tb(error.__traceback__))
-        else:
-            raise AssertionError("expected the original callback exception")
-
-    manager = SolverManager()
-    handle = manager.solve(FailingPlan(interrupt))
-    status = manager.wait(handle.job_id, timeout_seconds=5)
-    assert status["lifecycle_state"] == "FAILED"
-    failed = [event for event in manager.events(handle.job_id) if event["event_type"] == "FAILED"]
-    assert len(failed) == 1
-    assert expected.__name__ in failed[0]["error"]
-    assert "in fail" in failed[0]["error"]
-    manager.delete(handle.job_id)
-```
-
-Use `manager.cancel(job_id)` for retained-job cancellation. A Python-raised
-`KeyboardInterrupt` is an exception, not a lifecycle cancellation request;
-these error-path semantics do not guarantee prompt handling of process-level
-SIGINT in every solver phase or native operation.
+- **Runtime entry points**: `Solver.solve(...)`, `Solver.analyze(...)`, and
+  `SolverManager(config=None)` over one compiled SolverForge 0.32.2 runtime graph,
+  with `score_director.constraint_provider` naming the solution's provider.
+- **Termination and config**: every configured termination criterion applies
+  with no implicit time limit; the core rejects unknown keys and zero-valued
+  count fields before solving. `move_thread_count = "auto"` decides per step
+  whether to evaluate in parallel.
+- **Parallel evaluation**: config dictionaries and `solver.toml` pass
+  `move_thread_count` to the core acceptor-forager runtime. Explicit counts of
+  two or more enable evaluator replicas, capped by the Rayon pool and 32;
+  `auto` selects sequential or parallel evaluation per step, with up to four evaluators. The synchronous solve releases the GIL so workers
+  can attach; callbacks serialize on GIL-enabled Python and must avoid shared
+  mutable state on free-threaded Python.

@@ -203,3 +203,13 @@ for the joined grouping example. The
 [final tag diff](https://github.com/SolverForge/solverforge/compare/v0.20.4...v0.21.3)
 and the [full range from 0.20.1](https://github.com/SolverForge/solverforge/compare/v0.20.1...v0.21.0)
 record the exact code changes.
+
+## Implementation notes
+
+- **Owned runtime state**: compiled selector declarations use indexed arenas,
+  leaf state returns on early cursor drop, assignment bases are retained across
+  local-search steps, and list payloads move through mutation and undo without
+  per-trial payload cloning. Cartesian row storage and undo journals reuse
+  capacity. Pillar swaps report both halves to pin checks, and self-undoing tabu
+  moves enter both configured memories. See the
+  [0.21.x release note](/blog/releases/2026/10/14/solverforge-0-21-x/).

@@ -268,7 +268,8 @@ done Monday should not drift to Tuesday.
 A job's `priority` is `1` to `10` (mandatory) or `opt-1` to `opt-10`
 (optional), the `defaultPriority` parameter when unset. Level 1 weighs most;
 each level weighs ten times the next, from 1,000,000,000 for `1` down to 1 for
-`10`. `priorityWeights` can rename levels or change their weights.
+`10`. Ten missed mandatory stops at level 2 tie one missed stop at level 1;
+eleven cost more. `priorityWeights` can rename levels or change their weights.
 
 <%= render Studio::Rule.new(site: site, model: m, name: "Mandatory stop unplanned") %>
 

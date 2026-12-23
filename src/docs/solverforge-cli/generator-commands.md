@@ -446,7 +446,15 @@ solverforge generate semantics vehicles --start-place-via depot_idx:locations \
   --end-place-via depot_idx:locations
 ```
 
+## Check the generated files
+
+Run `cargo fmt --check` and `solverforge check` before extending a scaffold. The CLI uses `rustfmt` when available, respecting `$RUSTFMT`, the manifest edition and `rustfmt.toml`. Missing formatters and parse failures leave files as generated. Formatting sorts constraint modules; the managed calls keep insertion order because it determines evaluation order.
+
+For `--field name:Type`, avoid duplicate names, `id`, a fact’s built-in `name`, and an entity’s planning variable. The generator imports collections and chrono types. The first chrono field adds the dependency with `serde`. Generated data uses `chrono::Weekday::Mon` and `chrono::Utc` where there is no `Default`. For another bare type, check `use super::<Type>`: an undefined domain type produces a warning and still needs an implementation.
+
 ## `solverforge destroy`
+
+If removal is blocked, read the dependent files in the error. Review the suggested `destroy constraint` commands before removing those constraints, then retry the original command.
 
 ```text
 solverforge destroy [OPTIONS] <COMMAND>

@@ -38,8 +38,8 @@ specialized list construction, named grouped `FirstFit` for required assignment
 rows followed by grouped `CheapestInsertion` for optional rows, and single-slot
 construction for remaining non-assignment-owned scalars. One streaming default
 local-search phase is eligible only when top-level termination contains an
-effective parsed limit. Missing termination, an empty termination object, or an
-invalid score-only limit leaves omitted phases construction-only. This is
+effective parsed limit. Missing termination or an empty termination object leaves omitted phases
+construction-only. An unparsable `best_score_limit` fails the solve. This is
 separate from omitting `move_selector` inside an explicit local-search phase.
 VND is never prepended implicitly.
 
@@ -305,3 +305,23 @@ the same work at both scope levels.
 - [Docs: Solver](/docs/solverforge/solver/)
 - [Lifecycle Contract](/reference/lifecycle-pause-resume-contract/)
 - [Integration Boundaries](/reference/integration-surfaces/)
+
+## Runtime details
+
+- **Replica directors**: a lower-level score director that forks evaluator
+  replicas is built with `ScoreDirector::with_replicas` from a borrowed
+  `SolutionDescriptor` and a `fn(&S) -> C` constraint-set constructor; stream
+  closure types stay proportional to the constraint set, so debug info for
+  large constraint sets links.
+- **Lending extensions**: move cursor pulls take the live solution; Cartesian
+  pulls use `next_candidate_with_director(&mut director)` to discover right
+  candidates with the left leg applied, then restore the solution and score
+  state. Placers receive the current director on every `next_placement` call.
+  Custom moves expose generic affected-entity visitors and live-preview
+  doability; termination checks take `&mut self`, and acceptors receive the
+  accepted tabu signature by ownership.
+- **Custom phase time**: `SolverScope::remaining_time()` tells a custom phase
+  how much time the solve's limit or an inherited partition deadline leaves.
+- **Typed custom search**: solutions can compile in search code with
+  `#[planning_solution(search = "...")]`, register named phases through
+  `SearchContext`, and order those names from `solver.toml`.

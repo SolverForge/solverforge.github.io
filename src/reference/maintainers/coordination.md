@@ -63,3 +63,15 @@ points; the verifier implementations are Ruby.
 ## See also
 
 - [Library Reference](/reference/library/)
+
+## Runtime details
+
+- **Internal zero-regression gate**: deterministic allocation counters are checked
+  exactly without a noise allowance; noisy metric medians have a default 5%
+  regression tolerance through `BENCH_TOLERANCE_PERCENT`. Both sides share a
+  harness package name and equal-length staging paths, and record `.text` SHA-256
+  fingerprints. Simulated cache metrics are medians across several link
+  layouts, and branch behaviour is graded on the hardware branch-miss counter,
+  so a change in function placement alone does not fail the gate. The paired bootstrap upper bound is diagnostic, not an acceptance
+  criterion. This changes internal qualification, not historical site benchmark
+  measurements or their tested versions.

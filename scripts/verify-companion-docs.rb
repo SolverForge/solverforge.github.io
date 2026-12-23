@@ -203,7 +203,7 @@ end
 
 def check_bench
   repo = bench_repo
-  page = read(BENCH_PAGE)
+  page = %w[run fair-comparison results-data index].map { |name| read(File.join(File.dirname(BENCH_PAGE), "#{name}.md")) }.join("\n")
   makefile = read(File.join(repo, "Makefile"))
   targets = makefile_targets(makefile)
 

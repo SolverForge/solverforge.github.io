@@ -3,6 +3,8 @@ reference:
     href: /reference/library/
     summary: Dense engineering reference for crate boundaries, domain modeling choices, solver extension, and companion-library integration.
     children:
+      - title: Extend scoring
+        href: /reference/extend-scoring/
       - title: Crate & Runtime Map
         href: /reference/crate-map/
       - title: Modeling Cheat Sheet

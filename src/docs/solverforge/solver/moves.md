@@ -168,3 +168,14 @@ constraints use the short name.
 - [Configuration](/docs/solverforge/solver/configuration/) - how selectors appear in `solver.toml`
 - [Local Search](/docs/solverforge/solver/local-search/) - acceptors, foragers, and selector placement
 - [Phases](/docs/solverforge/solver/phases/) - phase sequence and phase types
+
+## Runtime details
+
+- **Move System**: scalar, list, grouped scalar, assignment repair,
+  conflict repair, cartesian, and composite move families
+- **Cursor-owned candidate execution**: shared scalar/list kernels expose stable
+  candidate IDs, let foragers short-circuit without draining a neighborhood,
+  and transfer only the selected winner by value. Generated counts represent
+  actual cursor yields, including speculative parallel pulls, rather than an
+  unrequested logical tail. Speculative trials discarded after a decision point
+  are counted separately from consumed evaluations.

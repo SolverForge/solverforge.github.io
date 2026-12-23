@@ -144,26 +144,7 @@ The event variants are:
 
 ## Candidate Trace Diagnostics
 
-Set `[candidate_trace].max_entries` in `solver.toml` to retain a bounded ordered
-prefix of candidates pulled by the engine. A trace records the canonical config,
-resolved phase plan and execution policy, source/phase/step coordinates, logical
-operation identity, and ordered disposition changes such as interruption,
-evaluation, rejection, selection, and application. Truncation, incomplete
-identity, and provenance status are explicit; a digest alone is not proof of a
-complete or qualified run.
-
-Routine `SolverEvent` metadata, `get_status(...)`, and snapshots intentionally
-leave `telemetry.candidate_trace` empty. Candidate traces can be much larger than
-aggregate counters, so request one atomically with
-`get_telemetry_detail(job_id)`. The returned `SolverTelemetryDetail` pairs its
-optional trace with a `SolverStatus` from the same publication instant,
-including the exact score and latest snapshot revision. This prevents a caller
-from combining a trace from one progress publication with counters from another.
-
-Advanced benchmark or bridge callers can submit externally validated trace
-provenance through `solve_with_qualified_candidate_trace_provenance(...)`.
-Qualification changes only the diagnostic header; it does not select a
-different runner or lifecycle.
+Distinguish exact counters from a bounded sample of candidate moves. [Telemetry and traces](/docs/solverforge/solver/telemetry-and-traces/#candidate-trace-diagnostics).
 
 ## Solver Status
 
@@ -338,8 +319,6 @@ let count = MANAGER.active_job_count();
 This counts visible retained jobs, including paused and terminal jobs that have
 not been deleted yet.
 
-## Detached Solves and Failure Isolation
-
 ## Solving Without a Manager
 
 `#[planning_solution(constraints = "...")]` also generates
@@ -360,6 +339,8 @@ let solved = problem.solve_with_config(config).expect("solve should finish");
 println!("best score: {:?}", solved.score);
 ```
 
+## Detached Solves and Failure Isolation
+
 Detached solves reuse one lifecycle slot per solution type per thread, reset
 for each solve; telemetry, snapshots, terminal status, and pause flags do not
 carry into the next run.
@@ -379,3 +360,17 @@ includes a `constraints = "..."` path.
 
 - [Configuration](/docs/solverforge/solver/configuration/) — Solver configuration
 - [Termination](/docs/solverforge/solver/termination/) — Termination conditions
+
+## Runtime details
+
+- **SolverManager API**: retained job lifecycle with progress, structurally
+  complete best-solution publication, pause/resume, completion, cancellation,
+  failure, snapshots, snapshot-bound analysis, ordered per-phase telemetry, and
+  explicit candidate-trace detail retrieval
+- **Lifecycle settlement**: pause and cancellation are polled around phases and
+  terminal hooks as well as inside long candidate work. Paused time is excluded
+  from active phase telemetry, and pending control cannot be overwritten by
+  ordinary completion. Configured limits remain binding during mandatory
+  construction; incomplete work fails without publishing an incomplete
+  best/completed snapshot, and a pre-completion pause remains resumable without
+  publishing a partial snapshot.

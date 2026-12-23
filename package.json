@@ -11,6 +11,7 @@
   "devDependencies": {
     "esbuild": "^0.25.11",
     "glob": "^11.0.3",
+    "linkedom": "^0.18.15",
     "playwright": "^1.65.1",
     "postcss": "^8.5.6",
     "postcss-flexbugs-fixes": "^5.0.2",
@@ -18,6 +19,8 @@
     "postcss-load-config": "^6.0.1",
     "postcss-preset-env": "^10.4.0",
     "read-cache": "^1.0.0",
-    "sass": "^1.93.2"
+    "sass": "^1.93.2",
+    "turndown": "^7.2.5",
+    "turndown-plugin-gfm": "^1.0.2"
   }
 }
