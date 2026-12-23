@@ -1,0 +1,17 @@
+# Reading order of the SolverForge Studio manual. Each slug is a page in
+# src/use-cases/solverforge-studio/manual/; its title and description live in
+# that page's front matter. The mini site, the chapter list and the
+# previous/next links all read this file.
+parts:
+  - title: "Start"
+    chapters: [what-studio-does, install, first-plan]
+  - title: "Work with a plan"
+    chapters: [read-a-score, inspect-a-plan, change-a-plan, routes-and-maps]
+  - title: "Set up your own work"
+    chapters: [problems, your-data, profiles]
+  - title: "Check against equations"
+    chapters: [formulations, check-and-repair]
+  - title: "Build an optimizer"
+    chapters: [agents, build-a-model, change-a-model, experiments, export]
+  - title: "Look it up"
+    chapters: [settings-and-backups, shortcuts-and-commands, words]

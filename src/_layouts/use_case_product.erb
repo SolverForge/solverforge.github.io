@@ -11,13 +11,16 @@ layout: default
         <p class="use-case-detail__intro"><%= use_case.fetch("intro") %></p>
       </div>
       <ul class="use-case-detail__links">
+        <% if use_case["manual_url"] %>
+          <li><a class="use-case-doc-link" href="<%= relative_url(use_case.fetch("manual_url")) %>">Read the manual <i class="fa-solid fa-book-open"></i></a></li>
+        <% end %>
         <% if use_case["article_url"] %>
           <li><a class="use-case-doc-link" href="<%= relative_url(use_case.fetch("article_url")) %>">Why we built Studio <i class="fa-solid fa-book-open"></i></a></li>
         <% end %>
         <% if use_case["docs_url"] %>
           <li>
             <a class="use-case-doc-link" href="<%= relative_url(use_case.fetch("docs_url")) %>">
-              Read the guide <i class="fa-solid fa-book-open"></i>
+              <%= use_case["manual_url"] ? "Model reference" : "Read the guide" %> <i class="fa-solid fa-book-open"></i>
             </a>
           </li>
         <% end %>
@@ -66,6 +69,14 @@ layout: default
   </div>
 
   <%= render UseCase::Product.new(use_case: use_case, part: :captures) %>
+
+  <% if use_case["manual_url"] %>
+    <section class="studio-manual__index" aria-labelledby="manual">
+      <p class="use-case-eyebrow">The manual</p>
+      <h2 id="manual"><a href="<%= relative_url(use_case.fetch("manual_url")) %>">Learn to use Studio</a></h2>
+      <%= render UseCase::Manual.new(site: site, part: :contents) %>
+    </section>
+  <% end %>
 
   <nav class="use-case-detail__nav" aria-label="Other use cases">
     <p class="use-case-eyebrow">Keep inspecting</p>

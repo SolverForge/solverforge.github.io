@@ -27,6 +27,7 @@ class SiteBuilder < Bridgetown::Builder
     "solverforge-cli" => "solverforge-cli",
     "solverforge-ui" => "solverforge-ui",
     "solverforge-maps" => "solverforge-maps",
+    "solverforge-studio" => "SolverForge Studio",
     "bridgetown" => "Bridgetown",
   }.freeze
   STOPWORDS = %w[
@@ -182,7 +183,7 @@ class SiteBuilder < Bridgetown::Builder
 
   def classify_resource(resource)
     case resource.relative_url
-    when %r{\A/docs/}
+    when %r{\A/docs/}, %r{\A/use-cases/solverforge-studio/manual/}
       "docs"
     when %r{\A/reference/}
       "reference"

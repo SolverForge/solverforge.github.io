@@ -2953,6 +2953,89 @@ body.use-case-lightbox-open {
 }
 
 
+/* SolverForge Studio manual: chapter list, sidebar parts and pager. */
+.studio-manual__index {
+  padding-top: clamp(1.75rem, 3vw, 2.5rem);
+  border-top: 1px solid var(--sf-border);
+}
+
+.studio-manual__index h2 {
+  margin: 0 0 1.25rem;
+}
+
+.studio-manual__contents {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 1.5rem 2.5rem;
+}
+
+.studio-manual__contents h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1.05rem;
+}
+
+.studio-manual__contents ol {
+  margin: 0;
+  padding-left: 1.6rem;
+}
+
+.studio-manual__contents li {
+  margin-bottom: 0.35rem;
+}
+
+.studio-manual__part {
+  margin: 1rem 0 0.25rem;
+  padding-left: 0.6rem;
+  color: var(--sf-text);
+  font-weight: 700;
+}
+
+.studio-manual .prose {
+  max-width: 46rem;
+}
+
+.studio-manual .prose img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--sf-border-strong);
+  border-radius: var(--sf-radius-sm);
+}
+
+.studio-manual .prose dt {
+  margin-top: 1rem;
+  font-weight: 700;
+}
+
+.studio-manual .prose dd {
+  margin: 0.15rem 0 0;
+}
+
+.studio-manual__commands code {
+  overflow-wrap: anywhere;
+}
+
+.studio-manual__pager {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  max-width: 46rem;
+  margin-top: 3rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--sf-border);
+}
+
+.studio-manual__pager a[rel="next"] {
+  margin-left: auto;
+  text-align: right;
+}
+
+.studio-manual__pager span {
+  display: block;
+  color: var(--sf-text-soft);
+  font-size: 0.85rem;
+}
+
 @media (max-width: 1120px) {
   .site-header__actions {
     grid-column: 1 / -1;

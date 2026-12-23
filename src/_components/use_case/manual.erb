@@ -1,0 +1,34 @@
+<% case @part when :sidebar %>
+  <nav class="docs-sidebar" aria-label="Manual chapters">
+    <p class="docs-sidebar__title"><a href="<%= relative_url(BASE) %>">Studio manual</a></p>
+    <% parts.each do |title, list| %>
+      <p class="studio-manual__part"><%= title %></p>
+      <ul class="docs-sidebar__list">
+        <% list.each do |chapter| %>
+          <li class="docs-sidebar__item <%= "is-active" if chapter.url == @current_url %>">
+            <a class="docs-sidebar__link" href="<%= relative_url(chapter.url) %>" <% if chapter.url == @current_url %>aria-current="page"<% end %>><%= chapter.title %></a>
+          </li>
+        <% end %>
+      </ul>
+    <% end %>
+  </nav>
+<% when :pager %>
+  <% before, after = neighbours %>
+  <nav class="studio-manual__pager" aria-label="Previous and next chapter">
+    <% if before %><a rel="prev" href="<%= relative_url(before.url) %>"><span>Previous</span><%= before.title %></a><% end %>
+    <% if after %><a rel="next" href="<%= relative_url(after.url) %>"><span>Next</span><%= after.title %></a><% end %>
+  </nav>
+<% else %>
+  <div class="studio-manual__contents">
+    <% parts.each do |title, list| %>
+      <section>
+        <h3><%= title %></h3>
+        <ol start="<%= list.first.number %>">
+          <% list.each do |chapter| %>
+            <li><a href="<%= relative_url(chapter.url) %>"><%= chapter.title %></a></li>
+          <% end %>
+        </ol>
+      </section>
+    <% end %>
+  </div>
+<% end %>

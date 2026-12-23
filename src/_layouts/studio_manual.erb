@@ -1,0 +1,22 @@
+---
+layout: default
+---
+<section class="docs-shell studio-manual">
+  <aside class="docs-shell__sidebar">
+    <%= render UseCase::Manual.new(site: site, part: :sidebar, current_url: resource.relative_url) %>
+  </aside>
+
+  <article class="docs-shell__content">
+    <header class="docs-shell__header">
+      <p class="page-shell__eyebrow"><a href="<%= relative_url("/use-cases/solverforge-studio/") %>">SolverForge Studio</a></p>
+      <h1 class="docs-shell__title"><%= data.title %></h1>
+      <p class="page-shell__lede"><%= data.description %></p>
+    </header>
+
+    <div class="prose">
+      <%= yield %>
+    </div>
+
+    <%= render UseCase::Manual.new(site: site, part: :pager, current_url: resource.relative_url) %>
+  </article>
+</section>

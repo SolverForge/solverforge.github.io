@@ -13,6 +13,7 @@ Use SolverForge to search for a plan and the bundled HiGHS worker to check
 its decisions against your formulation. If you have a roster or a set of stops instead, start with
 [one of the four built-in models](#the-four-stock-models).
 
+[Read the manual](/use-cases/solverforge-studio/manual/) ·
 [Watch the Studio film](/use-cases/solverforge-studio/) ·
 [Why we’re building Studio](/blog/technical/2026/12/17/the-101st-crate/) ·
 [Install Studio](#install)
@@ -22,7 +23,7 @@ its decisions against your formulation. If you have a roster or a set of stops i
 A dispatcher has two crates left to load. Van 3 has one space. The proposed
 plan sends both crates on Van 3 and reports zero delay.
 
-The controls below replay the [four checked assignments](https://github.com/SolverForge/solverforge-studio/blob/master/docs/studio/case/observed.txt).
+The controls below replay the [four checked assignments](https://github.com/SolverForge/solverforge-studio/blob/master/samples/van-loading/observed.txt).
 A costs nine minutes on Van 2, B costs six. The faulty model allows one extra crate.
 Try sending B to Van 2 while A stays on Van 3.
 
@@ -41,10 +42,10 @@ Try sending B to Van 2 while A stays on Van 3.
 | 3 | 2 | 99 | 100 | 6 min | 6 min |
 | 3 | 3 | 98 | 101 | Infeasible | 0 min |
 
-![Van 3’s extra crate and the capacity check in Studio](/images/use-cases/studio-loads.webp)
+![Van 3’s extra crate and the capacity check in Studio](/images/use-cases/studio-manual/check.webp)
 
-1. Open the [example LP](https://github.com/SolverForge/solverforge-studio/blob/master/docs/studio/case/load.lp)
-   and its [decision mapping](https://github.com/SolverForge/solverforge-studio/blob/master/docs/studio/case/load.lp.mapping.json).
+1. Open the [example LP](https://github.com/SolverForge/solverforge-studio/blob/master/samples/van-loading/load.lp)
+   and its [decision mapping](https://github.com/SolverForge/solverforge-studio/blob/master/samples/van-loading/load.lp.mapping.json).
    The mapping tells Studio which columns represent the two assignments.
 2. Check those assignments. Studio fixes the mapped decisions and leaves auxiliary
    variables free. Here `a3 + b3` is 2 and the row allows 1. The independent
@@ -54,19 +55,17 @@ Try sending B to Van 2 while A stays on Van 3.
    six minutes. **Apply as child** keeps the original plan for comparison.
    Save the failing case as a regression before changing the search model.
 
-[Bring an LP, MPS or an external solver](https://github.com/SolverForge/solverforge-studio/blob/master/docs/studio/formulations.md)
+[Bring an LP, MPS or an external solver](/use-cases/solverforge-studio/manual/formulations/)
 
 ## Install
 
-Sign in to GitHub and open a successful [development build](https://github.com/SolverForge/solverforge-studio/actions/workflows/ci.yml)
-on `master`. On Windows, the `windows` artifact contains an MSI and a portable
-ZIP. On Linux, unpack `linux` and run `./install.sh` or launch `bin/studio`
-directly. Linux uses your system’s Qt 6.9 or newer.
+Download the installer or archive from
+[GitHub Releases](https://github.com/SolverForge/solverforge-studio/releases). Windows gets an
+MSI and a portable ZIP. On Linux, unpack the archive and run `./install.sh`, or launch
+`bin/studio` directly. Linux uses your system’s Qt 6.9 or newer.
 
-Solving runs locally. You can connect Hermes to work on the same project in
-conversation. You don’t need an agent to solve or inspect a plan.
-
-[Build from source, update or back up your projects](https://github.com/SolverForge/solverforge-studio/blob/master/docs/studio/installation.md)
+[Install, step by step](/use-cases/solverforge-studio/manual/install/) ·
+[Update and back up](/use-cases/solverforge-studio/manual/settings-and-backups/)
 
 ## The four stock models
 
@@ -150,6 +149,6 @@ For a dispatch project, **Export optimizer** gives the next engineer the source,
 inputs and checker. Have them rebuild it, check the saved plan and solve a fresh
 instance outside Studio.
 
-[Project guide](https://github.com/SolverForge/solverforge-studio/blob/master/docs/studio/projects.md) ·
-[Inspect and compare plans](https://github.com/SolverForge/solverforge-studio/blob/master/docs/studio/plans.md) ·
-[Standalone optimizer walkthrough](https://github.com/SolverForge/solverforge-studio/blob/master/docs/studio/case/export.md)
+[Build a model](/use-cases/solverforge-studio/manual/build-a-model/) ·
+[Inspect and compare plans](/use-cases/solverforge-studio/manual/inspect-a-plan/) ·
+[Standalone optimizer walkthrough](/use-cases/solverforge-studio/manual/export/)

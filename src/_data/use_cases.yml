@@ -970,6 +970,7 @@
   eyebrow: "SolverForge Studio · Linux, Windows and macOS"
   title: "Build an optimizer you can check."
   intro: "SolverForge Studio is a domain-specific coding harness for planning problems. Describe your problem and its coding agent writes the SolverForge model; Studio builds it, runs it, draws the plans and checks them with HiGHS, on your own machine. In this film a bakery in Bergamo gets its 80-shop morning in one minute, and HiGHS proves no plan could be more than 15% shorter."
+  manual_url: "/use-cases/solverforge-studio/manual/"
   docs_url: "/docs/solverforge-studio/"
   article_url: "/blog/technical/2026/12/17/the-101st-crate/"
   repo_url: "https://github.com/SolverForge/solverforge-studio"
@@ -1024,45 +1025,45 @@
       badge: "Plan"
       alt: "Six colored van routes through Bergamo on a street map, with the run's score history above."
       caption: "Eighty shops, six vans, every shop on time: the plan from one minute of search."
-    - image: "/images/use-cases/studio-roster.webp"
+    - image: "/images/use-cases/studio-manual/roster.webp"
       width: 1920
       height: 1080
       badge: "Roster"
       alt: "Employee assignments and the score history above the shift grid."
       caption: "Pick a point on the score curve and inspect the roster the solver had at that moment."
-    - image: "/images/use-cases/studio-compare.webp"
+    - image: "/images/use-cases/studio-manual/compare.webp"
       width: 1920
-      height: 1014
+      height: 1080
       badge: "Comparison"
       alt: "Two employee scheduling runs with a breakdown by constraint."
       caption: "Which preferences improved, and what happened to coverage? Compare the rules side by side."
-    - image: "/images/use-cases/studio-milan.webp"
+    - image: "/images/use-cases/studio-manual/routes.webp"
       width: 1920
-      height: 1014
+      height: 1080
       badge: "Routing"
-      alt: "Colored pickup and delivery routes on a street map of Milan."
+      alt: "Colored pick-up and delivery routes following the roads of Milan."
       caption: "Fifteen drivers share two days of hospital transfers and medical courier work across Milan."
-    - image: "/images/use-cases/studio-timeline.webp"
+    - image: "/images/use-cases/studio-manual/timeline.webp"
       width: 1920
-      height: 1014
+      height: 1080
       badge: "Visits"
       alt: "Individual stops arranged by vehicle and time beneath the score history."
       caption: "Read the same plan by time to see when each vehicle is occupied."
-    - image: "/images/use-cases/studio-loads.webp"
+    - image: "/images/use-cases/studio-manual/check.webp"
       width: 1920
-      height: 1014
+      height: 1080
       badge: "Capacity"
       alt: "An extra crate sits above the full stack on Van 3."
       caption: "The proposed plan costs zero minutes. Van 3 would leave with 101 crates and room for 100."
-    - image: "/images/use-cases/studio-preview.webp"
+    - image: "/images/use-cases/studio-manual/preview.webp"
       width: 1920
-      height: 1014
+      height: 1080
       badge: "Repair"
       alt: "A highlighted crate moves to Van 2 in the repair preview."
       caption: "Keep C-100 on Van 3 and move C-101. Both loads fit, at a cost of six minutes."
-    - image: "/images/use-cases/studio-models.webp"
+    - image: "/images/use-cases/studio-manual/models.webp"
       width: 1920
-      height: 1014
+      height: 1080
       badge: "Models"
       alt: "The Studio model list shows the four built-in scheduling and routing models."
       caption: "Open a built-in model or register a SolverForge project of your own."
